@@ -487,6 +487,10 @@
   const runningPath=[[0,0],[19.4,-19.4],[0,-38.8],[-19.4,-19.4],[0,0]];
   function renderLiveRunner(hitMode,pitchMode){
     liveRunner.root.visible=false;
+    if(stage.dataset.onlineMode==='1'&&stage.dataset.onlineRunFrom){
+      const i=Number(stage.dataset.onlineRunFrom),t=clamp(Number(stage.dataset.onlineRunProgress)||0,0,1),p=runningPath[i],q=runningPath[i+1];
+      if(p&&q){liveRunner.root.position.set(p[0]+(q[0]-p[0])*t,0,p[1]+(q[1]-p[1])*t);liveRunner.root.rotation.y=Math.atan2(q[0]-p[0],q[1]-p[1]);liveRunner.jersey.color.copy(playerBatter.jersey.color);liveRunner.root.visible=true;fieldPose(liveRunner,simClock*15,true)}return;
+    }
     if(!hitMode||pitchMode||!runnerFigure)return;
     const a=runnerFigure.getAnimations()[0];
     if(!a||a.currentTime===null||Number(getComputedStyle(runnerFigure).opacity)<.1)return;
@@ -731,7 +735,7 @@
     let idx=0,best=Infinity;
     for(let i=0;i<pos.length;i++){const d=(pos[i][0]-fieldTarget.x)**2+(pos[i][2]-fieldTarget.z)**2;if(d<best){best=d;idx=i}}
     const rig=fielders[idx],a=flyballFigure?.getAnimations()[0];
-    const p=phase==='approach'?clamp(a?.effect.getComputedTiming().progress??0,0,1):1;
+    const p=phase==='approach'?clamp(stage.dataset.onlineMode==='1'?Number(hitOverlay.dataset.fieldProgress)||0:a?.effect.getComputedTiming().progress??0,0,1):1;
     const runP=clamp(p*1.23,0,1);
     rig.root.position.set(pos[idx][0]+(fieldTarget.x-pos[idx][0])*runP,0,pos[idx][2]+(fieldTarget.z-pos[idx][2])*runP);
     rig.root.rotation.y=Math.atan2(fieldTarget.x-pos[idx][0],fieldTarget.z-pos[idx][2]);
@@ -785,9 +789,9 @@
     return true;
   }
   function renderBall(pitchMode, hitMode) {
-    if(renderOnlinePitch(pitchMode))return;
     hrTrail.visible=false;
     if(renderManualField(hitMode))return;
+    if(renderOnlinePitch(pitchMode))return;
     if(hrFlight){
       hrPosition(baseball.position,hrFlight,hrFlight.progress);
       baseball.scale.setScalar(2.6);baseball.visible=true;
