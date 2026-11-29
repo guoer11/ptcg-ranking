@@ -52,7 +52,7 @@ jobs:
               if(op==='get')return state(uid);
               assert.equal(args.rev,room.rev);
               if(op==='pitch'){assert.equal(uid,room.members[0]);secret={pitch:args.pitch,zone:args.zone};room.phase='swing';room.pitch_at=null;room.last_timing=null;room.last_result='等待打擊';}
-              else if(op==='arm'){assert.equal(uid,room.members[1]);assert.equal(room.mode,'3d');room.pitch_at=new Date(Date.now()+2600).toISOString();}
+              else if(op==='arm'){assert.equal(uid,room.members[1]);assert.equal(room.mode,'3d');room.pitch_at=new Date(Date.now()+3200).toISOString();room.flight_ms=3500;}
               else if(op==='swing'){assert.equal(uid,room.members[1]);if(room.mode==='3d'){assert(room.pitch_at);room.last_timing=args.swing==='take'?'選球':'PERFECT';}else assert.equal(args.swing,'take');room.phase='pitch';room.pitch_at=null;room.strikes++;room.last_result='好球';room.last_pitch=secret.pitch;room.last_zone=secret.zone;}
               else if(op==='field_ready'){assert.equal(uid,room.members[0]);room.field_at=new Date(Date.now()+300).toISOString();}
               else if(op==='catch'){assert.equal(uid,room.members[0]);room.field_at=null;room.field_grade='PERFECT';room.phase='throw';room.last_result='接球成功';}
@@ -67,7 +67,7 @@ jobs:
             async function page(uid){
               const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
               const p=await ctx.newPage();
-              p.on('pageerror',e=>errors.push(e.message));
+              p.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',uid,e.message)});p.on('console',m=>{if(m.type()==='error')console.log('BROWSER',uid,m.text().slice(0,250))});
               p.on('dialog',d=>d.accept());
               await p.exposeFunction('qaRpc',async(op,args)=>{try{return {data:handle(uid,op,args),error:null}}catch(e){return {data:null,error:{message:e.message}}}});
               await p.route('**/supabase.js',route=>route.fulfill({contentType:'application/javascript',body:
@@ -125,7 +125,7 @@ jobs:
               await host.waitForFunction(()=>document.getElementById('gameApp').classList.contains('baseball-3d-ready'),null,{timeout:30000});
               await host.locator('#throw').click();
               await guest.locator('#ready').click();
-              await guest.waitForFunction(()=>{const s=document.getElementById('scene');return Number(s.dataset.onlineProgress)>0.25&&Number(s.dataset.onlineProgress)<1.05&&!document.querySelector('[data-swing="contact"]').disabled});
+              try{await guest.waitForFunction(()=>{const s=document.getElementById('scene');return Number(s.dataset.onlineProgress)>0.25&&Number(s.dataset.onlineProgress)<1.05&&!document.querySelector('[data-swing="contact"]').disabled},null,{polling:100,timeout:20000})}catch(e){console.log('FLIGHT DIAGNOSTIC',JSON.stringify({room,guest:await guest.evaluate(()=>({progress:document.getElementById('scene').dataset.onlineProgress,title:document.getElementById('turnTitle').textContent,notice:document.getElementById('notice').textContent,hidden:document.hidden,disabled:document.querySelector('[data-swing="contact"]').disabled})),errors}));throw e}
               const g3=await guest.evaluate(()=>{const s=document.getElementById('scene'),b=document.querySelector('[data-swing="contact"]'),r=b.getBoundingClientRect();return {progress:Number(s.dataset.onlineProgress),zone:s.dataset.onlineZone,inView:r.bottom<=innerHeight&&r.top>=0&&r.right<=innerWidth&&r.left>=0,canvas:!!s.querySelector('canvas'),bat:!s.classList.contains('user-pitching')}});
               await guest.evaluate(()=>document.querySelector('[data-swing="contact"]').click());
               await host.waitForFunction(()=>document.getElementById('lastBall').textContent.includes('PERFECT'));
