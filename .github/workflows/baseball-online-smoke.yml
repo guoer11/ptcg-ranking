@@ -31,16 +31,22 @@ jobs:
           (async()=>{
             const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-angle=swiftshader']});
             let room=null,secret=null;const backups=new Map(),errors=[];
+            const cardPool=Array.from({length:11},(_,i)=>({id:'brothers|QA'+i,name:'QA'+i,team:'brothers',role:i<10?'bat':'pitch',contact:70-i,power:60,rating:70}));
+            const training=new Map();
             function handle(uid,op,args){
+              if(op==='catalog')return {players:cardPool,xp:training.get(uid)?.xp??90,levels:training.get(uid)?.levels||{}};
+              if(op==='train'){const p=training.get(uid)||{xp:90,levels:{}};const lv=p.levels[args.id]||1;p.xp-=lv*30;p.levels[args.id]=lv+1;training.set(uid,p);return p;}
+              if(op==='season_rank')return {season:'2026-11',rows:[{nickname:'主隊測試',points:3,tier:'青銅',wins:1,losses:0,ties:0}]};
+              if(op==='history')return room?.status==='finished'?[{opponent:'好友測試',innings:room.max_innings,my_score:0,rival_score:0,outcome:'勝',forfeit:true,finished_at:new Date().toISOString()}]:[];
               if(op==='rank')return [];
               if(op==='resume')return room&&room.members.includes(uid)?state(uid):null;
               if(op==='save_get')return backups.get(uid)||{revision:0};
               if(op==='save_put'){assert.equal(args.revision,backups.get(uid)?.revision||0);const x={revision:args.revision+1,payload:args.payload,updated_at:new Date().toISOString()};backups.set(uid,x);return x;}
               if(op==='create'){
-                room={code:'A1B2C3D4E5F6',host_name:args.name,guest_name:null,status:'waiting',rev:0,inning:1,half:0,outs:0,balls:0,strikes:0,bases:0,home_score:0,away_score:0,phase:'pitch',last_result:'等待好友',last_pitch:null,last_zone:null,winner_side:null,members:[uid],mode:args.mode||'strategy',pitch_at:null,flight_ms:1500,last_timing:null};
+                room={code:'A1B2C3D4E5F6',host_name:args.name,guest_name:null,status:'waiting',rev:0,inning:1,half:0,outs:0,balls:0,strikes:0,bases:0,home_score:0,away_score:0,phase:'pitch',last_result:'等待好友',last_pitch:null,last_zone:null,winner_side:null,members:[uid],mode:args.mode||'strategy',pitch_at:null,flight_ms:1500,last_timing:null,advanced:!!args.advanced,max_innings:args.innings||3,manual_field:args.field==='manual',manual_run:args.run==='manual',home_team:args.team?{hitters:args.team.hitters.map(id=>({...cardPool.find(x=>x.id===id),level:1})),pitcher:{...cardPool.find(x=>x.id===args.team.pitcher),level:1}}:null,home_order:0,away_order:0};
                 return state(uid);
               }
-              if(op==='join'){assert.equal(args.code,room.code);room.members.push(uid);room.guest_name=args.name;room.status='playing';room.rev++;return state(uid);}
+              if(op==='join'){assert.equal(args.code,room.code);room.members.push(uid);room.guest_name=args.name;room.away_team=args.team?{hitters:args.team.hitters.map(id=>({...cardPool.find(x=>x.id===id),level:1})),pitcher:{...cardPool.find(x=>x.id===args.team.pitcher),level:1}}:null;room.status='playing';room.rev++;return state(uid);}
               assert(room.members.includes(uid));
               assert.equal(args.code,room.code);
               if(op==='get')return state(uid);
@@ -48,6 +54,11 @@ jobs:
               if(op==='pitch'){assert.equal(uid,room.members[0]);secret={pitch:args.pitch,zone:args.zone};room.phase='swing';room.pitch_at=null;room.last_timing=null;room.last_result='等待打擊';}
               else if(op==='arm'){assert.equal(uid,room.members[1]);assert.equal(room.mode,'3d');room.pitch_at=new Date(Date.now()+2600).toISOString();}
               else if(op==='swing'){assert.equal(uid,room.members[1]);if(room.mode==='3d'){assert(room.pitch_at);room.last_timing=args.swing==='take'?'選球':'PERFECT';}else assert.equal(args.swing,'take');room.phase='pitch';room.pitch_at=null;room.strikes++;room.last_result='好球';room.last_pitch=secret.pitch;room.last_zone=secret.zone;}
+              else if(op==='field_ready'){assert.equal(uid,room.members[0]);room.field_at=new Date(Date.now()+300).toISOString();}
+              else if(op==='catch'){assert.equal(uid,room.members[0]);room.field_at=null;room.field_grade='PERFECT';room.phase='throw';room.last_result='接球成功';}
+              else if(op==='throw_ready'){assert.equal(uid,room.members[0]);room.field_target=args.base;room.field_at=new Date(Date.now()+300).toISOString();}
+              else if(op==='field_throw'){assert.equal(uid,room.members[0]);room.phase='pitch';room.field_at=null;room.outs=2;room.bases=0;room.last_result='雙殺！';}
+              else if(op==='run'){assert.equal(uid,room.members[1]);assert.equal(args.choice,'hold');room.phase='pitch';room.last_result='保守停壘';room.run_base=null;}
               else if(op==='forfeit'){room.status='finished';room.winner_side=uid===room.members[0]?'away':'home';}
               else throw Error(op);
               room.rev++;return state(uid);
@@ -100,6 +111,12 @@ jobs:
               await host.setViewportSize({width:844,height:390});
               await guest.setViewportSize({width:844,height:390});
               await host.locator('#roomMode').selectOption('3d');
+              await host.locator('#roomInnings').selectOption('6');
+              await host.locator('#teamEditor summary').click();
+              await host.waitForFunction(()=>document.querySelectorAll('#teamSlots select').length===10);
+              await host.locator('#trainBtn').click();
+              await host.waitForFunction(()=>document.getElementById('teamXP').textContent.includes('60'));
+              await host.locator('#teamEditor summary').click();
               await host.locator('#create').click();
               await guest.locator('#joinCode').fill('A1B2C3D4E5F6');
               await guest.locator('#join').click();
@@ -114,7 +131,22 @@ jobs:
               await host.waitForFunction(()=>document.getElementById('lastBall').textContent.includes('PERFECT'));
               assert(g3.canvas&&g3.bat&&g3.inView&&g3.zone==='5',JSON.stringify(g3));
               await guest.screenshot({path:'baseball-online-3d.png'});
+              assert.equal(room.max_innings,6);assert.equal(room.home_team.hitters.length,9);
+              room.phase='field';room.field_kind='ground';room.field_at=null;room.bases=1;room.rev++;
+              await host.getByRole('button',{name:'準備接球',exact:true}).click();
+              await host.locator('#v550TimingAction').click();
+              await host.getByRole('button',{name:'傳二壘',exact:true}).click();
+              await host.locator('#v550TimingAction').click();
+              await guest.waitForFunction(()=>document.getElementById('lastResult').textContent.includes('雙殺'));
+              room.phase='run';room.run_base=3;room.bases=4;room.rev++;
+              await guest.getByRole('button',{name:'保守停壘',exact:true}).click();
+              await host.waitForFunction(()=>document.getElementById('lastResult').textContent.includes('保守停壘'));
+              await guest.locator('#leaveRoom').click();
+              await host.waitForFunction(()=>document.getElementById('roomStatus').textContent.includes('勝利'));
+              await host.waitForFunction(()=>document.getElementById('seasonList').textContent.includes('青銅'));
+              await host.waitForFunction(()=>document.getElementById('friendHistory').textContent.includes('好友測試'));
               assert.deepEqual(errors,[]);
+              console.log('V550 UI PASS: six innings, 9-player lineup, online training, fielding, double play, run choice and seasonal history');
               console.log('V510 3D UI PASS',JSON.stringify(g3));
               console.log('ONLINE UI PASS: separate browser sessions, create/join, pitch/swing, reconnect, forfeit, cloud backup UI and isolation (mock RPC)');
             }finally{await browser.close()}
