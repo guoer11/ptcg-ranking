@@ -33,12 +33,12 @@ body.v510-match #room>div.row:last-child{margin-top:5px!important}body.v510-matc
 <div id="actionPanel" hidden><h2 id="turnTitle"></h2><p id="turnHint"></p><div id="matchPlayers" class="hint"></div><div id="v550FieldPanel" hidden><div id="v550FieldHint"></div><div id="v550Meter" hidden><i></i><b id="v550MeterCursor"></b></div><div class="row" id="v550FieldActions"></div></div><div class="choices" id="pitches"><button data-pitch="FF" class="active">直球</button><button data-pitch="SL">滑球</button><button data-pitch="CH">變速球</button><button data-pitch="CU">曲球</button></div><div class="grid" id="zones"></div><button id="outside" style="width:100%;margin-bottom:8px">投壞球（好球帶外）</button><button id="ready" class="primary" style="width:100%;margin:6px 0" hidden>準備打擊</button><div class="row" id="batActions"><button data-swing="contact">一般揮棒</button><button data-swing="power">強力揮棒</button><button data-swing="take">選球不揮</button></div><button id="throw" class="primary" style="width:100%">投球！</button></div></div>
 <div class="row" style="margin-top:12px"><button id="leaveRoom" class="danger">離開房間</button><button id="backLobby" hidden>回大廳</button></div></section>
 <section id="cloud" hidden><h2>雲端收藏備份</h2><p>手動備份目前本機玩家的 v312 任務金幣、XP、球員卡與養成資料。還原會取代目前本機玩家的這部分紀錄；不會上傳登入憑證、正式比賽存檔或寶可夢資料。請先完成單人比賽再備份或還原。</p><div id="cloudInfo" class="hint">尚未讀取雲端</div><div class="row"><button id="cloudLoad">檢查雲端備份</button><button id="cloudSave">上傳本機備份</button><button id="cloudRestore" disabled>還原到本機</button></div></section>
-<section id="rank" hidden><div class="row"><h2>線上好友賽戰績</h2><button id="refreshRank">更新</button></div><p>按勝場排序，僅計算伺服器完成的好友賽（含棄賽）。這不是防刷分的正式競技排名。</p><div id="rankList"></div><h2 style="margin-top:18px">每月賽季・段位</h2><p id="seasonTitle">勝 3 分・和 1 分・敗 0 分。每月台灣時間更新；好友賽積分並非正式防作弊競技排位。</p><div id="seasonList"></div><h2 style="margin-top:18px">我的好友對戰紀錄</h2><div id="friendFilterWrap"><input id="friendFilter" placeholder="搜尋好友暱稱" maxlength="20"></div><div id="friendHistory"></div></section></main>
+<section id="rank" hidden><div class="row"><h2>線上好友賽戰績</h2><button id="refreshRank">更新</button></div><p>按勝場排序，僅計算伺服器完成的好友賽（含棄賽）。這不是防刷分的正式競技排名。</p><div id="rankList"></div><h2 style="margin-top:18px">每月賽季・段位</h2><p id="seasonTitle">勝 3 分・和 1 分・敗 0 分。每月台灣時間更新；棄賽不計賽季積分。好友賽積分並非正式防作弊競技排位。</p><div id="seasonList"></div><h2 style="margin-top:18px">我的好友對戰紀錄</h2><div id="friendFilterWrap"><input id="friendFilter" placeholder="搜尋好友暱稱" maxlength="20"></div><div id="friendHistory"></div></section></main>
 <script>
 window.addEventListener('DOMContentLoaded',()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-let client,session=null,room=null,busy=false,polling=false,selection={pitch:'FF',zone:5},cloud=null,lastRenderedRev=-1,authGeneration=0,clockOffset=0,autoKey='',swingUntil=0,catalog=null,historyRows=[],fieldRenderKey='',fieldAutoKey='';
+let client,session=null,room=null,busy=false,polling=false,selection={pitch:'FF',zone:5},cloud=null,lastRenderedRev=-1,authGeneration=0,clockOffset=0,autoKey='',swingUntil=0,catalog=null,historyRows=[],fieldRenderKey='',fieldAutoKey='',visualState=null,visualEnd=null;
 const names={FF:'直球',SL:'滑球',CH:'變速球',CU:'曲球'};
 const walletKey='cpblChallenge312',profileKey='cpblFantasyV20State';
 function notice(t){$('notice').textContent=t||''}
@@ -49,7 +49,7 @@ function getNickname(){return $('nickname').value.trim().slice(0,20)}
 async function rpc(op,args={}){if(!session)throw Error('請先登入');const start=Date.now(),result=await client.rpc('baseball_online_v500',{op,args}),end=Date.now();if(result.error)throw Error(result.error.message);const server=Date.parse(result.data?.server_now);if(Number.isFinite(server))clockOffset=server-(start+end)/2;return result.data}
 function updateAuth(s){
   const changed=(session?.user?.id||'')!==(s?.user?.id||'');session=s;
-  if(changed){authGeneration++;room=null;cloud=null;catalog=null;historyRows=[];fieldRenderKey='';lastRenderedRev=-1;$('cloudRestore').disabled=true;$('cloudInfo').textContent='尚未讀取雲端';}
+  if(changed){authGeneration++;room=null;cloud=null;catalog=null;historyRows=[];fieldRenderKey='';visualState=null;visualEnd=null;lastRenderedRev=-1;$('cloudRestore').disabled=true;$('cloudInfo').textContent='尚未讀取雲端';}
   $('authStatus').textContent=s?'已登入 Google 帳號':'尚未登入';
   $('login').textContent=s?'登出':'Google 登入';$('login').disabled=false;
   hidden('lobby',!s||!!room);hidden('room',!s||!room);hidden('cloud',!s);hidden('rank',!s);if(!room)document.body.classList.remove('v510-match');
@@ -58,7 +58,7 @@ function updateAuth(s){
 async function task(fn){if(busy)return;busy=true;render();try{notice('');await fn()}catch(e){notice(e.message||'連線失敗，請重試')}finally{busy=false;render()}}
 function render(){
   hidden('lobby',!session||!!room);hidden('room',!session||!room);
-  if(!room){$('gameApp').classList.add('hidden');document.body.classList.remove('v510-match');return}
+  if(!room){$('gameApp').classList.add('hidden');document.body.classList.remove('v510-match');v550Visual();return}
   $('roomCode').textContent=room.code;$('roomStatus').textContent=room.status==='waiting'?'等待好友加入（房間保留 24 小時）':room.status==='finished'?(room.winner_side===null?'比賽和局':room.winner_side===room.me?'比賽勝利！':'比賽結束・對方獲勝'):room.status==='cancelled'?'房間已取消':(room.me==='home'?'你是主隊':'你是客隊')+'・已連線';
   $('awayName').firstChild.nodeValue=room.guest_name||'客隊';$('homeName').firstChild.nodeValue=room.host_name||'主隊';$('awayScore').textContent=room.away_score;$('homeScore').textContent=room.home_score;
   $('inning').textContent=room.inning+' / '+(room.max_innings||3)+' 局'+(room.half===0?'上':'下');$('count').textContent='B '+room.balls+'　S '+room.strikes+'　O '+room.outs;
@@ -74,7 +74,7 @@ function render(){
   for(const b of document.querySelectorAll('[data-pitch]'))b.classList.toggle('active',b.dataset.pitch===selection.pitch);
   for(const b of document.querySelectorAll('[data-zone]'))b.classList.toggle('active',Number(b.dataset.zone)===selection.zone);
   $('outside').classList.toggle('active',selection.zone===0);
-  v510Controls(playing,bat,mine);v550Controls(playing,bat);
+  v510Controls(playing,bat,mine);v550Controls(playing,bat);v550Visual();
   const done=['finished','cancelled'].includes(room.status);hidden('backLobby',!done);hidden('leaveRoom',done);
 }
 const teamNames={brothers:'中信兄弟',lions:'統一獅',monkeys:'樂天桃猿',dragons:'味全龍',guardians:'富邦悍將',hawks:'台鋼雄鷹'};
@@ -146,6 +146,36 @@ function v550Controls(playing,bat){
   add('自動守備','field_auto');
  }else{hidden('v550Meter',false);const b=add(phase==='field'?'接球！':'傳球！',phase==='field'?'catch':'field_throw');b.id='v550TimingAction';v550Tick()}
 }
+function v550Visual(){
+ const stage=$('scene'),cam=$('hitCam');
+ if(!room||room.mode!=='3d'||!room.advanced||room.status!=='playing'){
+  cam.classList.add('hidden');delete cam.dataset.fieldPhase;delete stage.dataset.onlineRunFrom;visualState=null;visualEnd=null;return;
+ }
+ const now=Date.now()+clockOffset,phase=room.phase,prev=visualState;
+ if(!prev||prev.code!==room.code||prev.rev!==room.rev){
+  if(prev?.code===room.code&&phase==='pitch'){
+   if(prev.phase==='throw'&&/封殺|雙殺|傳球失誤/.test(room.last_result||''))visualEnd={kind:'relay',until:now+850,start:now,target:prev.target||1,ground:prev.ground,double:/雙殺/.test(room.last_result)};
+   if(prev.phase==='run'&&/進壘成功|跑壘出局/.test(room.last_result||''))visualEnd={kind:'run',until:now+950,start:now,from:prev.run||3};
+  }
+  if(phase!=='pitch')visualEnd=null;
+  visualState={code:room.code,rev:room.rev,phase,target:room.field_target,ground:room.field_kind==='ground',run:room.run_base};
+ }
+ const playingField=['field','throw'].includes(phase),running=visualEnd?.kind==='run'&&now<visualEnd.until,relay=visualEnd?.kind==='relay'&&now<visualEnd.until;
+ if(!playingField&&!running&&!relay){
+  cam.classList.add('hidden');delete cam.dataset.fieldPhase;delete stage.dataset.onlineRunFrom;return;
+ }
+ cam.classList.remove('hidden');
+ if(running){
+  delete cam.dataset.fieldPhase;stage.dataset.onlineRunFrom=String(visualEnd.from);stage.dataset.onlineRunProgress=String(Math.min(1,(now-visualEnd.start)/850));return;
+ }
+ delete stage.dataset.onlineRunFrom;
+ const ground=relay?visualEnd.ground:room.field_kind==='ground',elapsed=room.field_at?now-Date.parse(room.field_at):-1000;
+ cam.dataset.fieldGround=ground?'1':'0';cam.dataset.fieldDistance=ground?'105':'280';cam.dataset.fieldSpray=ground?'14':'-18';
+ cam.dataset.fieldPhase=relay?'relay':phase==='field'?'approach':'target';
+ cam.dataset.fieldProgress=String(phase==='field'?Math.max(.12,Math.min(1,elapsed/1000)):1);
+ cam.dataset.fieldTarget=['','1B','2B','3B','HOME'][relay?visualEnd.target:room.field_target||1]||'1B';
+ cam.dataset.fieldDouble=relay&&visualEnd.double?'1':'0';
+}
 function v550Tick(){
  if(!room||!room.advanced||room.status!=='playing'||!['field','throw'].includes(room.phase)||!room.field_at)return;
  const elapsed=Date.now()+clockOffset-Date.parse(room.field_at),p=Math.max(0,Math.min(1,elapsed/2000)),b=$('v550TimingAction');
@@ -164,7 +194,7 @@ $('friendFilter').oninput=v550HistoryRender;
 async function v550History(gen){
  try{const [season,hist]=await Promise.all([rpc('season_rank'),rpc('history')]);if(gen!==authGeneration)return;
  if(!season||!Array.isArray(season.rows)||!Array.isArray(hist))return;
- $('seasonTitle').textContent=season.season+' 賽季｜勝 3 分・和 1 分・敗 0 分（好友賽積分）';
+ $('seasonTitle').textContent=season.season+' 賽季｜勝 3 分・和 1 分・敗 0 分（棄賽不計）';
  const box=$('seasonList');box.replaceChildren();
  for(const [i,r] of season.rows.entries()){const el=document.createElement('div');el.className='rank';const a=document.createElement('span'),b=document.createElement('b');a.textContent=(i+1)+'. '+r.nickname+'｜'+r.tier;b.textContent=r.points+' 分｜'+r.wins+'勝 '+r.losses+'敗 '+r.ties+'和';el.append(a,b);box.append(el)}
  if(!season.rows.length)box.textContent='本月尚無戰績';historyRows=hist;v550HistoryRender();
@@ -187,12 +217,12 @@ function v510UpdateFlight(){
   const ball=$('v510FallbackBall'),zone=Number(room.live_zone)||0;ball.style.display=flight&&p>=0&&p<=1.10?'block':'none';if(ball.style.display==='block'){ball.style.left=(50+(zone===0?18:((zone-1)%3-1)*9)*Math.min(p,1))+'%';ball.style.top=(48+Math.min(p,1)*(40+(zone===0?7:(Math.floor((zone-1)/3)-1)*4)))+'%';}
   if(bat&&room.status==='playing'&&room.phase==='swing'){for(const b of document.querySelectorAll('[data-swing]'))b.disabled=busy||!flight||elapsed<0||(b.dataset.swing==='take'?p<1:p>1.20);if(flight&&elapsed>duration+600&&!busy&&!document.hidden){const key=room.code+':'+room.rev;if(autoKey!==key){autoKey=key;action('swing',{...selection,swing:'take'})}}}
 }
-function v510Frame(){requestAnimationFrame(v510Frame);if(!document.hidden){v510UpdateFlight();v550Tick()}}
+function v510Frame(){requestAnimationFrame(v510Frame);if(!document.hidden){v510UpdateFlight();v550Tick();v550Visual()}}
 async function resume(silent=false){const generation=authGeneration;try{const r=await rpc('resume');if(generation!==authGeneration)return;if(r){room=r;render()}else if(!silent)notice('沒有進行中的房間')}catch(e){if(!silent)notice(e.message)}}
 async function poll(){
   if(!session||!room||busy||polling||document.hidden||!['waiting','playing'].includes(room.status))return;
   polling=true;const generation=authGeneration,code=room.code;
-  try{const r=await rpc('get',{code});if(generation===authGeneration&&room?.code===code&&!busy&&r.rev>=room.rev){const was=room.status;room=r;render();notice('');if(was!==r.status&&r.status==='finished')ranking()}}
+  try{const r=await rpc('get',{code});if(generation===authGeneration&&room?.code===code&&!busy&&r.rev>=room.rev){const was=room.status;room=r;render();notice('');if(was!==r.status&&r.status==='finished'){ranking();v550Catalog().catch(()=>{})}}}
   catch(e){if(generation===authGeneration)notice('同步暫時失敗，重新連線中：'+e.message)}
   finally{polling=false}
 }
@@ -219,4 +249,4 @@ client.auth.getSession().then(({data,error})=>{if(error)notice(error.message);up
 client.auth.onAuthStateChange((_event,s)=>setTimeout(()=>updateAuth(s),0));
 setInterval(poll,700);requestAnimationFrame(v510Frame);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});window.addEventListener('online',poll);
 });
-</script><script type="module" src="baseball-3d.js?v=510"></script></body></html>
+</script><script type="module" src="baseball-3d.js?v=550"></script></body></html>
