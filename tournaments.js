@@ -237,8 +237,10 @@ function formatEventDate(dateValue, timeValue = '') {
   const raw = String(dateValue || '');
   const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!match) return { main: raw || '日期未定', sub: timeValue || '' };
+  const calendarDate = new Date(`${match[1]}-${match[2]}-${match[3]}T00:00:00Z`);
+  const weekday = Number.isNaN(calendarDate.getTime()) ? '' : `(${'日一二三四五六'[calendarDate.getUTCDay()]})`;
   return {
-    main: `${Number(match[2])}/${Number(match[3])}`,
+    main: `${Number(match[2])}/${Number(match[3])}${weekday}`,
     sub: `${match[1]}${timeValue ? ` · ${timeValue}` : ''}`
   };
 }
