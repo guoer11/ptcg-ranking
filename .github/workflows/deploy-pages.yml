@@ -68,6 +68,7 @@ jobs:
           node --check history-center.js
           node --check history-knockout.js
           node tests/history-center.test.cjs
+          node tests/tournament-weekday.test.cjs
           node tests/pairing-collapse.test.cjs
           node tests/multi-player-watch.test.cjs
           node tests/multi-player-badges.test.cjs
