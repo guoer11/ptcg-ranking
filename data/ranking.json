@@ -2,7 +2,7 @@
   "season": "2026-27",
   "season_start": "2026-09-01",
   "tracking_end": "2027-07-31",
-  "updated_at": "2026-12-01T00:05:24+08:00",
+  "updated_at": "2026-12-01T14:45:28+08:00",
   "source": "https://asia.pokemon-card.com/tw/mypage/ranking/",
   "groups": {
     "Master": [
@@ -4824,14 +4824,6 @@
       },
       {
         "rank": 589,
-        "name": "CAIHANYU",
-        "player_id": "tw94451081",
-        "region": "基隆市",
-        "points": 10,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw94451081/"
-      },
-      {
-        "rank": 589,
         "name": "CY",
         "player_id": "tw50438996",
         "region": "新竹市",
@@ -5149,6 +5141,14 @@
         "region": "新北市",
         "points": 10,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24266071/"
+      },
+      {
+        "rank": 589,
+        "name": "Peacelove",
+        "player_id": "tw94451081",
+        "region": "基隆市",
+        "points": 10,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw94451081/"
       },
       {
         "rank": 589,
