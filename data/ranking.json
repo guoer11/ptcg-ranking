@@ -2,7 +2,7 @@
   "season": "2026-27",
   "season_start": "2026-09-01",
   "tracking_end": "2027-07-31",
-  "updated_at": "2026-12-02T00:05:24+08:00",
+  "updated_at": "2026-12-02T21:49:55+08:00",
   "source": "https://asia.pokemon-card.com/tw/mypage/ranking/",
   "groups": {
     "Master": [
@@ -32562,19 +32562,19 @@
       },
       {
         "rank": 83,
+        "name": "********************",
+        "player_id": "tw00060663",
+        "region": "新北市",
+        "points": 33,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw00060663/"
+      },
+      {
+        "rank": 83,
         "name": "BOWN",
         "player_id": "tw18059812",
         "region": "新北市",
         "points": 33,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18059812/"
-      },
-      {
-        "rank": 83,
-        "name": "Cola",
-        "player_id": "tw00060663",
-        "region": "新北市",
-        "points": 33,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw00060663/"
       },
       {
         "rank": 85,
