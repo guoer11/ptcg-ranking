@@ -2,6 +2,16 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "tournaments-2026-12-02T17:07:37+08:00",
+      "type": "tournaments",
+      "title": "賽事資訊更新",
+      "updated_at": "2026-12-02T17:07:37+08:00",
+      "summary": "例行檢查完成；賽事可見內容無變動",
+      "details": [],
+      "notified": false,
+      "trigger_source": "主排程（Supabase）"
+    },
+    {
       "id": "tournaments-2026-12-02T14:55:07+08:00",
       "type": "tournaments",
       "title": "賽事資訊更新",
@@ -39,23 +49,6 @@
       "summary": "例行檢查完成；賽事可見內容無變動",
       "details": [],
       "notified": false,
-      "trigger_source": "主排程（Supabase）"
-    },
-    {
-      "id": "tournaments-2026-12-01T17:07:42+08:00",
-      "type": "tournaments",
-      "title": "賽事資訊更新",
-      "updated_at": "2026-12-01T17:07:42+08:00",
-      "summary": "新增成績 6 場",
-      "details": [
-        "新增官方成績｜#68812｜2026-11-14｜南瓜鎮｜新北市｜8 筆",
-        "新增官方成績｜#68405｜2026-11-15｜玖零玩具｜臺南市｜8 筆",
-        "新增官方成績｜#71968｜2026-11-22｜一起玩玩具屋｜臺南市｜8 筆",
-        "新增官方成績｜#71979｜2026-11-22｜周周GO玩具 森林1店｜臺北市｜8 筆",
-        "新增官方成績｜#71893｜2026-11-29｜新世紀遊戲館｜新竹市｜64 筆",
-        "新增官方成績｜#71989｜2026-11-29｜雙子-高雄鹽埕店｜高雄市｜8 筆"
-      ],
-      "notified": true,
       "trigger_source": "主排程（Supabase）"
     }
   ]
