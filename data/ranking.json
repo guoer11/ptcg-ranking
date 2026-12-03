@@ -2,7 +2,7 @@
   "season": "2026-27",
   "season_start": "2026-09-01",
   "tracking_end": "2027-07-31",
-  "updated_at": "2026-12-03T00:05:26+08:00",
+  "updated_at": "2026-12-04T00:05:37+08:00",
   "source": "https://asia.pokemon-card.com/tw/mypage/ranking/",
   "groups": {
     "Master": [
@@ -32130,7 +32130,7 @@
       },
       {
         "rank": 29,
-        "name": "Abner-N1ARK",
+        "name": "Abner-BCR",
         "player_id": "tw71084142",
         "region": "高雄市",
         "points": 78,
