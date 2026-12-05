@@ -2,6 +2,16 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "ranking-2026-12-06T00:05:21+08:00",
+      "type": "ranking",
+      "title": "排行榜資料更新",
+      "updated_at": "2026-12-06T00:05:21+08:00",
+      "summary": "例行檢查完成；官方排名無變動",
+      "details": [],
+      "notified": false,
+      "trigger_source": "主排程（Supabase）"
+    },
+    {
       "id": "ranking-2026-12-05T07:11:04+08:00",
       "type": "ranking",
       "title": "排行榜資料更新",
@@ -42,38 +52,6 @@
         "Senior｜tw71084142｜暱稱 Abner-N1ARK → Abner-BCR"
       ],
       "notified": false,
-      "trigger_source": "主排程（Supabase）"
-    },
-    {
-      "id": "ranking-2026-12-03T00:05:26+08:00",
-      "type": "ranking",
-      "title": "排行榜資料更新",
-      "updated_at": "2026-12-03T00:05:26+08:00",
-      "summary": "有效排名變動：名次 1689、積分 23、進榜 0、離榜 0",
-      "details": [
-        "Master：名次 913、積分 13",
-        "Senior：名次 770、積分 8",
-        "Junior：名次 6、積分 2",
-        "Master｜tw32020032｜名次 15 → 14",
-        "Master｜tw46076033｜名次 16 → 15",
-        "Master｜tw10141695｜名次 14 → 15；積分 116 → 110",
-        "Master｜tw43380150｜名次 16 → 15",
-        "Master｜tw22529091｜名次 36 → 35",
-        "Master｜tw97885633｜名次 35 → 36；積分 84 → 82",
-        "Master｜tw35707148｜名次 37 → 36",
-        "Master｜tw45806310｜名次 61 → 59",
-        "Master｜tw37556303｜名次 62 → 60",
-        "Master｜tw10467123｜名次 62 → 60",
-        "Master｜tw78657682｜名次 56 → 60；積分 70 → 66",
-        "Master｜tw60273793｜名次 64 → 63",
-        "Master｜tw98129328｜名次 65 → 64",
-        "Master｜tw52194649｜名次 66 → 65",
-        "Master｜tw88506619｜名次 66 → 65",
-        "Master｜tw66459371｜名次 68 → 67",
-        "Master｜tw68763677｜名次 68 → 67",
-        "其餘 1673 筆細節省略"
-      ],
-      "notified": true,
       "trigger_source": "主排程（Supabase）"
     }
   ]
