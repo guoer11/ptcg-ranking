@@ -1,0 +1,12 @@
+{
+  "format": "ptcg-player-identity-v1",
+  "cipher": "AES-256-GCM",
+  "key_wrap": "RSA-OAEP-SHA256",
+  "aad": "cHRjZy1wbGF5ZXItaWRlbnRpdHktdjE=",
+  "nonce": "1akabKyrEimoRISA",
+  "wrapped_key": "jGGLpoVg295a8TgsYoMwBsIHa6J8TJuxchcIpSz+rRNqFCW157JcaSDgsnnJaX9Lnjv+u+D3VEg32swyS8MNKX+KsqoiOYEg+tczIfsaxjiUIWT/qcFxZ9jGpRmmRB/UMXp7jGiegWkCSL3KCnlApGh5Z0q9DFfntnUrrm2M9iIcexTl3ZTpi5MgmmPYiYpz6QWq+A3obphlACr72kfYMtAqzNwebT7BmdbMRT4/gMieBcDUOWyOmMr2ICEHX9grijflvIMJqFctsgE78MkjpW0F7XchAcqi5xSPsekPzeStSJvv90z74gE8A34KglsEuEN9Os7gdaCX2qCrfOmJr7ETpL4yn9KR/FQqhirkPUiB7Ev/uOoZhMAAzEQWiRn9byUvMBCJ3e+a1qE0rM7r0EZAfN5cIPxZdhnSsn5NqnauYw7zsplo7C1fq/gtKPnS1wbEgXWXS4AgW1kGRj1/vPgtLKmQlK07rxkx20+kMfQY/wrUJOVGiro3eGHhrWPZ",
+  "ciphertext": "E7xqfaJ4O6uvd+hr1XBVwhdDizDFam7D9LMzLVjFWhLx8kUpWb1MksrW2+hF4SCyNFF6viPE6YsQoVDPDApWSKoeFxaymr8sKpBopHGV23VbGgTT/J/V0u1sKP/agO7VkMsnSJw8StsdQw+BfHyyOqmkaTEFrsKY3e13n3dfl6J1fT8KuqKEdJgri20v2IWMtXJd899Fj1jIaQ==",
+  "plaintext_sha256": "83ac3aa2b8f43efad1c1c12f8a409e93861e8038a680ebd3f360f62efba74fea",
+  "updated_at": "2026-12-07T11:11:00+08:00",
+  "count": 1
+}

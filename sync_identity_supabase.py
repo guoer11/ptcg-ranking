@@ -35,6 +35,7 @@ def main() -> None:
     override_paths = [
         Path("data/player_identity_overrides.enc.json"),
         Path("data/player_identity_20261114_additions.enc.json"),
+        Path("data/player_identity_20261207_corrections.enc.json"),
     ]
     applied = False
     for overrides_path in override_paths:
