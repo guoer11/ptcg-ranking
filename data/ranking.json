@@ -2,7 +2,7 @@
   "season": "2026-27",
   "season_start": "2026-09-01",
   "tracking_end": "2027-07-31",
-  "updated_at": "2026-12-09T09:49:45+08:00",
+  "updated_at": "2026-12-10T00:05:26+08:00",
   "source": "https://asia.pokemon-card.com/tw/mypage/ranking/",
   "groups": {
     "Master": [
@@ -223,7 +223,15 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw75551324/"
       },
       {
-        "rank": 28,
+        "rank": 26,
+        "name": "StrongOrange",
+        "player_id": "tw97885633",
+        "region": "臺南市",
+        "points": 94,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw97885633/"
+      },
+      {
+        "rank": 29,
         "name": "AndyChou",
         "player_id": "tw44127879",
         "region": "新北市",
@@ -231,7 +239,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw44127879/"
       },
       {
-        "rank": 28,
+        "rank": 29,
         "name": "ScreamTail",
         "player_id": "tw42619935",
         "region": "臺南市",
@@ -239,7 +247,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw42619935/"
       },
       {
-        "rank": 30,
+        "rank": 31,
         "name": "JYHSU",
         "player_id": "tw49759795",
         "region": "新北市",
@@ -247,7 +255,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw49759795/"
       },
       {
-        "rank": 31,
+        "rank": 32,
         "name": "TCGSTORE_MASSA",
         "player_id": "tw85147749",
         "region": "臺北市",
@@ -255,7 +263,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw85147749/"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "name": "HOME洋",
         "player_id": "tw77699656",
         "region": "高雄市",
@@ -263,7 +271,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77699656/"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "name": "TopCard_Fu",
         "player_id": "tw77877383",
         "region": "新竹縣",
@@ -271,7 +279,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77877383/"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "name": "lkkder",
         "player_id": "tw06441088",
         "region": "高雄市",
@@ -279,7 +287,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw06441088/"
       },
       {
-        "rank": 35,
+        "rank": 36,
         "name": "R3drum",
         "player_id": "tw22529091",
         "region": "臺北市",
@@ -287,15 +295,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw22529091/"
       },
       {
-        "rank": 36,
-        "name": "StrongOrange",
-        "player_id": "tw97885633",
-        "region": "臺南市",
-        "points": 82,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw97885633/"
-      },
-      {
-        "rank": 36,
+        "rank": 37,
         "name": "ThunderUp",
         "player_id": "tw35707148",
         "region": "臺南市",
@@ -472,6 +472,14 @@
       },
       {
         "rank": 59,
+        "name": "Yeen",
+        "player_id": "tw73048413",
+        "region": "臺南市",
+        "points": 68,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw73048413/"
+      },
+      {
+        "rank": 60,
         "name": "罐頭",
         "player_id": "tw45806310",
         "region": "高雄市",
@@ -479,7 +487,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw45806310/"
       },
       {
-        "rank": 60,
+        "rank": 61,
         "name": "B.N.C_yu-ting",
         "player_id": "tw37556303",
         "region": "高雄市",
@@ -487,7 +495,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw37556303/"
       },
       {
-        "rank": 60,
+        "rank": 61,
         "name": "TEAM_David",
         "player_id": "tw10467123",
         "region": "臺北市",
@@ -495,7 +503,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw10467123/"
       },
       {
-        "rank": 60,
+        "rank": 61,
         "name": "cianbojheng",
         "player_id": "tw78657682",
         "region": "高雄市",
@@ -503,7 +511,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw78657682/"
       },
       {
-        "rank": 63,
+        "rank": 64,
         "name": "Yang",
         "player_id": "tw60273793",
         "region": "高雄市",
@@ -511,7 +519,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw60273793/"
       },
       {
-        "rank": 64,
+        "rank": 65,
         "name": "Leo",
         "player_id": "tw98129328",
         "region": "新竹縣",
@@ -519,7 +527,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw98129328/"
       },
       {
-        "rank": 65,
+        "rank": 66,
         "name": "OP_TheCry",
         "player_id": "tw52194649",
         "region": "臺中市",
@@ -527,7 +535,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw52194649/"
       },
       {
-        "rank": 65,
+        "rank": 66,
         "name": "Smallghosthead",
         "player_id": "tw88506619",
         "region": "新北市",
@@ -535,7 +543,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw88506619/"
       },
       {
-        "rank": 67,
+        "rank": 68,
         "name": "Shooting",
         "player_id": "tw66459371",
         "region": "臺北市",
@@ -543,7 +551,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw66459371/"
       },
       {
-        "rank": 67,
+        "rank": 68,
         "name": "ms0304711",
         "player_id": "tw68763677",
         "region": "臺北市",
@@ -551,7 +559,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw68763677/"
       },
       {
-        "rank": 69,
+        "rank": 70,
         "name": "Corgi",
         "player_id": "tw12035691",
         "region": "基隆市",
@@ -559,7 +567,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw12035691/"
       },
       {
-        "rank": 69,
+        "rank": 70,
         "name": "Jiao",
         "player_id": "tw78403870",
         "region": "新北市",
@@ -567,15 +575,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw78403870/"
       },
       {
-        "rank": 69,
-        "name": "Yeen",
-        "player_id": "tw73048413",
-        "region": "臺南市",
-        "points": 60,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw73048413/"
-      },
-      {
-        "rank": 69,
+        "rank": 70,
         "name": "abao",
         "player_id": "tw26582888",
         "region": "高雄市",
@@ -888,6 +888,14 @@
       },
       {
         "rank": 109,
+        "name": "Stan",
+        "player_id": "tw99958274",
+        "region": "新北市",
+        "points": 47,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw99958274/"
+      },
+      {
+        "rank": 109,
         "name": "應威德",
         "player_id": "tw89449964",
         "region": "新北市",
@@ -895,7 +903,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw89449964/"
       },
       {
-        "rank": 112,
+        "rank": 113,
         "name": "DaiDai",
         "player_id": "tw73358187",
         "region": "臺北市",
@@ -903,7 +911,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw73358187/"
       },
       {
-        "rank": 112,
+        "rank": 113,
         "name": "GUAN-LUN-CHEN",
         "player_id": "tw01012666",
         "region": "新北市",
@@ -911,7 +919,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw01012666/"
       },
       {
-        "rank": 112,
+        "rank": 113,
         "name": "Iyiu",
         "player_id": "tw57615176",
         "region": "彰化縣",
@@ -919,7 +927,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw57615176/"
       },
       {
-        "rank": 112,
+        "rank": 113,
         "name": "Kyrie",
         "player_id": "tw53540804",
         "region": "新北市",
@@ -927,7 +935,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw53540804/"
       },
       {
-        "rank": 116,
+        "rank": 117,
         "name": "DONG_JI_WU",
         "player_id": "tw59054436",
         "region": "臺中市",
@@ -935,7 +943,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw59054436/"
       },
       {
-        "rank": 116,
+        "rank": 117,
         "name": "Jester",
         "player_id": "tw63343435",
         "region": "彰化縣",
@@ -943,7 +951,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63343435/"
       },
       {
-        "rank": 116,
+        "rank": 117,
         "name": "Jia",
         "player_id": "tw84991038",
         "region": "臺南市",
@@ -951,7 +959,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw84991038/"
       },
       {
-        "rank": 116,
+        "rank": 117,
         "name": "Sean",
         "player_id": "tw66588143",
         "region": "臺南市",
@@ -959,7 +967,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw66588143/"
       },
       {
-        "rank": 116,
+        "rank": 117,
         "name": "YU",
         "player_id": "tw48828788",
         "region": "臺北市",
@@ -967,7 +975,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw48828788/"
       },
       {
-        "rank": 116,
+        "rank": 117,
         "name": "薄荷Echo",
         "player_id": "tw55332465",
         "region": "高雄市",
@@ -975,7 +983,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw55332465/"
       },
       {
-        "rank": 122,
+        "rank": 123,
         "name": "HornyBat",
         "player_id": "tw81886933",
         "region": "臺北市",
@@ -983,7 +991,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw81886933/"
       },
       {
-        "rank": 122,
+        "rank": 123,
         "name": "Zhaorui",
         "player_id": "tw88780324",
         "region": "臺中市",
@@ -991,7 +999,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw88780324/"
       },
       {
-        "rank": 122,
+        "rank": 123,
         "name": "ting",
         "player_id": "tw18906406",
         "region": "新北市",
@@ -999,7 +1007,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18906406/"
       },
       {
-        "rank": 125,
+        "rank": 126,
         "name": "BonBon",
         "player_id": "tw33785925",
         "region": "新竹市",
@@ -1007,7 +1015,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw33785925/"
       },
       {
-        "rank": 125,
+        "rank": 126,
         "name": "DCG_J35815916",
         "player_id": "tw09574160",
         "region": "高雄市",
@@ -1015,7 +1023,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw09574160/"
       },
       {
-        "rank": 125,
+        "rank": 126,
         "name": "Ming",
         "player_id": "tw90996252",
         "region": "宜蘭縣",
@@ -1023,7 +1031,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw90996252/"
       },
       {
-        "rank": 125,
+        "rank": 126,
         "name": "Ming",
         "player_id": "tw21601458",
         "region": "高雄市",
@@ -1031,7 +1039,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw21601458/"
       },
       {
-        "rank": 125,
+        "rank": 126,
         "name": "bamboo",
         "player_id": "tw65483922",
         "region": "新北市",
@@ -1039,7 +1047,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw65483922/"
       },
       {
-        "rank": 125,
+        "rank": 126,
         "name": "soraPanic",
         "player_id": "tw46423373",
         "region": "臺北市",
@@ -1047,7 +1055,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw46423373/"
       },
       {
-        "rank": 131,
+        "rank": 132,
         "name": "Aragari",
         "player_id": "tw92466220",
         "region": "新竹縣",
@@ -1055,7 +1063,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw92466220/"
       },
       {
-        "rank": 131,
+        "rank": 132,
         "name": "Smallku2782",
         "player_id": "tw28510545",
         "region": "新北市",
@@ -1063,7 +1071,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw28510545/"
       },
       {
-        "rank": 131,
+        "rank": 132,
         "name": "TCGSTORE_HSUAN",
         "player_id": "tw49340794",
         "region": "臺北市",
@@ -1071,7 +1079,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw49340794/"
       },
       {
-        "rank": 131,
+        "rank": 132,
         "name": "Yuh",
         "player_id": "tw11642031",
         "region": "高雄市",
@@ -1079,7 +1087,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw11642031/"
       },
       {
-        "rank": 131,
+        "rank": 132,
         "name": "南呱",
         "player_id": "tw32214798",
         "region": "雲林縣",
@@ -1087,7 +1095,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw32214798/"
       },
       {
-        "rank": 136,
+        "rank": 137,
         "name": "CARDGAMECEO",
         "player_id": "tw56970260",
         "region": "臺中市",
@@ -1095,7 +1103,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw56970260/"
       },
       {
-        "rank": 136,
+        "rank": 137,
         "name": "SemagJC",
         "player_id": "tw42455002",
         "region": "新北市",
@@ -1103,7 +1111,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw42455002/"
       },
       {
-        "rank": 136,
+        "rank": 137,
         "name": "Shanks",
         "player_id": "tw28750216",
         "region": "新北市",
@@ -1111,7 +1119,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw28750216/"
       },
       {
-        "rank": 136,
+        "rank": 137,
         "name": "TaipeiCCC",
         "player_id": "tw45696531",
         "region": "臺北市",
@@ -1119,7 +1127,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw45696531/"
       },
       {
-        "rank": 136,
+        "rank": 137,
         "name": "TonyYeh",
         "player_id": "tw11612248",
         "region": "新北市",
@@ -1127,7 +1135,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw11612248/"
       },
       {
-        "rank": 136,
+        "rank": 137,
         "name": "dented-Dusknoir",
         "player_id": "tw32830944",
         "region": "彰化縣",
@@ -1135,7 +1143,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw32830944/"
       },
       {
-        "rank": 136,
+        "rank": 137,
         "name": "hyc",
         "player_id": "tw41286139",
         "region": "新竹市",
@@ -1143,7 +1151,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw41286139/"
       },
       {
-        "rank": 136,
+        "rank": 137,
         "name": "wiishindra",
         "player_id": "tw05980017",
         "region": "彰化縣",
@@ -1151,7 +1159,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw05980017/"
       },
       {
-        "rank": 144,
+        "rank": 145,
         "name": "DCG_01",
         "player_id": "tw24854365",
         "region": "新竹縣",
@@ -1159,15 +1167,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24854365/"
       },
       {
-        "rank": 144,
-        "name": "Stan",
-        "player_id": "tw99958274",
-        "region": "新北市",
-        "points": 39,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw99958274/"
-      },
-      {
-        "rank": 144,
+        "rank": 145,
         "name": "安茲烏爾恭",
         "player_id": "tw18468179",
         "region": "新北市",
@@ -1232,6 +1232,14 @@
       },
       {
         "rank": 147,
+        "name": "llin",
+        "player_id": "tw67984683",
+        "region": "臺南市",
+        "points": 38,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw67984683/"
+      },
+      {
+        "rank": 147,
         "name": "mj730709",
         "player_id": "tw66591069",
         "region": "新北市",
@@ -1255,7 +1263,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63508480/"
       },
       {
-        "rank": 157,
+        "rank": 158,
         "name": "Sean666",
         "player_id": "tw46437830",
         "region": "臺中市",
@@ -1263,7 +1271,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw46437830/"
       },
       {
-        "rank": 157,
+        "rank": 158,
         "name": "Xinyu",
         "player_id": "tw67716132",
         "region": "臺北市",
@@ -1271,7 +1279,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw67716132/"
       },
       {
-        "rank": 157,
+        "rank": 158,
         "name": "Yujie",
         "player_id": "tw04061481",
         "region": "桃園市",
@@ -1279,7 +1287,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw04061481/"
       },
       {
-        "rank": 157,
+        "rank": 158,
         "name": "Zhe",
         "player_id": "tw37257975",
         "region": "新北市",
@@ -1287,7 +1295,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw37257975/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "7b",
         "player_id": "tw69372013",
         "region": "臺中市",
@@ -1295,7 +1303,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw69372013/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "DCG_Bear",
         "player_id": "tw96137948",
         "region": "屏東縣",
@@ -1303,7 +1311,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw96137948/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "DCG_M1DSKY",
         "player_id": "tw16152234",
         "region": "新竹市",
@@ -1311,7 +1319,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw16152234/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "GMS_Mew",
         "player_id": "tw67759215",
         "region": "新北市",
@@ -1319,7 +1327,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw67759215/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "HSUHSIOUHAO",
         "player_id": "tw75922385",
         "region": "高雄市",
@@ -1327,7 +1335,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw75922385/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "KCyen",
         "player_id": "tw47904340",
         "region": "宜蘭縣",
@@ -1335,7 +1343,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw47904340/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "Leon",
         "player_id": "tw27395288",
         "region": "新北市",
@@ -1343,7 +1351,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw27395288/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "Mr.Chiang",
         "player_id": "tw79723871",
         "region": "苗栗縣",
@@ -1351,7 +1359,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79723871/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "Nkrs",
         "player_id": "tw29121960",
         "region": "新北市",
@@ -1359,7 +1367,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw29121960/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "Okra",
         "player_id": "tw50328610",
         "region": "新北市",
@@ -1367,7 +1375,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw50328610/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "Tony777",
         "player_id": "tw89297350",
         "region": "臺中市",
@@ -1375,7 +1383,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw89297350/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "XiaoJun",
         "player_id": "tw16645990",
         "region": "臺中市",
@@ -1383,7 +1391,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw16645990/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "andreee",
         "player_id": "tw85823053",
         "region": "新北市",
@@ -1391,7 +1399,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw85823053/"
       },
       {
-        "rank": 161,
+        "rank": 162,
         "name": "jj9990253",
         "player_id": "tw41805810",
         "region": "新北市",
@@ -1399,7 +1407,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw41805810/"
       },
       {
-        "rank": 175,
+        "rank": 176,
         "name": "OP_FAN",
         "player_id": "tw63573774",
         "region": "臺中市",
@@ -1407,7 +1415,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63573774/"
       },
       {
-        "rank": 175,
+        "rank": 176,
         "name": "XJH_HANGO",
         "player_id": "tw67199394",
         "region": "新北市",
@@ -1415,7 +1423,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw67199394/"
       },
       {
-        "rank": 175,
+        "rank": 176,
         "name": "Yampi",
         "player_id": "tw38784734",
         "region": "高雄市",
@@ -1423,7 +1431,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw38784734/"
       },
       {
-        "rank": 178,
+        "rank": 179,
         "name": "1212wr",
         "player_id": "tw15533641",
         "region": "新北市",
@@ -1431,7 +1439,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw15533641/"
       },
       {
-        "rank": 178,
+        "rank": 179,
         "name": ":(",
         "player_id": "tw50858481",
         "region": "桃園市",
@@ -1439,7 +1447,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw50858481/"
       },
       {
-        "rank": 178,
+        "rank": 179,
         "name": "Daniel1221",
         "player_id": "tw18276049",
         "region": "新北市",
@@ -1447,7 +1455,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18276049/"
       },
       {
-        "rank": 178,
+        "rank": 179,
         "name": "Han",
         "player_id": "tw87263527",
         "region": "高雄市",
@@ -1455,7 +1463,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw87263527/"
       },
       {
-        "rank": 178,
+        "rank": 179,
         "name": "Lora",
         "player_id": "tw21820105",
         "region": "桃園市",
@@ -1463,7 +1471,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw21820105/"
       },
       {
-        "rank": 178,
+        "rank": 179,
         "name": "Mazu",
         "player_id": "tw37918429",
         "region": "桃園市",
@@ -1471,7 +1479,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw37918429/"
       },
       {
-        "rank": 178,
+        "rank": 179,
         "name": "NiGHT",
         "player_id": "tw35717087",
         "region": "臺南市",
@@ -1479,7 +1487,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw35717087/"
       },
       {
-        "rank": 178,
+        "rank": 179,
         "name": "Raptor",
         "player_id": "tw62315993",
         "region": "桃園市",
@@ -1487,7 +1495,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw62315993/"
       },
       {
-        "rank": 178,
+        "rank": 179,
         "name": "umeya",
         "player_id": "tw45713741",
         "region": "新竹市",
@@ -1495,7 +1503,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw45713741/"
       },
       {
-        "rank": 187,
+        "rank": 188,
         "name": "Lorenzo",
         "player_id": "tw90601321",
         "region": "高雄市",
@@ -1503,7 +1511,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw90601321/"
       },
       {
-        "rank": 187,
+        "rank": 188,
         "name": "Ming",
         "player_id": "tw02106832",
         "region": "臺中市",
@@ -1511,7 +1519,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw02106832/"
       },
       {
-        "rank": 187,
+        "rank": 188,
         "name": "Osborn",
         "player_id": "tw07020662",
         "region": "臺北市",
@@ -1519,7 +1527,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw07020662/"
       },
       {
-        "rank": 187,
+        "rank": 188,
         "name": "Rjjiang",
         "player_id": "tw59882595",
         "region": "臺中市",
@@ -1527,7 +1535,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw59882595/"
       },
       {
-        "rank": 187,
+        "rank": 188,
         "name": "ShaArRK",
         "player_id": "tw51496473",
         "region": "桃園市",
@@ -1535,7 +1543,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw51496473/"
       },
       {
-        "rank": 187,
+        "rank": 188,
         "name": "SmallOK",
         "player_id": "tw63054410",
         "region": "臺南市",
@@ -1543,7 +1551,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63054410/"
       },
       {
-        "rank": 187,
+        "rank": 188,
         "name": "bobo",
         "player_id": "tw62806099",
         "region": "臺中市",
@@ -1551,7 +1559,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw62806099/"
       },
       {
-        "rank": 187,
+        "rank": 188,
         "name": "jeremychen",
         "player_id": "tw71550438",
         "region": "花蓮縣",
@@ -1559,7 +1567,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw71550438/"
       },
       {
-        "rank": 187,
+        "rank": 188,
         "name": "omi",
         "player_id": "tw96801156",
         "region": "高雄市",
@@ -1567,7 +1575,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw96801156/"
       },
       {
-        "rank": 187,
+        "rank": 188,
         "name": "狡猾的路人甲",
         "player_id": "tw88860465",
         "region": "臺南市",
@@ -1575,7 +1583,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw88860465/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "0645124010615",
         "player_id": "tw59914357",
         "region": "桃園市",
@@ -1583,7 +1591,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw59914357/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "Camus",
         "player_id": "tw66520026",
         "region": "新竹縣",
@@ -1591,7 +1599,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw66520026/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "Jack",
         "player_id": "tw77414759",
         "region": "臺北市",
@@ -1599,7 +1607,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77414759/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "Jerry",
         "player_id": "tw09468385",
         "region": "臺北市",
@@ -1607,7 +1615,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw09468385/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "Lastdaymeet",
         "player_id": "tw55210501",
         "region": "苗栗縣",
@@ -1615,7 +1623,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw55210501/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "LeeKai",
         "player_id": "tw26670105",
         "region": "臺北市",
@@ -1623,7 +1631,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw26670105/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "MoonCake",
         "player_id": "tw30898169",
         "region": "新北市",
@@ -1631,7 +1639,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw30898169/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "Stanley.LAI",
         "player_id": "tw29404493",
         "region": "臺中市",
@@ -1639,7 +1647,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw29404493/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "Tzuyi",
         "player_id": "tw09261132",
         "region": "高雄市",
@@ -1647,7 +1655,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw09261132/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "Vrttw",
         "player_id": "tw40722297",
         "region": "臺北市",
@@ -1655,7 +1663,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw40722297/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "YANG",
         "player_id": "tw77679011",
         "region": "桃園市",
@@ -1663,7 +1671,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77679011/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "kingkinglin",
         "player_id": "tw09490592",
         "region": "新北市",
@@ -1671,7 +1679,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw09490592/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "kojiloo",
         "player_id": "tw38671111",
         "region": "新北市",
@@ -1679,7 +1687,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw38671111/"
       },
       {
-        "rank": 197,
+        "rank": 198,
         "name": "vincent",
         "player_id": "tw16728082",
         "region": "新北市",
@@ -1687,7 +1695,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw16728082/"
       },
       {
-        "rank": 211,
+        "rank": 212,
         "name": "3Dlong2",
         "player_id": "tw18480972",
         "region": "南投縣",
@@ -1695,7 +1703,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18480972/"
       },
       {
-        "rank": 211,
+        "rank": 212,
         "name": "Maomao",
         "player_id": "tw79180495",
         "region": "新北市",
@@ -1703,7 +1711,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79180495/"
       },
       {
-        "rank": 211,
+        "rank": 212,
         "name": "Mora",
         "player_id": "tw12229939",
         "region": "嘉義市",
@@ -1711,7 +1719,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw12229939/"
       },
       {
-        "rank": 211,
+        "rank": 212,
         "name": "N1-Bear",
         "player_id": "tw02367054",
         "region": "屏東縣",
@@ -1719,7 +1727,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw02367054/"
       },
       {
-        "rank": 211,
+        "rank": 212,
         "name": "PPT_Salmon",
         "player_id": "tw49159270",
         "region": "臺中市",
@@ -1727,7 +1735,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw49159270/"
       },
       {
-        "rank": 211,
+        "rank": 212,
         "name": "Seafoodking",
         "player_id": "tw82818959",
         "region": "桃園市",
@@ -1735,7 +1743,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw82818959/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "Bear'sParty",
         "player_id": "tw96922965",
         "region": "屏東縣",
@@ -1743,7 +1751,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw96922965/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "CH",
         "player_id": "tw44874553",
         "region": "高雄市",
@@ -1751,7 +1759,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw44874553/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "Lin",
         "player_id": "tw74542521",
         "region": "新北市",
@@ -1759,7 +1767,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw74542521/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "Lucas",
         "player_id": "tw95547681",
         "region": "宜蘭縣",
@@ -1767,7 +1775,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw95547681/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "Owen",
         "player_id": "tw13120137",
         "region": "新北市",
@@ -1775,7 +1783,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13120137/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "PiJie",
         "player_id": "tw81599190",
         "region": "新竹市",
@@ -1783,7 +1791,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw81599190/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "Ptcg_Ray_520",
         "player_id": "tw72908156",
         "region": "花蓮縣",
@@ -1791,7 +1799,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw72908156/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "SheuCheWei",
         "player_id": "tw36138720",
         "region": "臺北市",
@@ -1799,7 +1807,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw36138720/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "Siang",
         "player_id": "tw75380665",
         "region": "臺中市",
@@ -1807,7 +1815,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw75380665/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "Wen",
         "player_id": "tw08814300",
         "region": "新北市",
@@ -1815,7 +1823,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw08814300/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "Will",
         "player_id": "tw95120042",
         "region": "臺中市",
@@ -1823,7 +1831,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw95120042/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "XJH_KC",
         "player_id": "tw66134077",
         "region": "嘉義縣",
@@ -1831,7 +1839,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw66134077/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "Yuan._84",
         "player_id": "tw12769027",
         "region": "新北市",
@@ -1839,7 +1847,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw12769027/"
       },
       {
-        "rank": 217,
+        "rank": 218,
         "name": "Yuki",
         "player_id": "tw57767899",
         "region": "桃園市",
@@ -1847,7 +1855,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw57767899/"
       },
       {
-        "rank": 231,
+        "rank": 232,
         "name": "Jerry",
         "player_id": "tw84382822",
         "region": "高雄市",
@@ -1855,7 +1863,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw84382822/"
       },
       {
-        "rank": 231,
+        "rank": 232,
         "name": "XJH_Fengshen",
         "player_id": "tw15026318",
         "region": "新北市",
@@ -1863,7 +1871,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw15026318/"
       },
       {
-        "rank": 231,
+        "rank": 232,
         "name": "hhh17653",
         "player_id": "tw69804633",
         "region": "宜蘭縣",
@@ -1871,7 +1879,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw69804633/"
       },
       {
-        "rank": 231,
+        "rank": 232,
         "name": "kazma",
         "player_id": "tw04461037",
         "region": "臺北市",
@@ -1879,7 +1887,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw04461037/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "7Hao",
         "player_id": "tw72829984",
         "region": "臺北市",
@@ -1887,7 +1895,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw72829984/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "DaZhong",
         "player_id": "tw45609612",
         "region": "高雄市",
@@ -1895,7 +1903,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw45609612/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "Eason",
         "player_id": "tw59471628",
         "region": "基隆市",
@@ -1903,7 +1911,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw59471628/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "GHG_Faye",
         "player_id": "tw38086655",
         "region": "臺北市",
@@ -1911,7 +1919,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw38086655/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "GMS-YO",
         "player_id": "tw93955100",
         "region": "臺南市",
@@ -1919,7 +1927,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw93955100/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "KANG,TAI-YUAN",
         "player_id": "tw64460639",
         "region": "新北市",
@@ -1927,7 +1935,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw64460639/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "LUGIA",
         "player_id": "tw38080173",
         "region": "臺南市",
@@ -1935,7 +1943,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw38080173/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "Lion",
         "player_id": "tw42723639",
         "region": "臺北市",
@@ -1943,7 +1951,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw42723639/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "Lucy",
         "player_id": "tw41238636",
         "region": "彰化縣",
@@ -1951,7 +1959,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw41238636/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "Nice",
         "player_id": "tw06400208",
         "region": "臺中市",
@@ -1959,7 +1967,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw06400208/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "RichardWu",
         "player_id": "tw61583819",
         "region": "新北市",
@@ -1967,7 +1975,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw61583819/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "Wangtinglun",
         "player_id": "tw22611326",
         "region": "桃園市",
@@ -1975,7 +1983,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw22611326/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "Yuzuna",
         "player_id": "tw80392170",
         "region": "新北市",
@@ -1983,7 +1991,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw80392170/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "cat0924",
         "player_id": "tw50239297",
         "region": "臺南市",
@@ -1991,7 +1999,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw50239297/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "jim",
         "player_id": "tw72244502",
         "region": "苗栗縣",
@@ -1999,15 +2007,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw72244502/"
       },
       {
-        "rank": 235,
-        "name": "llin",
-        "player_id": "tw67984683",
-        "region": "臺南市",
-        "points": 28,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw67984683/"
-      },
-      {
-        "rank": 235,
+        "rank": 236,
         "name": "pieooo",
         "player_id": "tw86683243",
         "region": "新北市",
@@ -2015,7 +2015,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw86683243/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "shijie0326",
         "player_id": "tw19896357",
         "region": "臺北市",
@@ -2023,7 +2023,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw19896357/"
       },
       {
-        "rank": 235,
+        "rank": 236,
         "name": "sinpo",
         "player_id": "tw91823318",
         "region": "新北市",
@@ -3648,6 +3648,14 @@
       },
       {
         "rank": 412,
+        "name": "fuegolu",
+        "player_id": "tw49388371",
+        "region": "新北市",
+        "points": 16,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw49388371/"
+      },
+      {
+        "rank": 412,
         "name": "shang",
         "player_id": "tw75204861",
         "region": "新北市",
@@ -3679,7 +3687,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw36782228/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Andrewwww",
         "player_id": "tw77598098",
         "region": "高雄市",
@@ -3687,7 +3695,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77598098/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Bobibonk",
         "player_id": "tw43492313",
         "region": "新北市",
@@ -3695,7 +3703,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw43492313/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Denny",
         "player_id": "tw80797938",
         "region": "新竹市",
@@ -3703,7 +3711,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw80797938/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "EeVeeeeeee",
         "player_id": "tw79372573",
         "region": "高雄市",
@@ -3711,7 +3719,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79372573/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Frank32030",
         "player_id": "tw89643656",
         "region": "臺北市",
@@ -3719,7 +3727,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw89643656/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Happy",
         "player_id": "tw80853920",
         "region": "新北市",
@@ -3727,7 +3735,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw80853920/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Hsin",
         "player_id": "tw08560123",
         "region": "臺北市",
@@ -3735,7 +3743,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw08560123/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Jack",
         "player_id": "tw74568091",
         "region": "新北市",
@@ -3743,7 +3751,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw74568091/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Jerry",
         "player_id": "tw88288372",
         "region": "新北市",
@@ -3751,7 +3759,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw88288372/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Keypupu",
         "player_id": "tw67665108",
         "region": "新北市",
@@ -3759,7 +3767,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw67665108/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "KuanTW",
         "player_id": "tw28431329",
         "region": "臺北市",
@@ -3767,7 +3775,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw28431329/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Mareep",
         "player_id": "tw88521370",
         "region": "臺中市",
@@ -3775,7 +3783,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw88521370/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Michaelpear",
         "player_id": "tw61895092",
         "region": "臺北市",
@@ -3783,7 +3791,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw61895092/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Minatsuki",
         "player_id": "tw30477292",
         "region": "高雄市",
@@ -3791,7 +3799,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw30477292/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Mocha",
         "player_id": "tw44832092",
         "region": "新北市",
@@ -3799,7 +3807,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw44832092/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Ryze",
         "player_id": "tw08876514",
         "region": "新北市",
@@ -3807,7 +3815,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw08876514/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Wei555",
         "player_id": "tw84665181",
         "region": "嘉義市",
@@ -3815,7 +3823,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw84665181/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "Xiu",
         "player_id": "tw96113132",
         "region": "臺北市",
@@ -3823,7 +3831,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw96113132/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "ZackLin",
         "player_id": "tw48408173",
         "region": "新北市",
@@ -3831,7 +3839,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw48408173/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "bin01010",
         "player_id": "tw53899355",
         "region": "桃園市",
@@ -3839,7 +3847,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw53899355/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "murphy0827",
         "player_id": "tw58776465",
         "region": "新北市",
@@ -3847,7 +3855,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw58776465/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "ohReal",
         "player_id": "tw63334587",
         "region": "臺北市",
@@ -3855,7 +3863,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63334587/"
       },
       {
-        "rank": 460,
+        "rank": 461,
         "name": "sasashark",
         "player_id": "tw19522331",
         "region": "新北市",
@@ -3863,7 +3871,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw19522331/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "1x",
         "player_id": "tw95656910",
         "region": "苗栗縣",
@@ -3871,7 +3879,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw95656910/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "AJin",
         "player_id": "tw18584107",
         "region": "臺中市",
@@ -3879,7 +3887,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18584107/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "CHENIWEI",
         "player_id": "tw42246097",
         "region": "桃園市",
@@ -3887,7 +3895,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw42246097/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "CLZ",
         "player_id": "tw60311204",
         "region": "臺北市",
@@ -3895,7 +3903,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw60311204/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "ChiMing",
         "player_id": "tw36747145",
         "region": "桃園市",
@@ -3903,7 +3911,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw36747145/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "DGene",
         "player_id": "tw48509542",
         "region": "嘉義市",
@@ -3911,7 +3919,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw48509542/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "EddyChang",
         "player_id": "tw77550830",
         "region": "新北市",
@@ -3919,7 +3927,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77550830/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Eileen",
         "player_id": "tw48890271",
         "region": "新北市",
@@ -3927,7 +3935,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw48890271/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Fddy30",
         "player_id": "tw20368538",
         "region": "桃園市",
@@ -3935,7 +3943,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw20368538/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Godusopp",
         "player_id": "tw10449295",
         "region": "高雄市",
@@ -3943,7 +3951,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw10449295/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "GusChuang",
         "player_id": "tw53028908",
         "region": "桃園市",
@@ -3951,7 +3959,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw53028908/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "HEJIAYING",
         "player_id": "tw49698910",
         "region": "新北市",
@@ -3959,7 +3967,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw49698910/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "HSU",
         "player_id": "tw02991787",
         "region": "新竹縣",
@@ -3967,7 +3975,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw02991787/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Hiro",
         "player_id": "tw52274144",
         "region": "高雄市",
@@ -3975,7 +3983,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw52274144/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Howard",
         "player_id": "tw75273670",
         "region": "高雄市",
@@ -3983,7 +3991,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw75273670/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Hsinchan",
         "player_id": "tw42126524",
         "region": "嘉義市",
@@ -3991,7 +3999,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw42126524/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Hubery",
         "player_id": "tw68954029",
         "region": "嘉義縣",
@@ -3999,7 +4007,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw68954029/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Huina",
         "player_id": "tw76990940",
         "region": "高雄市",
@@ -4007,7 +4015,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw76990940/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "JOKE",
         "player_id": "tw68209178",
         "region": "新北市",
@@ -4015,7 +4023,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw68209178/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Jayce",
         "player_id": "tw69576075",
         "region": "臺北市",
@@ -4023,7 +4031,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw69576075/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Jeremy",
         "player_id": "tw08615728",
         "region": "臺北市",
@@ -4031,7 +4039,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw08615728/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Jie0115",
         "player_id": "tw75091640",
         "region": "臺北市",
@@ -4039,7 +4047,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw75091640/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Juangken",
         "player_id": "tw23249034",
         "region": "臺北市",
@@ -4047,7 +4055,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw23249034/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "KR",
         "player_id": "tw27563265",
         "region": "彰化縣",
@@ -4055,7 +4063,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw27563265/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Larry",
         "player_id": "tw62525194",
         "region": "新北市",
@@ -4063,7 +4071,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw62525194/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "LinPo",
         "player_id": "tw79802506",
         "region": "高雄市",
@@ -4071,7 +4079,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79802506/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Louis",
         "player_id": "tw47415187",
         "region": "桃園市",
@@ -4079,7 +4087,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw47415187/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Luffy87512",
         "player_id": "tw96909333",
         "region": "桃園市",
@@ -4087,7 +4095,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw96909333/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Nobi",
         "player_id": "tw50758839",
         "region": "臺中市",
@@ -4095,7 +4103,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw50758839/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "PatricksLin",
         "player_id": "tw81831013",
         "region": "高雄市",
@@ -4103,7 +4111,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw81831013/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "R",
         "player_id": "tw45404381",
         "region": "新北市",
@@ -4111,7 +4119,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw45404381/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "RPing",
         "player_id": "tw28763087",
         "region": "高雄市",
@@ -4119,7 +4127,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw28763087/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "RainC",
         "player_id": "tw81562455",
         "region": "桃園市",
@@ -4127,7 +4135,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw81562455/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Roger2486547",
         "player_id": "tw69672623",
         "region": "高雄市",
@@ -4135,7 +4143,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw69672623/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Sky",
         "player_id": "tw49826410",
         "region": "臺北市",
@@ -4143,7 +4151,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw49826410/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Superhugbear",
         "player_id": "tw18243923",
         "region": "桃園市",
@@ -4151,7 +4159,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18243923/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Taro",
         "player_id": "tw21206685",
         "region": "桃園市",
@@ -4159,7 +4167,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw21206685/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Tree",
         "player_id": "tw47117803",
         "region": "臺北市",
@@ -4167,7 +4175,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw47117803/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "YiYu",
         "player_id": "tw95674193",
         "region": "高雄市",
@@ -4175,7 +4183,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw95674193/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "Yu",
         "player_id": "tw94518932",
         "region": "彰化縣",
@@ -4183,7 +4191,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw94518932/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "ZhangYouChen",
         "player_id": "tw00787146",
         "region": "苗栗縣",
@@ -4191,7 +4199,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw00787146/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "benson31312",
         "player_id": "tw45458321",
         "region": "新北市",
@@ -4199,7 +4207,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw45458321/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "cycla",
         "player_id": "tw09152496",
         "region": "臺南市",
@@ -4207,7 +4215,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw09152496/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "jacku",
         "player_id": "tw79434198",
         "region": "新竹市",
@@ -4215,7 +4223,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79434198/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "mushzho",
         "player_id": "tw43633449",
         "region": "新北市",
@@ -4223,7 +4231,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw43633449/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "robertliao",
         "player_id": "tw91997638",
         "region": "新北市",
@@ -4231,7 +4239,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw91997638/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "wy",
         "player_id": "tw38236579",
         "region": "新竹縣",
@@ -4239,7 +4247,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw38236579/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "yuhina",
         "player_id": "tw86437657",
         "region": "高雄市",
@@ -4247,7 +4255,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw86437657/"
       },
       {
-        "rank": 483,
+        "rank": 484,
         "name": "小昱",
         "player_id": "tw82566333",
         "region": "臺北市",
@@ -4255,7 +4263,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw82566333/"
       },
       {
-        "rank": 532,
+        "rank": 533,
         "name": "666869",
         "player_id": "tw05270520",
         "region": "新北市",
@@ -4263,7 +4271,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw05270520/"
       },
       {
-        "rank": 532,
+        "rank": 533,
         "name": "Frank",
         "player_id": "tw41104694",
         "region": "臺北市",
@@ -4271,7 +4279,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw41104694/"
       },
       {
-        "rank": 532,
+        "rank": 533,
         "name": "RickrollM3",
         "player_id": "tw95570205",
         "region": "新北市",
@@ -4279,7 +4287,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw95570205/"
       },
       {
-        "rank": 532,
+        "rank": 533,
         "name": "Rookie",
         "player_id": "tw04564553",
         "region": "臺中市",
@@ -4287,7 +4295,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw04564553/"
       },
       {
-        "rank": 532,
+        "rank": 533,
         "name": "gonsakon",
         "player_id": "tw22513278",
         "region": "高雄市",
@@ -4295,7 +4303,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw22513278/"
       },
       {
-        "rank": 532,
+        "rank": 533,
         "name": "ray",
         "player_id": "tw26670805",
         "region": "彰化縣",
@@ -4303,7 +4311,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw26670805/"
       },
       {
-        "rank": 532,
+        "rank": 533,
         "name": "seraphim",
         "player_id": "tw35400743",
         "region": "桃園市",
@@ -4311,7 +4319,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw35400743/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "0501",
         "player_id": "tw83055994",
         "region": "高雄市",
@@ -4319,7 +4327,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw83055994/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Afro0128",
         "player_id": "tw73975912",
         "region": "新竹市",
@@ -4327,7 +4335,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw73975912/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Allen",
         "player_id": "tw73187416",
         "region": "臺中市",
@@ -4335,7 +4343,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw73187416/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Andy",
         "player_id": "tw62960654",
         "region": "臺北市",
@@ -4343,7 +4351,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw62960654/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "AndyYen",
         "player_id": "tw37153671",
         "region": "臺北市",
@@ -4351,7 +4359,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw37153671/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "CYL",
         "player_id": "tw53806573",
         "region": "臺北市",
@@ -4359,7 +4367,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw53806573/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Caelus",
         "player_id": "tw63238788",
         "region": "臺北市",
@@ -4367,7 +4375,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63238788/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "CaramelLatte",
         "player_id": "tw13117934",
         "region": "彰化縣",
@@ -4375,7 +4383,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13117934/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "ChiaChia",
         "player_id": "tw85568194",
         "region": "高雄市",
@@ -4383,7 +4391,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw85568194/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Cliff",
         "player_id": "tw27632184",
         "region": "苗栗縣",
@@ -4391,7 +4399,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw27632184/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Danny",
         "player_id": "tw78866457",
         "region": "新北市",
@@ -4399,7 +4407,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw78866457/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Der",
         "player_id": "tw99241716",
         "region": "新北市",
@@ -4407,7 +4415,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw99241716/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Eason",
         "player_id": "tw04870134",
         "region": "高雄市",
@@ -4415,7 +4423,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw04870134/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Girox",
         "player_id": "tw07615948",
         "region": "臺北市",
@@ -4423,7 +4431,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw07615948/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Jason",
         "player_id": "tw37855988",
         "region": "臺北市",
@@ -4431,7 +4439,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw37855988/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Jeffrey",
         "player_id": "tw01992921",
         "region": "新竹市",
@@ -4439,7 +4447,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw01992921/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "JinHao",
         "player_id": "tw77123317",
         "region": "臺中市",
@@ -4447,7 +4455,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77123317/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Jorrne",
         "player_id": "tw64366688",
         "region": "高雄市",
@@ -4455,7 +4463,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw64366688/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Jun",
         "player_id": "tw71003592",
         "region": "高雄市",
@@ -4463,7 +4471,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw71003592/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Keegan",
         "player_id": "tw24609089",
         "region": "高雄市",
@@ -4471,7 +4479,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24609089/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Leo",
         "player_id": "tw53090983",
         "region": "新北市",
@@ -4479,7 +4487,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw53090983/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Li",
         "player_id": "tw70028105",
         "region": "臺中市",
@@ -4487,7 +4495,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw70028105/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Luson",
         "player_id": "tw37870020",
         "region": "桃園市",
@@ -4495,7 +4503,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw37870020/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "MW-pang",
         "player_id": "tw45178021",
         "region": "高雄市",
@@ -4503,7 +4511,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw45178021/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "MotoG",
         "player_id": "tw49886566",
         "region": "臺北市",
@@ -4511,7 +4519,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw49886566/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Mr.Gu",
         "player_id": "tw13462937",
         "region": "臺北市",
@@ -4519,7 +4527,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13462937/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Neo",
         "player_id": "tw13779097",
         "region": "臺中市",
@@ -4527,7 +4535,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13779097/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Panan0129",
         "player_id": "tw35246471",
         "region": "桃園市",
@@ -4535,7 +4543,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw35246471/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Qeisvapp",
         "player_id": "tw78285825",
         "region": "新竹縣",
@@ -4543,7 +4551,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw78285825/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Schwi",
         "player_id": "tw70892972",
         "region": "臺北市",
@@ -4551,7 +4559,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw70892972/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Shen",
         "player_id": "tw01478107",
         "region": "臺南市",
@@ -4559,7 +4567,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw01478107/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Sky",
         "player_id": "tw26529339",
         "region": "彰化縣",
@@ -4567,7 +4575,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw26529339/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Somebo",
         "player_id": "tw32141014",
         "region": "新竹市",
@@ -4575,7 +4583,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw32141014/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Sora",
         "player_id": "tw35214784",
         "region": "臺中市",
@@ -4583,7 +4591,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw35214784/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Spencer",
         "player_id": "tw81191547",
         "region": "新北市",
@@ -4591,7 +4599,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw81191547/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Ted",
         "player_id": "tw26528058",
         "region": "桃園市",
@@ -4599,7 +4607,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw26528058/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "TiM-N1ARK",
         "player_id": "tw19291467",
         "region": "高雄市",
@@ -4607,7 +4615,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw19291467/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "TiaoTiaoYeh",
         "player_id": "tw71730704",
         "region": "桃園市",
@@ -4615,7 +4623,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw71730704/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Ting",
         "player_id": "tw00004081",
         "region": "高雄市",
@@ -4623,7 +4631,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw00004081/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Unknown",
         "player_id": "tw87192218",
         "region": "臺北市",
@@ -4631,7 +4639,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw87192218/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "WoXianGong",
         "player_id": "tw87500073",
         "region": "新北市",
@@ -4639,7 +4647,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw87500073/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "XJH_SIAO",
         "player_id": "tw13830995",
         "region": "新北市",
@@ -4647,7 +4655,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13830995/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "Young517",
         "player_id": "tw95299182",
         "region": "南投縣",
@@ -4655,7 +4663,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw95299182/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "israining",
         "player_id": "tw93660736",
         "region": "高雄市",
@@ -4663,7 +4671,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw93660736/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "jain",
         "player_id": "tw40595661",
         "region": "高雄市",
@@ -4671,7 +4679,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw40595661/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "kang",
         "player_id": "tw92544749",
         "region": "新北市",
@@ -4679,7 +4687,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw92544749/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "ninja._.wa",
         "player_id": "tw89548879",
         "region": "南投縣",
@@ -4687,7 +4695,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw89548879/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "ray",
         "player_id": "tw54128847",
         "region": "彰化縣",
@@ -4695,7 +4703,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw54128847/"
       },
       {
-        "rank": 539,
+        "rank": 540,
         "name": "ziiiiiiyu",
         "player_id": "tw03463518",
         "region": "臺中市",
@@ -4703,7 +4711,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw03463518/"
       },
       {
-        "rank": 588,
+        "rank": 589,
         "name": "000",
         "player_id": "tw36904012",
         "region": "新北市",
@@ -4711,7 +4719,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw36904012/"
       },
       {
-        "rank": 588,
+        "rank": 589,
         "name": "Edgar",
         "player_id": "tw93551526",
         "region": "臺中市",
@@ -4719,7 +4727,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw93551526/"
       },
       {
-        "rank": 588,
+        "rank": 589,
         "name": "Fish",
         "player_id": "tw32907703",
         "region": "新北市",
@@ -4727,7 +4735,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw32907703/"
       },
       {
-        "rank": 588,
+        "rank": 589,
         "name": "Tukado",
         "player_id": "tw99346363",
         "region": "新北市",
@@ -4735,7 +4743,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw99346363/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "0727@jiatang",
         "player_id": "tw51141179",
         "region": "高雄市",
@@ -4743,7 +4751,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw51141179/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "13Yu",
         "player_id": "tw46377157",
         "region": "桃園市",
@@ -4751,7 +4759,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw46377157/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "77",
         "player_id": "tw24423291",
         "region": "新北市",
@@ -4759,7 +4767,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24423291/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "579",
         "player_id": "tw35119266",
         "region": "臺中市",
@@ -4767,7 +4775,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw35119266/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Afu",
         "player_id": "tw21654272",
         "region": "新北市",
@@ -4775,7 +4783,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw21654272/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Albertsd",
         "player_id": "tw64375765",
         "region": "臺南市",
@@ -4783,7 +4791,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw64375765/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Arisu",
         "player_id": "tw96265602",
         "region": "桃園市",
@@ -4791,7 +4799,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw96265602/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Awei",
         "player_id": "tw89407764",
         "region": "新北市",
@@ -4799,7 +4807,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw89407764/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "BC_honey_dew",
         "player_id": "tw33002183",
         "region": "新北市",
@@ -4807,7 +4815,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw33002183/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "BNC_Blast",
         "player_id": "tw89606971",
         "region": "高雄市",
@@ -4815,7 +4823,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw89606971/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "BO_YING",
         "player_id": "tw72333956",
         "region": "新北市",
@@ -4823,7 +4831,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw72333956/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Ben-Liao",
         "player_id": "tw35716523",
         "region": "桃園市",
@@ -4831,7 +4839,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw35716523/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Bill",
         "player_id": "tw88559975",
         "region": "臺中市",
@@ -4839,7 +4847,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw88559975/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Blac3Ace",
         "player_id": "tw52806758",
         "region": "臺北市",
@@ -4847,7 +4855,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw52806758/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Blue",
         "player_id": "tw79969223",
         "region": "臺北市",
@@ -4855,7 +4863,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79969223/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "CHIN-N1ARK",
         "player_id": "tw91641503",
         "region": "高雄市",
@@ -4863,7 +4871,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw91641503/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "CY",
         "player_id": "tw50438996",
         "region": "新竹市",
@@ -4871,7 +4879,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw50438996/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Caesarsauce",
         "player_id": "tw73498341",
         "region": "新北市",
@@ -4879,7 +4887,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw73498341/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Cathyu",
         "player_id": "tw29731640",
         "region": "新北市",
@@ -4887,7 +4895,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw29731640/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "ChangHsinChen",
         "player_id": "tw60920600",
         "region": "新北市",
@@ -4895,7 +4903,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw60920600/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Danyang",
         "player_id": "tw03132048",
         "region": "高雄市",
@@ -4903,7 +4911,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw03132048/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Diva",
         "player_id": "tw26095879",
         "region": "臺南市",
@@ -4911,7 +4919,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw26095879/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Fan",
         "player_id": "tw32717439",
         "region": "桃園市",
@@ -4919,7 +4927,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw32717439/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "FanYang",
         "player_id": "tw70891974",
         "region": "桃園市",
@@ -4927,7 +4935,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw70891974/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "FatCat",
         "player_id": "tw14031184",
         "region": "南投縣",
@@ -4935,7 +4943,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw14031184/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Foty",
         "player_id": "tw63569554",
         "region": "臺北市",
@@ -4943,7 +4951,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63569554/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Fozed",
         "player_id": "tw93674487",
         "region": "新北市",
@@ -4951,7 +4959,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw93674487/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Frog",
         "player_id": "tw78539182",
         "region": "桃園市",
@@ -4959,7 +4967,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw78539182/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "GHG_RG",
         "player_id": "tw32106031",
         "region": "新北市",
@@ -4967,7 +4975,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw32106031/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Gming",
         "player_id": "tw39298189",
         "region": "臺中市",
@@ -4975,7 +4983,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw39298189/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Good-people-card",
         "player_id": "tw67295326",
         "region": "臺北市",
@@ -4983,7 +4991,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw67295326/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Hamster",
         "player_id": "tw25000553",
         "region": "臺北市",
@@ -4991,7 +4999,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw25000553/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "JKR",
         "player_id": "tw89941209",
         "region": "臺北市",
@@ -4999,7 +5007,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw89941209/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "JLWeng",
         "player_id": "tw44342704",
         "region": "新竹縣",
@@ -5007,7 +5015,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw44342704/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Jimmyzxd",
         "player_id": "tw46646319",
         "region": "新北市",
@@ -5015,7 +5023,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw46646319/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Jing",
         "player_id": "tw00968448",
         "region": "臺北市",
@@ -5023,7 +5031,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw00968448/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "KAI",
         "player_id": "tw63898784",
         "region": "新北市",
@@ -5031,7 +5039,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63898784/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "KOBE&Giovanni",
         "player_id": "tw07333117",
         "region": "新北市",
@@ -5039,7 +5047,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw07333117/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "KOHAKU",
         "player_id": "tw78568296",
         "region": "臺中市",
@@ -5047,7 +5055,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw78568296/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "KaiMay",
         "player_id": "tw31941216",
         "region": "新北市",
@@ -5055,7 +5063,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw31941216/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Ken",
         "player_id": "tw96097470",
         "region": "苗栗縣",
@@ -5063,7 +5071,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw96097470/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Kevinwu",
         "player_id": "tw28566073",
         "region": "臺北市",
@@ -5071,7 +5079,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw28566073/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "LEEPAPA",
         "player_id": "tw28672728",
         "region": "臺北市",
@@ -5079,7 +5087,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw28672728/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Leona",
         "player_id": "tw09225948",
         "region": "新竹縣",
@@ -5087,7 +5095,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw09225948/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Lionel",
         "player_id": "tw45289252",
         "region": "新北市",
@@ -5095,7 +5103,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw45289252/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Lshifu",
         "player_id": "tw74196817",
         "region": "桃園市",
@@ -5103,7 +5111,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw74196817/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "LuLuChoong",
         "player_id": "tw04713199",
         "region": "新北市",
@@ -5111,7 +5119,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw04713199/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Lucas",
         "player_id": "tw99140905",
         "region": "臺北市",
@@ -5119,7 +5127,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw99140905/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "MasterLuyi",
         "player_id": "tw98985840",
         "region": "臺北市",
@@ -5127,7 +5135,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw98985840/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Merlin",
         "player_id": "tw08027701",
         "region": "新北市",
@@ -5135,7 +5143,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw08027701/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Mugen",
         "player_id": "tw66907796",
         "region": "臺南市",
@@ -5143,7 +5151,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw66907796/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "NiRay",
         "player_id": "tw27736985",
         "region": "基隆市",
@@ -5151,7 +5159,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw27736985/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Nick",
         "player_id": "tw76371566",
         "region": "高雄市",
@@ -5159,7 +5167,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw76371566/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Noc",
         "player_id": "tw24742864",
         "region": "新北市",
@@ -5167,7 +5175,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24742864/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Orange",
         "player_id": "tw26020639",
         "region": "桃園市",
@@ -5175,7 +5183,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw26020639/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "OrangeW",
         "player_id": "tw24266071",
         "region": "新北市",
@@ -5183,7 +5191,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24266071/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Peacelove",
         "player_id": "tw94451081",
         "region": "基隆市",
@@ -5191,7 +5199,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw94451081/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Rere",
         "player_id": "tw03063725",
         "region": "臺中市",
@@ -5199,7 +5207,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw03063725/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Rice123212",
         "player_id": "tw63967859",
         "region": "高雄市",
@@ -5207,7 +5215,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63967859/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Ricky",
         "player_id": "tw42527004",
         "region": "臺南市",
@@ -5215,7 +5223,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw42527004/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "RukiJang",
         "player_id": "tw68639720",
         "region": "臺東縣",
@@ -5223,7 +5231,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw68639720/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "SONG",
         "player_id": "tw77436563",
         "region": "高雄市",
@@ -5231,7 +5239,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77436563/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Shawn",
         "player_id": "tw69663505",
         "region": "臺北市",
@@ -5239,7 +5247,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw69663505/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Silhon",
         "player_id": "tw28562107",
         "region": "屏東縣",
@@ -5247,7 +5255,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw28562107/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "SilverBlade",
         "player_id": "tw05207217",
         "region": "臺北市",
@@ -5255,7 +5263,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw05207217/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "SnowRabbit",
         "player_id": "tw00251299",
         "region": "桃園市",
@@ -5263,7 +5271,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw00251299/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Sony",
         "player_id": "tw64598660",
         "region": "高雄市",
@@ -5271,7 +5279,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw64598660/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Steven45",
         "player_id": "tw77909505",
         "region": "新北市",
@@ -5279,7 +5287,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77909505/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Superpig",
         "player_id": "tw95668915",
         "region": "高雄市",
@@ -5287,7 +5295,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw95668915/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Tim",
         "player_id": "tw69628359",
         "region": "臺中市",
@@ -5295,7 +5303,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw69628359/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Tingg",
         "player_id": "tw08969542",
         "region": "新北市",
@@ -5303,7 +5311,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw08969542/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Tomoya",
         "player_id": "tw66292564",
         "region": "高雄市",
@@ -5311,7 +5319,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw66292564/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Usagi",
         "player_id": "tw44917576",
         "region": "新北市",
@@ -5319,7 +5327,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw44917576/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "YU",
         "player_id": "tw09638604",
         "region": "新北市",
@@ -5327,7 +5335,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw09638604/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "YangDoge",
         "player_id": "tw67036456",
         "region": "高雄市",
@@ -5335,7 +5343,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw67036456/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Yen",
         "player_id": "tw13174665",
         "region": "新北市",
@@ -5343,7 +5351,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13174665/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Yen",
         "player_id": "tw81218142",
         "region": "新竹縣",
@@ -5351,7 +5359,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw81218142/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Yoruyuki",
         "player_id": "tw71737394",
         "region": "臺南市",
@@ -5359,7 +5367,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw71737394/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Ytxx",
         "player_id": "tw60511158",
         "region": "桃園市",
@@ -5367,7 +5375,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw60511158/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Zihao",
         "player_id": "tw29437004",
         "region": "新北市",
@@ -5375,7 +5383,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw29437004/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "ZongZong",
         "player_id": "tw22487155",
         "region": "嘉義市",
@@ -5383,7 +5391,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw22487155/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "Zrahs",
         "player_id": "tw06147611",
         "region": "桃園市",
@@ -5391,7 +5399,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw06147611/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "cncn",
         "player_id": "tw81566515",
         "region": "屏東縣",
@@ -5399,7 +5407,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw81566515/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "han",
         "player_id": "tw78077476",
         "region": "新北市",
@@ -5407,7 +5415,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw78077476/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "jun",
         "player_id": "tw29083759",
         "region": "高雄市",
@@ -5415,7 +5423,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw29083759/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "ksfantasy",
         "player_id": "tw33097520",
         "region": "新竹縣",
@@ -5423,7 +5431,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw33097520/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "match",
         "player_id": "tw60413195",
         "region": "臺南市",
@@ -5431,7 +5439,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw60413195/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "ocean7024",
         "player_id": "tw28285341",
         "region": "新竹縣",
@@ -5439,7 +5447,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw28285341/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "pingping",
         "player_id": "tw37361150",
         "region": "高雄市",
@@ -5447,7 +5455,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw37361150/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "sa101ass",
         "player_id": "tw57872065",
         "region": "高雄市",
@@ -5455,7 +5463,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw57872065/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "teddy940126",
         "player_id": "tw74343825",
         "region": "桃園市",
@@ -5463,7 +5471,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw74343825/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "wei",
         "player_id": "tw99738792",
         "region": "屏東縣",
@@ -5471,7 +5479,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw99738792/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "wuleo0416",
         "player_id": "tw54804642",
         "region": "高雄市",
@@ -5479,7 +5487,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw54804642/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "yarima",
         "player_id": "tw38400660",
         "region": "新北市",
@@ -5487,7 +5495,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw38400660/"
       },
       {
-        "rank": 592,
+        "rank": 593,
         "name": "yuhsun",
         "player_id": "tw99035193",
         "region": "高雄市",
@@ -5495,7 +5503,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw99035193/"
       },
       {
-        "rank": 687,
+        "rank": 688,
         "name": "Azusa521",
         "player_id": "tw70003288",
         "region": "高雄市",
@@ -5503,7 +5511,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw70003288/"
       },
       {
-        "rank": 687,
+        "rank": 688,
         "name": "Devil",
         "player_id": "tw52638311",
         "region": "高雄市",
@@ -5511,7 +5519,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw52638311/"
       },
       {
-        "rank": 687,
+        "rank": 688,
         "name": "Harvey",
         "player_id": "tw35693064",
         "region": "新北市",
@@ -5519,7 +5527,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw35693064/"
       },
       {
-        "rank": 687,
+        "rank": 688,
         "name": "Laby",
         "player_id": "tw81066465",
         "region": "新北市",
@@ -5527,7 +5535,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw81066465/"
       },
       {
-        "rank": 687,
+        "rank": 688,
         "name": "PP_SiJiDou",
         "player_id": "tw63823732",
         "region": "臺中市",
@@ -5535,7 +5543,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63823732/"
       },
       {
-        "rank": 687,
+        "rank": 688,
         "name": "Sky",
         "player_id": "tw18237771",
         "region": "新北市",
@@ -5543,7 +5551,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18237771/"
       },
       {
-        "rank": 687,
+        "rank": 688,
         "name": "Will",
         "player_id": "tw86700066",
         "region": "高雄市",
@@ -5551,7 +5559,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw86700066/"
       },
       {
-        "rank": 687,
+        "rank": 688,
         "name": "oa",
         "player_id": "tw79100139",
         "region": "高雄市",
@@ -5559,7 +5567,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79100139/"
       },
       {
-        "rank": 687,
+        "rank": 688,
         "name": "vilian",
         "player_id": "tw94156469",
         "region": "高雄市",
@@ -5567,7 +5575,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw94156469/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "A9_Lorens",
         "player_id": "tw24261609",
         "region": "臺北市",
@@ -5575,7 +5583,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24261609/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "AH",
         "player_id": "tw89921613",
         "region": "高雄市",
@@ -5583,7 +5591,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw89921613/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "AddEgg0717",
         "player_id": "tw86324740",
         "region": "臺北市",
@@ -5591,7 +5599,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw86324740/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Addy",
         "player_id": "tw92216437",
         "region": "臺南市",
@@ -5599,7 +5607,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw92216437/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Andriod69",
         "player_id": "tw57095850",
         "region": "臺中市",
@@ -5607,7 +5615,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw57095850/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Bendoortofu",
         "player_id": "tw38823206",
         "region": "新北市",
@@ -5615,7 +5623,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw38823206/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Boki1766",
         "player_id": "tw74452565",
         "region": "臺南市",
@@ -5623,7 +5631,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw74452565/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Bruce",
         "player_id": "tw13298067",
         "region": "桃園市",
@@ -5631,7 +5639,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13298067/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "CTS-MingYu",
         "player_id": "tw09964738",
         "region": "臺北市",
@@ -5639,7 +5647,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw09964738/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Caspar",
         "player_id": "tw40870196",
         "region": "臺中市",
@@ -5647,7 +5655,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw40870196/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "CharChang",
         "player_id": "tw52974697",
         "region": "新北市",
@@ -5655,7 +5663,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw52974697/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "ChenYue",
         "player_id": "tw45192238",
         "region": "臺中市",
@@ -5663,7 +5671,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw45192238/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Crucial067",
         "player_id": "tw39964970",
         "region": "臺南市",
@@ -5671,7 +5679,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw39964970/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "DerHan",
         "player_id": "tw18844404",
         "region": "高雄市",
@@ -5679,7 +5687,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18844404/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Dibo",
         "player_id": "tw90485112",
         "region": "臺北市",
@@ -5687,7 +5695,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw90485112/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Edison",
         "player_id": "tw60440420",
         "region": "宜蘭縣",
@@ -5695,7 +5703,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw60440420/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Edward",
         "player_id": "tw66961355",
         "region": "新北市",
@@ -5703,7 +5711,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw66961355/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Eternal",
         "player_id": "tw02597386",
         "region": "新北市",
@@ -5711,7 +5719,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw02597386/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Fi_ZhengYang",
         "player_id": "tw11047177",
         "region": "高雄市",
@@ -5719,7 +5727,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw11047177/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "FishTom",
         "player_id": "tw97546030",
         "region": "臺中市",
@@ -5727,7 +5735,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw97546030/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Froppy",
         "player_id": "tw52488439",
         "region": "新北市",
@@ -5735,7 +5743,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw52488439/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "GMS_Yu",
         "player_id": "tw44853577",
         "region": "宜蘭縣",
@@ -5743,7 +5751,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw44853577/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Gengar",
         "player_id": "tw77606795",
         "region": "臺北市",
@@ -5751,7 +5759,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77606795/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Goodmouse",
         "player_id": "tw04959593",
         "region": "新北市",
@@ -5759,7 +5767,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw04959593/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Gray",
         "player_id": "tw45137312",
         "region": "臺中市",
@@ -5767,7 +5775,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw45137312/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "HowDaOh",
         "player_id": "tw32950344",
         "region": "臺北市",
@@ -5775,7 +5783,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw32950344/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Hypno_Leafia",
         "player_id": "tw25488947",
         "region": "臺北市",
@@ -5783,7 +5791,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw25488947/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Ian",
         "player_id": "tw17213475",
         "region": "臺中市",
@@ -5791,7 +5799,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw17213475/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "JHGFDS",
         "player_id": "tw31138283",
         "region": "高雄市",
@@ -5799,7 +5807,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw31138283/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "JerryChang",
         "player_id": "tw24111275",
         "region": "新北市",
@@ -5807,7 +5815,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24111275/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Jie",
         "player_id": "tw40555668",
         "region": "臺北市",
@@ -5815,7 +5823,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw40555668/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Joe",
         "player_id": "tw37765295",
         "region": "臺北市",
@@ -5823,7 +5831,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw37765295/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Js",
         "player_id": "tw94904091",
         "region": "新北市",
@@ -5831,7 +5839,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw94904091/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Jun",
         "player_id": "tw98211582",
         "region": "桃園市",
@@ -5839,7 +5847,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw98211582/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "KAZMA",
         "player_id": "tw76994845",
         "region": "桃園市",
@@ -5847,7 +5855,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw76994845/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "KS0210",
         "player_id": "tw52124494",
         "region": "彰化縣",
@@ -5855,7 +5863,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw52124494/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "KaiserChang",
         "player_id": "tw49988063",
         "region": "臺北市",
@@ -5863,7 +5871,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw49988063/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Kkk",
         "player_id": "tw99088927",
         "region": "新北市",
@@ -5871,7 +5879,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw99088927/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Kun",
         "player_id": "tw65753780",
         "region": "臺中市",
@@ -5879,7 +5887,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw65753780/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "LEE",
         "player_id": "tw90018469",
         "region": "新北市",
@@ -5887,7 +5895,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw90018469/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Lalabear",
         "player_id": "tw55319617",
         "region": "高雄市",
@@ -5895,7 +5903,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw55319617/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Larson",
         "player_id": "tw61053905",
         "region": "臺北市",
@@ -5903,7 +5911,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw61053905/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Lastshot",
         "player_id": "tw84249252",
         "region": "臺中市",
@@ -5911,7 +5919,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw84249252/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Leooo",
         "player_id": "tw25433295",
         "region": "桃園市",
@@ -5919,7 +5927,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw25433295/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Library_tu",
         "player_id": "tw21064937",
         "region": "臺中市",
@@ -5927,7 +5935,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw21064937/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Lieh",
         "player_id": "tw93163561",
         "region": "臺北市",
@@ -5935,7 +5943,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw93163561/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Liu",
         "player_id": "tw27775309",
         "region": "高雄市",
@@ -5943,7 +5951,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw27775309/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Loren",
         "player_id": "tw26953449",
         "region": "新北市",
@@ -5951,7 +5959,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw26953449/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Luyajing",
         "player_id": "tw16992270",
         "region": "嘉義市",
@@ -5959,7 +5967,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw16992270/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "MIAWO",
         "player_id": "tw90694553",
         "region": "嘉義市",
@@ -5967,7 +5975,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw90694553/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "MW-Xiu",
         "player_id": "tw90967766",
         "region": "高雄市",
@@ -5975,7 +5983,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw90967766/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Ma",
         "player_id": "tw33005835",
         "region": "臺北市",
@@ -5983,7 +5991,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw33005835/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Ming",
         "player_id": "tw08469919",
         "region": "彰化縣",
@@ -5991,7 +5999,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw08469919/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Ming",
         "player_id": "tw97442393",
         "region": "高雄市",
@@ -5999,7 +6007,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw97442393/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Nine-tailedfox",
         "player_id": "tw87180928",
         "region": "桃園市",
@@ -6007,7 +6015,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw87180928/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "OP_BEN",
         "player_id": "tw87745948",
         "region": "苗栗縣",
@@ -6015,7 +6023,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw87745948/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "OP_Goldmao",
         "player_id": "tw57948434",
         "region": "臺中市",
@@ -6023,7 +6031,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw57948434/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Omelet",
         "player_id": "tw51756189",
         "region": "嘉義縣",
@@ -6031,7 +6039,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw51756189/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "OuNijiang",
         "player_id": "tw88418491",
         "region": "新竹縣",
@@ -6039,7 +6047,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw88418491/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "PaiChaoYuan",
         "player_id": "tw17824694",
         "region": "臺北市",
@@ -6047,7 +6055,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw17824694/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "PeterPan",
         "player_id": "tw00831574",
         "region": "新北市",
@@ -6055,7 +6063,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw00831574/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Potato008",
         "player_id": "tw11670647",
         "region": "高雄市",
@@ -6063,7 +6071,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw11670647/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Rayop",
         "player_id": "tw12619457",
         "region": "彰化縣",
@@ -6071,7 +6079,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw12619457/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Redhung",
         "player_id": "tw79672710",
         "region": "臺北市",
@@ -6079,7 +6087,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79672710/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "RichBadGuy",
         "player_id": "tw94737903",
         "region": "臺東縣",
@@ -6087,7 +6095,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw94737903/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Seven-key",
         "player_id": "tw68165427",
         "region": "桃園市",
@@ -6095,7 +6103,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw68165427/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Shen_L",
         "player_id": "tw80038509",
         "region": "高雄市",
@@ -6103,7 +6111,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw80038509/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Shi-Xun",
         "player_id": "tw99814098",
         "region": "臺中市",
@@ -6111,7 +6119,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw99814098/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "SkyLine",
         "player_id": "tw49994297",
         "region": "臺南市",
@@ -6119,7 +6127,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw49994297/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Slowking",
         "player_id": "tw09139790",
         "region": "高雄市",
@@ -6127,7 +6135,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw09139790/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Stone",
         "player_id": "tw88087979",
         "region": "臺南市",
@@ -6135,7 +6143,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw88087979/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "T7xiaozhi",
         "player_id": "tw66555509",
         "region": "高雄市",
@@ -6143,7 +6151,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw66555509/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Taka-Hsu",
         "player_id": "tw79350785",
         "region": "高雄市",
@@ -6151,7 +6159,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79350785/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Ted",
         "player_id": "tw17356132",
         "region": "臺北市",
@@ -6159,7 +6167,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw17356132/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Tiannaiwa",
         "player_id": "tw77975837",
         "region": "桃園市",
@@ -6167,7 +6175,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77975837/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Tom",
         "player_id": "tw64457276",
         "region": "高雄市",
@@ -6175,7 +6183,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw64457276/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "W-HAO",
         "player_id": "tw97567728",
         "region": "新北市",
@@ -6183,7 +6191,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw97567728/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "WeiShi",
         "player_id": "tw76874294",
         "region": "高雄市",
@@ -6191,7 +6199,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw76874294/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Wucom",
         "player_id": "tw52723058",
         "region": "高雄市",
@@ -6199,7 +6207,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw52723058/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Xavier",
         "player_id": "tw31738493",
         "region": "臺中市",
@@ -6207,7 +6215,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw31738493/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "YI-TING",
         "player_id": "tw98553235",
         "region": "新北市",
@@ -6215,7 +6223,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw98553235/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Yanki",
         "player_id": "tw00181149",
         "region": "臺北市",
@@ -6223,7 +6231,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw00181149/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Yh",
         "player_id": "tw34953027",
         "region": "臺北市",
@@ -6231,7 +6239,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw34953027/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Yu",
         "player_id": "tw79685646",
         "region": "新北市",
@@ -6239,7 +6247,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79685646/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Yun",
         "player_id": "tw86831721",
         "region": "新北市",
@@ -6247,7 +6255,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw86831721/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Yuna",
         "player_id": "tw85855405",
         "region": "桃園市",
@@ -6255,7 +6263,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw85855405/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "Zhongchengen",
         "player_id": "tw62958507",
         "region": "臺中市",
@@ -6263,7 +6271,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw62958507/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "a31331322",
         "player_id": "tw44562605",
         "region": "新竹縣",
@@ -6271,7 +6279,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw44562605/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "bert",
         "player_id": "tw79224443",
         "region": "臺北市",
@@ -6279,7 +6287,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79224443/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "carapaceflower",
         "player_id": "tw18412271",
         "region": "桃園市",
@@ -6287,7 +6295,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18412271/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "devil",
         "player_id": "tw69196106",
         "region": "屏東縣",
@@ -6295,7 +6303,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw69196106/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "jiacheng",
         "player_id": "tw15946908",
         "region": "彰化縣",
@@ -6303,7 +6311,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw15946908/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "kanctasia",
         "player_id": "tw03094722",
         "region": "臺北市",
@@ -6311,7 +6319,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw03094722/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "laughtwice",
         "player_id": "tw51487613",
         "region": "臺中市",
@@ -6319,7 +6327,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw51487613/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "njjoh",
         "player_id": "tw60176729",
         "region": "臺南市",
@@ -6327,7 +6335,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw60176729/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "rabbit",
         "player_id": "tw24203947",
         "region": "新北市",
@@ -6335,7 +6343,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24203947/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "sam831209",
         "player_id": "tw01104374",
         "region": "桃園市",
@@ -6343,7 +6351,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw01104374/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "seadragon00768",
         "player_id": "tw14555102",
         "region": "彰化縣",
@@ -6351,7 +6359,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw14555102/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "shan",
         "player_id": "tw86177796",
         "region": "彰化縣",
@@ -6359,7 +6367,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw86177796/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "vv6967850",
         "player_id": "tw39605007",
         "region": "高雄市",
@@ -6367,7 +6375,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw39605007/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "walkaway",
         "player_id": "tw09982553",
         "region": "新北市",
@@ -6375,7 +6383,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw09982553/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "willy",
         "player_id": "tw17712093",
         "region": "臺北市",
@@ -6383,7 +6391,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw17712093/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "yodada30",
         "player_id": "tw41731352",
         "region": "新北市",
@@ -6391,7 +6399,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw41731352/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "宇翔",
         "player_id": "tw94073966",
         "region": "新北市",
@@ -6399,7 +6407,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw94073966/"
       },
       {
-        "rank": 696,
+        "rank": 697,
         "name": "胡在天",
         "player_id": "tw80138989",
         "region": "新北市",
@@ -6407,7 +6415,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw80138989/"
       },
       {
-        "rank": 801,
+        "rank": 802,
         "name": "AFei",
         "player_id": "tw46542597",
         "region": "高雄市",
@@ -6415,7 +6423,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw46542597/"
       },
       {
-        "rank": 801,
+        "rank": 802,
         "name": "Hung",
         "player_id": "tw56671589",
         "region": "新竹市",
@@ -6423,7 +6431,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw56671589/"
       },
       {
-        "rank": 801,
+        "rank": 802,
         "name": "Kawaguchipon",
         "player_id": "tw31291620",
         "region": "臺中市",
@@ -6431,7 +6439,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw31291620/"
       },
       {
-        "rank": 801,
+        "rank": 802,
         "name": "LAI",
         "player_id": "tw71528534",
         "region": "高雄市",
@@ -6439,7 +6447,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw71528534/"
       },
       {
-        "rank": 801,
+        "rank": 802,
         "name": "Sloth",
         "player_id": "tw82057991",
         "region": "高雄市",
@@ -6447,7 +6455,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw82057991/"
       },
       {
-        "rank": 801,
+        "rank": 802,
         "name": "fireball",
         "player_id": "tw24144676",
         "region": "彰化縣",
@@ -6455,7 +6463,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24144676/"
       },
       {
-        "rank": 801,
+        "rank": 802,
         "name": "louis223119",
         "player_id": "tw80313446",
         "region": "臺北市",
@@ -6463,7 +6471,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw80313446/"
       },
       {
-        "rank": 801,
+        "rank": 802,
         "name": "maomi",
         "player_id": "tw24694611",
         "region": "臺北市",
@@ -6471,7 +6479,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24694611/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "007",
         "player_id": "tw19396392",
         "region": "臺中市",
@@ -6479,7 +6487,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw19396392/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "A-Wei",
         "player_id": "tw81060661",
         "region": "新北市",
@@ -6487,7 +6495,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw81060661/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "AMIYA",
         "player_id": "tw22261784",
         "region": "新北市",
@@ -6495,7 +6503,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw22261784/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Adan",
         "player_id": "tw93829445",
         "region": "高雄市",
@@ -6503,7 +6511,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw93829445/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Ahweee",
         "player_id": "tw56084175",
         "region": "桃園市",
@@ -6511,7 +6519,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw56084175/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "AllanCat",
         "player_id": "tw02644224",
         "region": "新北市",
@@ -6519,7 +6527,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw02644224/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Andy",
         "player_id": "tw17734033",
         "region": "彰化縣",
@@ -6527,7 +6535,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw17734033/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Anna",
         "player_id": "tw92496269",
         "region": "臺東縣",
@@ -6535,7 +6543,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw92496269/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Artsdoge",
         "player_id": "tw57886322",
         "region": "新竹市",
@@ -6543,7 +6551,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw57886322/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "AshinkA",
         "player_id": "tw21793411",
         "region": "新北市",
@@ -6551,7 +6559,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw21793411/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Baral",
         "player_id": "tw72464013",
         "region": "新北市",
@@ -6559,7 +6567,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw72464013/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Bebehow",
         "player_id": "tw05806145",
         "region": "彰化縣",
@@ -6567,7 +6575,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw05806145/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Big3_Samson",
         "player_id": "tw74371443",
         "region": "臺中市",
@@ -6575,7 +6583,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw74371443/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Billy",
         "player_id": "tw13569448",
         "region": "桃園市",
@@ -6583,7 +6591,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13569448/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "BlackPlume",
         "player_id": "tw42563834",
         "region": "新北市",
@@ -6591,7 +6599,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw42563834/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "BoTing",
         "player_id": "tw51727174",
         "region": "臺南市",
@@ -6599,7 +6607,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw51727174/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Bread",
         "player_id": "tw65936819",
         "region": "新北市",
@@ -6607,7 +6615,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw65936819/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Brian_C.",
         "player_id": "tw58380842",
         "region": "臺北市",
@@ -6615,7 +6623,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw58380842/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Bryan",
         "player_id": "tw27943796",
         "region": "臺北市",
@@ -6623,7 +6631,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw27943796/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "C7Glacial",
         "player_id": "tw22699669",
         "region": "新北市",
@@ -6631,7 +6639,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw22699669/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "CDC",
         "player_id": "tw53974581",
         "region": "臺南市",
@@ -6639,7 +6647,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw53974581/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "CHEN,PO-AN",
         "player_id": "tw48962901",
         "region": "基隆市",
@@ -6647,7 +6655,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw48962901/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "CHENJUISHIANG",
         "player_id": "tw04237407",
         "region": "新北市",
@@ -6655,7 +6663,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw04237407/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "CJ",
         "player_id": "tw06996284",
         "region": "彰化縣",
@@ -6663,7 +6671,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw06996284/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "CK",
         "player_id": "tw69256305",
         "region": "苗栗縣",
@@ -6671,7 +6679,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw69256305/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Carl",
         "player_id": "tw39114696",
         "region": "南投縣",
@@ -6679,7 +6687,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw39114696/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Cary",
         "player_id": "tw16914296",
         "region": "高雄市",
@@ -6687,7 +6695,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw16914296/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Choco",
         "player_id": "tw32902575",
         "region": "臺北市",
@@ -6695,7 +6703,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw32902575/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Chu",
         "player_id": "tw51405069",
         "region": "臺北市",
@@ -6703,7 +6711,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw51405069/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Claws_Cosmos",
         "player_id": "tw82878504",
         "region": "桃園市",
@@ -6711,7 +6719,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw82878504/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "DCG_2330",
         "player_id": "tw46798799",
         "region": "臺北市",
@@ -6719,7 +6727,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw46798799/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Der",
         "player_id": "tw11499785",
         "region": "新北市",
@@ -6727,7 +6735,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw11499785/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "DouDouGe(0v0)",
         "player_id": "tw56796567",
         "region": "高雄市",
@@ -6735,7 +6743,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw56796567/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "EKun",
         "player_id": "tw57812813",
         "region": "嘉義縣",
@@ -6743,7 +6751,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw57812813/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "ET-333",
         "player_id": "tw55765174",
         "region": "臺北市",
@@ -6751,7 +6759,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw55765174/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Eric0804",
         "player_id": "tw46041497",
         "region": "新竹市",
@@ -6759,7 +6767,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw46041497/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "EricLiu",
         "player_id": "tw40377456",
         "region": "新北市",
@@ -6767,7 +6775,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw40377456/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Evolto",
         "player_id": "tw75136970",
         "region": "臺南市",
@@ -6775,7 +6783,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw75136970/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "FIF",
         "player_id": "tw18818862",
         "region": "新北市",
@@ -6783,7 +6791,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18818862/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Fengbai",
         "player_id": "tw63735317",
         "region": "基隆市",
@@ -6791,7 +6799,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63735317/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Forever",
         "player_id": "tw42204590",
         "region": "新北市",
@@ -6799,7 +6807,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw42204590/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "GA",
         "player_id": "tw82946495",
         "region": "臺北市",
@@ -6807,7 +6815,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw82946495/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Gary",
         "player_id": "tw40194303",
         "region": "桃園市",
@@ -6815,7 +6823,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw40194303/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Gdmorning",
         "player_id": "tw13229345",
         "region": "新北市",
@@ -6823,7 +6831,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13229345/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "HUA",
         "player_id": "tw02676259",
         "region": "高雄市",
@@ -6831,7 +6839,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw02676259/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Han",
         "player_id": "tw59616959",
         "region": "臺北市",
@@ -6839,7 +6847,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw59616959/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "HandsUp",
         "player_id": "tw29482945",
         "region": "高雄市",
@@ -6847,7 +6855,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw29482945/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Hao",
         "player_id": "tw91555335",
         "region": "桃園市",
@@ -6855,7 +6863,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw91555335/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Haruka",
         "player_id": "tw46362217",
         "region": "臺南市",
@@ -6863,7 +6871,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw46362217/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Hihhh",
         "player_id": "tw31985939",
         "region": "臺南市",
@@ -6871,7 +6879,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw31985939/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Hotwavedog",
         "player_id": "tw13487252",
         "region": "新北市",
@@ -6879,7 +6887,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13487252/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Howardwu",
         "player_id": "tw70101138",
         "region": "高雄市",
@@ -6887,7 +6895,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw70101138/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "HuiJungCheng",
         "player_id": "tw18429175",
         "region": "臺中市",
@@ -6895,7 +6903,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18429175/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Hunter21",
         "player_id": "tw18676231",
         "region": "臺中市",
@@ -6903,7 +6911,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18676231/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "ILOOK",
         "player_id": "tw00572856",
         "region": "桃園市",
@@ -6911,7 +6919,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw00572856/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Ink",
         "player_id": "tw41822925",
         "region": "新竹市",
@@ -6919,7 +6927,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw41822925/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "JJay",
         "player_id": "tw49226440",
         "region": "臺北市",
@@ -6927,7 +6935,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw49226440/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "JKDEER",
         "player_id": "tw72887037",
         "region": "新竹縣",
@@ -6935,7 +6943,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw72887037/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "JT",
         "player_id": "tw03701440",
         "region": "嘉義市",
@@ -6943,7 +6951,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw03701440/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Jacky",
         "player_id": "tw82751826",
         "region": "新北市",
@@ -6951,7 +6959,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw82751826/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Jason",
         "player_id": "tw92897694",
         "region": "高雄市",
@@ -6959,7 +6967,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw92897694/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Jeff",
         "player_id": "tw65233698",
         "region": "臺中市",
@@ -6967,7 +6975,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw65233698/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Jimmy",
         "player_id": "tw22696694",
         "region": "彰化縣",
@@ -6975,7 +6983,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw22696694/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Jimmy.K",
         "player_id": "tw18358112",
         "region": "雲林縣",
@@ -6983,7 +6991,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw18358112/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "John486Rem",
         "player_id": "tw33811608",
         "region": "新北市",
@@ -6991,7 +6999,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw33811608/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Johnhu",
         "player_id": "tw11570874",
         "region": "臺北市",
@@ -6999,7 +7007,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw11570874/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Justin960217",
         "player_id": "tw56012620",
         "region": "桃園市",
@@ -7007,7 +7015,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw56012620/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Kabuto",
         "player_id": "tw65235703",
         "region": "新竹市",
@@ -7015,7 +7023,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw65235703/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Kashou",
         "player_id": "tw76925363",
         "region": "臺北市",
@@ -7023,7 +7031,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw76925363/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Kevin_Liu",
         "player_id": "tw90897983",
         "region": "彰化縣",
@@ -7031,7 +7039,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw90897983/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Kido",
         "player_id": "tw64137062",
         "region": "高雄市",
@@ -7039,7 +7047,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw64137062/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Kuan",
         "player_id": "tw81389651",
         "region": "彰化縣",
@@ -7047,7 +7055,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw81389651/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "LSY",
         "player_id": "tw70247290",
         "region": "臺南市",
@@ -7055,7 +7063,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw70247290/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "LWY",
         "player_id": "tw86249445",
         "region": "新竹市",
@@ -7063,7 +7071,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw86249445/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Langgam571",
         "player_id": "tw24570904",
         "region": "臺北市",
@@ -7071,7 +7079,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw24570904/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Lauren779",
         "player_id": "tw12369534",
         "region": "桃園市",
@@ -7079,7 +7087,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw12369534/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Leo",
         "player_id": "tw35219557",
         "region": "臺南市",
@@ -7087,7 +7095,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw35219557/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "LinHongJhou",
         "player_id": "tw75712938",
         "region": "臺東縣",
@@ -7095,7 +7103,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw75712938/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "LinJunZhe",
         "player_id": "tw43700622",
         "region": "雲林縣",
@@ -7103,7 +7111,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw43700622/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "LittleStar",
         "player_id": "tw65781127",
         "region": "基隆市",
@@ -7111,7 +7119,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw65781127/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Lsivmdz",
         "player_id": "tw71598135",
         "region": "新北市",
@@ -7119,7 +7127,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw71598135/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "MaMaHappy",
         "player_id": "tw01014532",
         "region": "臺北市",
@@ -7127,7 +7135,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw01014532/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Mark",
         "player_id": "tw39697449",
         "region": "臺北市",
@@ -7135,7 +7143,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw39697449/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "MickLiau",
         "player_id": "tw98649601",
         "region": "苗栗縣",
@@ -7143,7 +7151,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw98649601/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Mie",
         "player_id": "tw39361363",
         "region": "高雄市",
@@ -7151,7 +7159,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw39361363/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Monkey",
         "player_id": "tw74033297",
         "region": "臺北市",
@@ -7159,7 +7167,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw74033297/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Monkeyz",
         "player_id": "tw36173804",
         "region": "彰化縣",
@@ -7167,7 +7175,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw36173804/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "MorganTsai",
         "player_id": "tw68822994",
         "region": "新竹市",
@@ -7175,7 +7183,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw68822994/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Msapiens",
         "player_id": "tw61792938",
         "region": "臺中市",
@@ -7183,7 +7191,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw61792938/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Mushmushroom",
         "player_id": "tw16963151",
         "region": "新竹市",
@@ -7191,7 +7199,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw16963151/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Na10124",
         "player_id": "tw50820470",
         "region": "苗栗縣",
@@ -7199,7 +7207,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw50820470/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "NanQuan",
         "player_id": "tw87844149",
         "region": "新北市",
@@ -7207,7 +7215,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw87844149/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Natalie",
         "player_id": "tw60169670",
         "region": "臺北市",
@@ -7215,7 +7223,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw60169670/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Nathan0314",
         "player_id": "tw79834153",
         "region": "臺北市",
@@ -7223,7 +7231,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw79834153/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "OGBB",
         "player_id": "tw06225308",
         "region": "臺中市",
@@ -7231,7 +7239,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw06225308/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "O_Brandon",
         "player_id": "tw72313605",
         "region": "新北市",
@@ -7239,7 +7247,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw72313605/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "OgeeTaku0219",
         "player_id": "tw44380087",
         "region": "臺中市",
@@ -7247,7 +7255,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw44380087/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "PCC_1012",
         "player_id": "tw07396920",
         "region": "高雄市",
@@ -7255,7 +7263,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw07396920/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Penguin",
         "player_id": "tw23286475",
         "region": "高雄市",
@@ -7263,7 +7271,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw23286475/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Pigeon",
         "player_id": "tw95561086",
         "region": "高雄市",
@@ -7271,7 +7279,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw95561086/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Rachel",
         "player_id": "tw73237577",
         "region": "新北市",
@@ -7279,7 +7287,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw73237577/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Ray",
         "player_id": "tw61690221",
         "region": "高雄市",
@@ -7287,7 +7295,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw61690221/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Ray",
         "player_id": "tw77644222",
         "region": "高雄市",
@@ -7295,7 +7303,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77644222/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Reimei",
         "player_id": "tw32124356",
         "region": "臺中市",
@@ -7303,7 +7311,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw32124356/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Robertabout",
         "player_id": "tw27817384",
         "region": "新北市",
@@ -7311,7 +7319,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw27817384/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "SHAO",
         "player_id": "tw30379002",
         "region": "臺中市",
@@ -7319,7 +7327,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw30379002/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "SHIAO",
         "player_id": "tw23540064",
         "region": "桃園市",
@@ -7327,7 +7335,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw23540064/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Seal",
         "player_id": "tw73485003",
         "region": "新竹縣",
@@ -7335,7 +7343,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw73485003/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Shadow",
         "player_id": "tw94748975",
         "region": "嘉義市",
@@ -7343,7 +7351,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw94748975/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Shadow",
         "player_id": "tw15808133",
         "region": "臺南市",
@@ -7351,7 +7359,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw15808133/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Shark",
         "player_id": "tw62820523",
         "region": "基隆市",
@@ -7359,7 +7367,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw62820523/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "ShawnLiao",
         "player_id": "tw87664667",
         "region": "基隆市",
@@ -7367,7 +7375,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw87664667/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Shishimaru",
         "player_id": "tw93999361",
         "region": "嘉義縣",
@@ -7375,7 +7383,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw93999361/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Shorty",
         "player_id": "tw39179779",
         "region": "彰化縣",
@@ -7383,7 +7391,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw39179779/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Shouldlin",
         "player_id": "tw97110942",
         "region": "臺北市",
@@ -7391,7 +7399,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw97110942/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Siaoko",
         "player_id": "tw44233591",
         "region": "臺北市",
@@ -7399,7 +7407,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw44233591/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Sid",
         "player_id": "tw48715949",
         "region": "桃園市",
@@ -7407,7 +7415,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw48715949/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "SkySky",
         "player_id": "tw92250919",
         "region": "新北市",
@@ -7415,7 +7423,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw92250919/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "SnorLAX",
         "player_id": "tw08457807",
         "region": "苗栗縣",
@@ -7423,7 +7431,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw08457807/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Stayko",
         "player_id": "tw88117485",
         "region": "臺北市",
@@ -7431,7 +7439,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw88117485/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "TAC_marphling",
         "player_id": "tw21438060",
         "region": "新北市",
@@ -7439,7 +7447,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw21438060/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "TAIWANBEE",
         "player_id": "tw66433373",
         "region": "臺北市",
@@ -7447,7 +7455,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw66433373/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "TCGSTORE_YingLa",
         "player_id": "tw71861265",
         "region": "新北市",
@@ -7455,7 +7463,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw71861265/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "TGS_BigGG",
         "player_id": "tw04552155",
         "region": "臺北市",
@@ -7463,7 +7471,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw04552155/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "TOP",
         "player_id": "tw04285320",
         "region": "雲林縣",
@@ -7471,7 +7479,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw04285320/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "TeTsu",
         "player_id": "tw22183935",
         "region": "桃園市",
@@ -7479,7 +7487,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw22183935/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Ting",
         "player_id": "tw07927124",
         "region": "新北市",
@@ -7487,7 +7495,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw07927124/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Tommy1994",
         "player_id": "tw08270549",
         "region": "高雄市",
@@ -7495,7 +7503,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw08270549/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Tony",
         "player_id": "tw72776789",
         "region": "臺北市",
@@ -7503,7 +7511,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw72776789/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Tsubasa",
         "player_id": "tw11976300",
         "region": "臺中市",
@@ -7511,7 +7519,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw11976300/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Twolight",
         "player_id": "tw13434296",
         "region": "新竹市",
@@ -7519,7 +7527,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13434296/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "UNAHAN",
         "player_id": "tw16526802",
         "region": "彰化縣",
@@ -7527,7 +7535,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw16526802/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "WANG-WEI-SHENG",
         "player_id": "tw03459753",
         "region": "臺南市",
@@ -7535,7 +7543,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw03459753/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "WENG",
         "player_id": "tw39063588",
         "region": "屏東縣",
@@ -7543,7 +7551,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw39063588/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Wayne_Lin",
         "player_id": "tw39492637",
         "region": "臺北市",
@@ -7551,7 +7559,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw39492637/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Weiyu",
         "player_id": "tw76407729",
         "region": "臺中市",
@@ -7559,7 +7567,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw76407729/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Wolwoon",
         "player_id": "tw97037062",
         "region": "臺中市",
@@ -7567,7 +7575,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw97037062/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Wuyanjie",
         "player_id": "tw32532016",
         "region": "臺南市",
@@ -7575,7 +7583,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw32532016/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "XJH_JHE",
         "player_id": "tw30419396",
         "region": "臺北市",
@@ -7583,7 +7591,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw30419396/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Xiagying",
         "player_id": "tw43513565",
         "region": "桃園市",
@@ -7591,7 +7599,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw43513565/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Xue",
         "player_id": "tw20978811",
         "region": "高雄市",
@@ -7599,7 +7607,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw20978811/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "YES",
         "player_id": "tw43118125",
         "region": "桃園市",
@@ -7607,7 +7615,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw43118125/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "YOC",
         "player_id": "tw20800375",
         "region": "臺中市",
@@ -7615,7 +7623,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw20800375/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Yarina",
         "player_id": "tw64793736",
         "region": "臺北市",
@@ -7623,7 +7631,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw64793736/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Yosocool",
         "player_id": "tw76039193",
         "region": "臺北市",
@@ -7631,7 +7639,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw76039193/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Yu-Sheng",
         "player_id": "tw82219653",
         "region": "屏東縣",
@@ -7639,7 +7647,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw82219653/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Yumi",
         "player_id": "tw68135684",
         "region": "新北市",
@@ -7647,7 +7655,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw68135684/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Yun",
         "player_id": "tw13224458",
         "region": "臺中市",
@@ -7655,7 +7663,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw13224458/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "Yvyvye",
         "player_id": "tw21917382",
         "region": "高雄市",
@@ -7663,7 +7671,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw21917382/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "athrunXD",
         "player_id": "tw84482194",
         "region": "高雄市",
@@ -7671,7 +7679,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw84482194/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "ban",
         "player_id": "tw60794190",
         "region": "臺北市",
@@ -7679,7 +7687,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw60794190/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "buren",
         "player_id": "tw73833467",
         "region": "新北市",
@@ -7687,7 +7695,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw73833467/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "cfegn",
         "player_id": "tw23807479",
         "region": "新竹市",
@@ -7695,7 +7703,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw23807479/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "conradwang",
         "player_id": "tw25500981",
         "region": "新北市",
@@ -7703,7 +7711,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw25500981/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "daniel",
         "player_id": "tw86056382",
         "region": "新北市",
@@ -7711,7 +7719,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw86056382/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "eingflower",
         "player_id": "tw26567324",
         "region": "苗栗縣",
@@ -7719,7 +7727,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw26567324/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "fan",
         "player_id": "tw31821852",
         "region": "高雄市",
@@ -7727,7 +7735,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw31821852/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "flybear132",
         "player_id": "tw02172047",
         "region": "臺北市",
@@ -7735,15 +7743,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw02172047/"
       },
       {
-        "rank": 809,
-        "name": "fuegolu",
-        "player_id": "tw49388371",
-        "region": "新北市",
-        "points": 6,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw49388371/"
-      },
-      {
-        "rank": 809,
+        "rank": 810,
         "name": "gravaeats520",
         "player_id": "tw91132904",
         "region": "桃園市",
@@ -7751,7 +7751,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw91132904/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "hat0906",
         "player_id": "tw14489518",
         "region": "新北市",
@@ -7759,7 +7759,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw14489518/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "jaijaisenshi",
         "player_id": "tw41398048",
         "region": "臺中市",
@@ -7767,7 +7767,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw41398048/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "james",
         "player_id": "tw67348652",
         "region": "新北市",
@@ -7775,7 +7775,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw67348652/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "jason1201",
         "player_id": "tw11247537",
         "region": "宜蘭縣",
@@ -7783,7 +7783,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw11247537/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "jerry06",
         "player_id": "tw87681795",
         "region": "嘉義縣",
@@ -7791,7 +7791,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw87681795/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "jerryxjerry",
         "player_id": "tw46640816",
         "region": "臺南市",
@@ -7799,7 +7799,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw46640816/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "kusalagi",
         "player_id": "tw68518328",
         "region": "臺北市",
@@ -7807,7 +7807,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw68518328/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "loginph",
         "player_id": "tw30236831",
         "region": "臺北市",
@@ -7815,7 +7815,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw30236831/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "lvcje",
         "player_id": "tw45168091",
         "region": "臺北市",
@@ -7823,7 +7823,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw45168091/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "lwq_simon",
         "player_id": "tw11485810",
         "region": "臺中市",
@@ -7831,7 +7831,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw11485810/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "max78610",
         "player_id": "tw19482629",
         "region": "新竹縣",
@@ -7839,7 +7839,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw19482629/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "maxlulu",
         "player_id": "tw74865748",
         "region": "臺南市",
@@ -7847,7 +7847,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw74865748/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "new player",
         "player_id": "tw58381366",
         "region": "臺北市",
@@ -7855,7 +7855,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw58381366/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "picril",
         "player_id": "tw63175199",
         "region": "花蓮縣",
@@ -7863,7 +7863,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw63175199/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "rainyyy1201",
         "player_id": "tw68851170",
         "region": "新北市",
@@ -7871,7 +7871,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw68851170/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "ray0358",
         "player_id": "tw65585056",
         "region": "高雄市",
@@ -7879,7 +7879,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw65585056/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "rayaaron",
         "player_id": "tw61227623",
         "region": "臺北市",
@@ -7887,7 +7887,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw61227623/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "ryanwu",
         "player_id": "tw08856107",
         "region": "臺中市",
@@ -7895,7 +7895,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw08856107/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "sclia2424",
         "player_id": "tw47478004",
         "region": "臺中市",
@@ -7903,7 +7903,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw47478004/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "sonyeo",
         "player_id": "tw85470107",
         "region": "臺北市",
@@ -7911,7 +7911,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw85470107/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "sunking",
         "player_id": "tw64652700",
         "region": "苗栗縣",
@@ -7919,7 +7919,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw64652700/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "sushimi",
         "player_id": "tw88204185",
         "region": "新竹縣",
@@ -7927,7 +7927,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw88204185/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "trainerbugiiagui",
         "player_id": "tw75596823",
         "region": "臺北市",
@@ -7935,7 +7935,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw75596823/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "wangwang",
         "player_id": "tw17943675",
         "region": "新北市",
@@ -7943,7 +7943,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw17943675/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "xiaodro",
         "player_id": "tw84462905",
         "region": "臺南市",
@@ -7951,7 +7951,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw84462905/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "ylllll",
         "player_id": "tw84777753",
         "region": "高雄市",
@@ -7959,7 +7959,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw84777753/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "yorkwu",
         "player_id": "tw51189565",
         "region": "臺南市",
@@ -7967,7 +7967,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw51189565/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "yue0820",
         "player_id": "tw57612555",
         "region": "高雄市",
@@ -7975,7 +7975,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw57612555/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "水產",
         "player_id": "tw38775901",
         "region": "臺中市",
@@ -7983,7 +7983,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw38775901/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "陳大熊",
         "player_id": "tw37453841",
         "region": "宜蘭縣",
@@ -7991,7 +7991,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw37453841/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "靖儒",
         "player_id": "tw46020620",
         "region": "嘉義市",
@@ -7999,7 +7999,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw46020620/"
       },
       {
-        "rank": 809,
+        "rank": 810,
         "name": "黑貓",
         "player_id": "tw43932173",
         "region": "彰化縣",
@@ -9488,54 +9488,6 @@
       },
       {
         "rank": 1175,
-        "name": "1000Fu",
-        "player_id": "tw73188216",
-        "region": "彰化縣",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw73188216/"
-      },
-      {
-        "rank": 1175,
-        "name": "123",
-        "player_id": "tw34837231",
-        "region": "新北市",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw34837231/"
-      },
-      {
-        "rank": 1175,
-        "name": "1236h",
-        "player_id": "tw25428429",
-        "region": "臺南市",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw25428429/"
-      },
-      {
-        "rank": 1175,
-        "name": "168168tom",
-        "player_id": "tw87903680",
-        "region": "嘉義縣",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw87903680/"
-      },
-      {
-        "rank": 1175,
-        "name": "185longleg",
-        "player_id": "tw65565901",
-        "region": "宜蘭縣",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw65565901/"
-      },
-      {
-        "rank": 1175,
-        "name": "18av.mm_cg",
-        "player_id": "tw30502670",
-        "region": "新北市",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw30502670/"
-      },
-      {
-        "rank": 1175,
         "name": "33",
         "player_id": "tw36829465",
         "region": "新北市",
@@ -9576,6 +9528,14 @@
       },
       {
         "rank": 1175,
+        "name": "123",
+        "player_id": "tw34837231",
+        "region": "新北市",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw34837231/"
+      },
+      {
+        "rank": 1175,
         "name": "192",
         "player_id": "tw44524433",
         "region": "新北市",
@@ -9592,6 +9552,14 @@
       },
       {
         "rank": 1175,
+        "name": "787",
+        "player_id": "tw99393778",
+        "region": "臺東縣",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw99393778/"
+      },
+      {
+        "rank": 1175,
         "name": "0911",
         "player_id": "tw03268976",
         "region": "臺北市",
@@ -9605,6 +9573,14 @@
         "region": "桃園市",
         "points": 0,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw91950071/"
+      },
+      {
+        "rank": 1175,
+        "name": "1000Fu",
+        "player_id": "tw73188216",
+        "region": "彰化縣",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw73188216/"
       },
       {
         "rank": 1175,
@@ -9632,11 +9608,43 @@
       },
       {
         "rank": 1175,
+        "name": "1236h",
+        "player_id": "tw25428429",
+        "region": "臺南市",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw25428429/"
+      },
+      {
+        "rank": 1175,
         "name": "1417",
         "player_id": "tw28188352",
         "region": "新北市",
         "points": 0,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw28188352/"
+      },
+      {
+        "rank": 1175,
+        "name": "168168tom",
+        "player_id": "tw87903680",
+        "region": "嘉義縣",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw87903680/"
+      },
+      {
+        "rank": 1175,
+        "name": "185longleg",
+        "player_id": "tw65565901",
+        "region": "宜蘭縣",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw65565901/"
+      },
+      {
+        "rank": 1175,
+        "name": "18av.mm_cg",
+        "player_id": "tw30502670",
+        "region": "新北市",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw30502670/"
       },
       {
         "rank": 1175,
@@ -9653,22 +9661,6 @@
         "region": "臺北市",
         "points": 0,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw56895238/"
-      },
-      {
-        "rank": 1175,
-        "name": "787",
-        "player_id": "tw99393778",
-        "region": "臺東縣",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw99393778/"
-      },
-      {
-        "rank": 1175,
-        "name": "843",
-        "player_id": "tw35595761",
-        "region": "雲林縣",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw35595761/"
       },
       {
         "rank": 1175,
@@ -9784,6 +9776,22 @@
       },
       {
         "rank": 1175,
+        "name": "82heineken",
+        "player_id": "tw97854006",
+        "region": "雲林縣",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw97854006/"
+      },
+      {
+        "rank": 1175,
+        "name": "843",
+        "player_id": "tw35595761",
+        "region": "雲林縣",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw35595761/"
+      },
+      {
+        "rank": 1175,
         "name": "8039",
         "player_id": "tw73707881",
         "region": "新竹市",
@@ -9797,14 +9805,6 @@
         "region": "苗栗縣",
         "points": 0,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw62630134/"
-      },
-      {
-        "rank": 1175,
-        "name": "82heineken",
-        "player_id": "tw97854006",
-        "region": "雲林縣",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw97854006/"
       },
       {
         "rank": 1175,
@@ -31925,7 +31925,7 @@
         "name": "Ivan-Shark",
         "player_id": "tw03538932",
         "region": "臺南市",
-        "points": 214,
+        "points": 222,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw03538932/"
       },
       {
@@ -32042,6 +32042,14 @@
       },
       {
         "rank": 18,
+        "name": "CYH",
+        "player_id": "tw04996089",
+        "region": "臺南市",
+        "points": 93,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw04996089/"
+      },
+      {
+        "rank": 19,
         "name": "RC_ivan",
         "player_id": "tw50023354",
         "region": "臺南市",
@@ -32049,20 +32057,12 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw50023354/"
       },
       {
-        "rank": 18,
+        "rank": 19,
         "name": "Rueisian",
         "player_id": "tw28186951",
         "region": "新北市",
         "points": 92,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw28186951/"
-      },
-      {
-        "rank": 20,
-        "name": "CYH",
-        "player_id": "tw04996089",
-        "region": "臺南市",
-        "points": 91,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw04996089/"
       },
       {
         "rank": 21,
@@ -38492,6 +38492,14 @@
       },
       {
         "rank": 15,
+        "name": "5Yuan",
+        "player_id": "tw45361307",
+        "region": "臺南市",
+        "points": 95,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw45361307/"
+      },
+      {
+        "rank": 16,
         "name": "Dean",
         "player_id": "tw74390718",
         "region": "新北市",
@@ -38499,7 +38507,7 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw74390718/"
       },
       {
-        "rank": 16,
+        "rank": 17,
         "name": "Aaron-Wu",
         "player_id": "tw20997286",
         "region": "屏東縣",
@@ -38507,20 +38515,12 @@
         "player_url": "https://asia.pokemon-card.com/tw/users/tw20997286/"
       },
       {
-        "rank": 17,
+        "rank": 18,
         "name": "Kys0n31",
         "player_id": "tw65932690",
         "region": "臺北市",
         "points": 90,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw65932690/"
-      },
-      {
-        "rank": 18,
-        "name": "5Yuan",
-        "player_id": "tw45361307",
-        "region": "臺南市",
-        "points": 87,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw45361307/"
       },
       {
         "rank": 19,

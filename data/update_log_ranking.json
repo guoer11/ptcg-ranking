@@ -2,6 +2,38 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "ranking-2026-12-10T00:05:26+08:00",
+      "type": "ranking",
+      "title": "排行榜資料更新",
+      "updated_at": "2026-12-10T00:05:26+08:00",
+      "summary": "有效排名變動：名次 704、積分 8、進榜 0、離榜 0",
+      "details": [
+        "Master：名次 697、積分 5",
+        "Senior：名次 3、積分 2",
+        "Junior：名次 4、積分 1",
+        "Master｜tw97885633｜名次 36 → 26；積分 82 → 94",
+        "Master｜tw44127879｜名次 28 → 29",
+        "Master｜tw42619935｜名次 28 → 29",
+        "Master｜tw49759795｜名次 30 → 31",
+        "Master｜tw85147749｜名次 31 → 32",
+        "Master｜tw77699656｜名次 32 → 33",
+        "Master｜tw77877383｜名次 32 → 33",
+        "Master｜tw06441088｜名次 32 → 33",
+        "Master｜tw22529091｜名次 35 → 36",
+        "Master｜tw35707148｜名次 36 → 37",
+        "Master｜tw73048413｜名次 69 → 59；積分 60 → 68",
+        "Master｜tw45806310｜名次 59 → 60",
+        "Master｜tw37556303｜名次 60 → 61",
+        "Master｜tw10467123｜名次 60 → 61",
+        "Master｜tw78657682｜名次 60 → 61",
+        "Master｜tw60273793｜名次 63 → 64",
+        "Master｜tw98129328｜名次 64 → 65",
+        "其餘 688 筆細節省略"
+      ],
+      "notified": true,
+      "trigger_source": "主排程（Supabase）"
+    },
+    {
       "id": "ranking-2026-12-09T09:49:45+08:00",
       "type": "ranking",
       "title": "排行榜資料更新",
@@ -52,16 +84,6 @@
       ],
       "notified": false,
       "trigger_source": "主排程（Supabase）"
-    },
-    {
-      "id": "ranking-2026-12-07T06:45:30+08:00",
-      "type": "ranking",
-      "title": "排行榜資料更新",
-      "updated_at": "2026-12-07T06:45:30+08:00",
-      "summary": "例行檢查完成；官方排名無變動",
-      "details": [],
-      "notified": false,
-      "trigger_source": "GitHub 備援排程"
     }
   ]
 }
