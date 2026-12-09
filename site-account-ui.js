@@ -232,7 +232,7 @@ function siteAccountLoadScript(src, initName) {
 }
 
 function siteAccountInit() {
-  siteAccountEnsureStylesheet('site-nav.css?v=2.17.0-r4', 'nav');
+  siteAccountEnsureStylesheet('site-nav.css?v=3.5.5', 'nav');
   siteAccountEnsureStylesheet('auth-ui.css?v=0.13.1-r1', 'auth');
   siteAccountEnsureStylesheet('push-ui.css?v=0.13.1-r1', 'push');
   siteAccountEnsureControls();

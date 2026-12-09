@@ -212,3 +212,15 @@
   /* The existing account/player dialogs must stay above the navigation. */
   body.site-bottom-nav-page.modal-open .site-nav { visibility:hidden; }
 }
+
+/* v3.5.5: independent mobile fixed layer; retain the desktop header layout. */
+@media (max-width: 720px) {
+  body.site-bottom-nav-page > .site-nav {
+    bottom: var(--site-nav-viewport-gap, 0px);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  body.site-bottom-nav-page > .site-nav.site-nav-keyboard-open { visibility: hidden; }
+}
