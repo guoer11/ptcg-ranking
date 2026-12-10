@@ -2,6 +2,16 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "tournaments-2026-12-10T12:10:58+08:00",
+      "type": "tournaments",
+      "title": "賽事資訊更新",
+      "updated_at": "2026-12-10T12:10:58+08:00",
+      "summary": "例行檢查完成；賽事可見內容無變動",
+      "details": [],
+      "notified": false,
+      "trigger_source": "主排程（Supabase）"
+    },
+    {
       "id": "tournaments-2026-12-10T08:08:38+08:00",
       "type": "tournaments",
       "title": "賽事資訊更新",
@@ -42,16 +52,6 @@
         "恢復上架｜#72672｜2027-01-16｜周周GO玩具 森林1店｜臺北市",
         "資料修正｜#72672｜2027-01-16｜周周GO玩具 森林1店｜臺北市｜地址 台北市士林區德行東路278號 → 台北市士林區中山北路七段24號B1"
       ],
-      "notified": false,
-      "trigger_source": "主排程（Supabase）"
-    },
-    {
-      "id": "tournaments-2026-12-09T12:07:33+08:00",
-      "type": "tournaments",
-      "title": "賽事資訊更新",
-      "updated_at": "2026-12-09T12:07:33+08:00",
-      "summary": "例行檢查完成；賽事可見內容無變動",
-      "details": [],
       "notified": false,
       "trigger_source": "主排程（Supabase）"
     }
