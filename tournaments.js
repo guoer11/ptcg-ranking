@@ -201,6 +201,8 @@ function todayTaipei() {
 }
 
 function eventStatus(event) {
+  if (event.results_status === 'withdrawn') return 'withdrawn';
+  if (event.replaced_by_event_id) return 'superseded';
   if (Array.isArray(event.results) && event.results.length) return 'results';
   const date = String(event.date || '').slice(0, 10);
   if (date && date < todayTaipei()) return 'waiting';
@@ -210,6 +212,8 @@ function eventStatus(event) {
 }
 
 function eventStatusLabel(status) {
+  if (status === 'withdrawn') return '官方成績已撤回';
+  if (status === 'superseded') return '另有正式成績頁';
   if (status === 'removed') return '官方已下架';
   if (status === 'unavailable') return '官方頁面暫時無法確認';
   if (status === 'results') return '已有官方成績';

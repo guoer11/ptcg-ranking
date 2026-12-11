@@ -42,7 +42,7 @@ CSP_LEAGUES = {
     7: "Premier",
     8: "Master",
 }
-MAX_PAGES_PER_CSP = 8
+MAX_PAGES_PER_CSP = 80
 REQUEST_DELAY = 0.12
 OFFICIAL_MISSING_DAYS = 3
 
@@ -102,7 +102,8 @@ def event_id_from_href(href: str) -> str | None:
 
 
 def search_page(session: requests.Session, csp_id: int, page_no: int) -> BeautifulSoup:
-    params = {"csps[]": str(csp_id), "keyword": "", "pageNo": str(page_no)}
+    params = {"csps[]": str(csp_id), "keyword": "", "pageNo": str(page_no),
+              "startDate": datetime.strptime(SEASON_START, "%Y-%m-%d").strftime("%m-%d-%Y")}
     response = session.get(SEARCH_URL, params=params, timeout=30)
     response.raise_for_status()
     return BeautifulSoup(response.text, "html.parser")
@@ -346,11 +347,13 @@ def parse_event_detail(session: requests.Session, seed: dict, old: dict | None =
             region = token
             break
 
+    if not title_node or not classify_league(title) or not date or not venue:
+        raise ValueError("活動詳情結構不完整，保留原資料")
     results = parse_result_table(soup)
     checked_at = datetime.now(TAIPEI).isoformat(timespec="seconds")
     old = old or {}
 
-    return {
+    item = {
         "event_id": seed["event_id"],
         "season": SEASON,
         "league": league,
@@ -368,6 +371,11 @@ def parse_event_detail(session: requests.Session, seed: dict, old: dict | None =
         "discovered_at": old.get("discovered_at") or checked_at,
         "checked_at": checked_at,
     }
+    from audit_tournament_points import track_result_state
+    has_section = any(clean(n.get_text(" ", strip=True)) == "活動結果"
+                      for n in soup.find_all(["a", "h2", "h3", "h4"]))
+    track_result_state(item, old, results, has_section, checked_at)
+    return item
 
 
 def load_existing() -> dict:
@@ -389,6 +397,10 @@ def main() -> int:
     }
 
     discovered = discover_events(session)
+    if SEASON == "2026-27":
+        discovered.setdefault("69713", {"event_id": "69713", "url": f"{BASE_URL}/tw/event-search/69713/",
+                                        "search_text": "2026-27 Taiwan Great Ball League Season 1",
+                                        "league": "Great", "group": "Open"})
     discovered_ids = set(discovered)
     now_dt = datetime.now(TAIPEI)
 

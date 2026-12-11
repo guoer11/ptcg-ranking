@@ -13,6 +13,8 @@ on:
       - main
     paths:
       - "scrape_tournaments.py"
+      - "audit_tournament_points.py"
+      - "tests/test_audit_tournament_points.py"
       - "scrape_tournaments_safe.py"
       - "update_log.py"
       - "backfill_early_tournaments.py"
@@ -48,6 +50,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Test tournament reconciliation
+        run: python -m unittest discover -s tests -p 'test_audit_tournament_points.py'
+
       - name: Fetch official tournament information
         run: python scrape_tournaments_safe.py
 
@@ -56,6 +61,9 @@ jobs:
 
       - name: Fetch official registration windows
         run: python enrich_registration_windows.py
+
+      - name: Audit ranking and reconcile confirmed withdrawn results
+        run: python audit_tournament_points.py --reconcile
 
       - name: Build player badge summary
         run: python build_player_badges.py

@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-11T03:39:28+08:00",
+  "updated_at": "2026-12-11T09:00:00+08:00",
   "source": "https://asia.pokemon-card.com/tw/event-search/list/",
   "authority_note": "本資料供賽事整理與積分核算輔助；正式積分與排名以 Pokémon Asia 官方排行榜為準。",
   "schedule": [
@@ -9553,7 +9553,8 @@
       "result_count": 0,
       "discovered_at": "2026-09-09T10:20:59+08:00",
       "checked_at": "2026-12-11T03:31:46+08:00",
-      "official_status": "active"
+      "official_status": "active",
+      "replaced_by_event_id": "69713"
     },
     {
       "event_id": "67741",
@@ -9949,6 +9950,250 @@
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:18+08:00",
       "checked_at": "2026-12-11T03:36:31+08:00",
+      "official_status": "active"
+    },
+    {
+      "event_id": "69713",
+      "season": "2026-27",
+      "league": "Great",
+      "group": "Open",
+      "title": "2026-27 Taiwan Great Ball League Season 1",
+      "date": "2026-09-27",
+      "time": "14:00-22:00",
+      "venue": "貓腳印松江店",
+      "region": "臺北市",
+      "address": "台北市中山區南京東路二段95號B1",
+      "capacity": 98,
+      "url": "https://asia.pokemon-card.com/tw/event-search/69713/",
+      "results": [
+        {
+          "rank": 1,
+          "points": 20,
+          "name": "TCGSTORE_SHAOTONG",
+          "player_id": "tw03103631",
+          "region": "臺北市"
+        },
+        {
+          "rank": 2,
+          "points": 12,
+          "name": "Shin",
+          "player_id": "tw14788730",
+          "region": "臺北市"
+        },
+        {
+          "rank": 3,
+          "points": 10,
+          "name": "Benjamin",
+          "player_id": "tw99268898",
+          "region": "臺北市"
+        },
+        {
+          "rank": 4,
+          "points": 10,
+          "name": "SemagJC",
+          "player_id": "tw42455002",
+          "region": "新北市"
+        },
+        {
+          "rank": 5,
+          "points": 8,
+          "name": "PTCG-BOY",
+          "player_id": "tw18142838",
+          "region": "臺北市"
+        },
+        {
+          "rank": 6,
+          "points": 8,
+          "name": "WUYENCHIEH",
+          "player_id": "tw85313935",
+          "region": "新北市"
+        },
+        {
+          "rank": 7,
+          "points": 8,
+          "name": "David",
+          "player_id": "tw87203702",
+          "region": "新北市"
+        },
+        {
+          "rank": 8,
+          "points": 8,
+          "name": "LuckyJ1234",
+          "player_id": "tw96887599",
+          "region": "新北市"
+        },
+        {
+          "rank": 9,
+          "points": 6,
+          "name": "wangwang",
+          "player_id": "tw17943675",
+          "region": "新北市"
+        },
+        {
+          "rank": 10,
+          "points": 6,
+          "name": "Chenyikai",
+          "player_id": "tw40017812",
+          "region": "新北市"
+        },
+        {
+          "rank": 11,
+          "points": 6,
+          "name": "BOWN",
+          "player_id": "tw18059812",
+          "region": "新北市"
+        },
+        {
+          "rank": 12,
+          "points": 6,
+          "name": "R3drum",
+          "player_id": "tw22529091",
+          "region": "臺北市"
+        },
+        {
+          "rank": 13,
+          "points": 6,
+          "name": "Vrttw",
+          "player_id": "tw40722297",
+          "region": "臺北市"
+        },
+        {
+          "rank": 14,
+          "points": 6,
+          "name": "Rueisian",
+          "player_id": "tw28186951",
+          "region": "新北市"
+        },
+        {
+          "rank": 15,
+          "points": 6,
+          "name": "aurora",
+          "player_id": "tw58040892",
+          "region": "新北市"
+        },
+        {
+          "rank": 16,
+          "points": 6,
+          "name": "Sean",
+          "player_id": "tw65322738",
+          "region": "臺北市"
+        },
+        {
+          "rank": 17,
+          "points": 4,
+          "name": "阿童",
+          "player_id": "tw39185310",
+          "region": "臺北市"
+        },
+        {
+          "rank": 18,
+          "points": 4,
+          "name": "Maomao",
+          "player_id": "tw79180495",
+          "region": "新北市"
+        },
+        {
+          "rank": 19,
+          "points": 4,
+          "name": "ZIYI777",
+          "player_id": "tw69848864",
+          "region": "新北市"
+        },
+        {
+          "rank": 20,
+          "points": 4,
+          "name": "Moon",
+          "player_id": "tw97931731",
+          "region": "臺北市"
+        },
+        {
+          "rank": 21,
+          "points": 4,
+          "name": "yuan",
+          "player_id": "tw34093826",
+          "region": "臺北市"
+        },
+        {
+          "rank": 22,
+          "points": 4,
+          "name": "David",
+          "player_id": "tw42979297",
+          "region": "新北市"
+        },
+        {
+          "rank": 23,
+          "points": 4,
+          "name": "DarrenChiu",
+          "player_id": "tw95718259",
+          "region": "臺北市"
+        },
+        {
+          "rank": 24,
+          "points": 4,
+          "name": "Jack",
+          "player_id": "tw77414759",
+          "region": "臺北市"
+        },
+        {
+          "rank": 25,
+          "points": 4,
+          "name": "XJH_Chuiyi",
+          "player_id": "tw52301948",
+          "region": "新北市"
+        },
+        {
+          "rank": 26,
+          "points": 4,
+          "name": "Rick",
+          "player_id": "tw35332280",
+          "region": "臺北市"
+        },
+        {
+          "rank": 27,
+          "points": 4,
+          "name": "ms0304711",
+          "player_id": "tw68763677",
+          "region": "臺北市"
+        },
+        {
+          "rank": 28,
+          "points": 4,
+          "name": "MotoG",
+          "player_id": "tw49886566",
+          "region": "臺北市"
+        },
+        {
+          "rank": 29,
+          "points": 4,
+          "name": "Lin",
+          "player_id": "tw74542521",
+          "region": "新北市"
+        },
+        {
+          "rank": 30,
+          "points": 4,
+          "name": "Luffy87512",
+          "player_id": "tw96909333",
+          "region": "桃園市"
+        },
+        {
+          "rank": 31,
+          "points": 4,
+          "name": "POCHUN.CHEN",
+          "player_id": "tw94001188",
+          "region": "新竹縣"
+        },
+        {
+          "rank": 32,
+          "points": 4,
+          "name": "TCGSTORE_阿元",
+          "player_id": "tw79280986",
+          "region": "臺北市"
+        }
+      ],
+      "result_count": 32,
+      "discovered_at": "2026-12-11T09:00:00+08:00",
+      "checked_at": "2026-12-11T09:00:00+08:00",
       "official_status": "active"
     },
     {
@@ -31492,7 +31737,12 @@
       "address": "高雄市新興區林森一路178號2樓",
       "capacity": 64,
       "url": "https://asia.pokemon-card.com/tw/event-search/72096/",
-      "results": [
+      "results": [],
+      "result_count": 0,
+      "discovered_at": "2026-11-05T12:06:01+08:00",
+      "checked_at": "2026-12-11T03:38:25+08:00",
+      "official_status": "active",
+      "archived_results": [
         {
           "rank": 1,
           "points": 20,
@@ -31606,10 +31856,9 @@
           "region": "高雄市"
         }
       ],
-      "result_count": 16,
-      "discovered_at": "2026-11-05T12:06:01+08:00",
-      "checked_at": "2026-12-11T03:38:25+08:00",
-      "official_status": "active"
+      "results_status": "withdrawn",
+      "results_withdrawn_at": "2026-12-11T09:00:00+08:00",
+      "results_withdrawn_reason": "官方活動頁無結果，排除原16筆後全部選手積分與2026-12-11官方排名相符。"
     },
     {
       "event_id": "72097",
