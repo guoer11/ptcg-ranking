@@ -2,7 +2,7 @@
   "season": "2026-27",
   "season_start": "2026-09-01",
   "tracking_end": "2027-07-31",
-  "updated_at": "2026-12-11T00:05:28+08:00",
+  "updated_at": "2026-12-11T16:02:13+08:00",
   "source": "https://asia.pokemon-card.com/tw/mypage/ranking/",
   "groups": {
     "Master": [
@@ -12744,6 +12744,14 @@
       },
       {
         "rank": 1201,
+        "name": "ChiaGaGuiShinKu",
+        "player_id": "tw97135682",
+        "region": "其它地區",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw97135682/"
+      },
+      {
+        "rank": 1201,
         "name": "Chiang",
         "player_id": "tw37216567",
         "region": "新北市",
@@ -16509,14 +16517,6 @@
         "region": "高雄市",
         "points": 0,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw58490962/"
-      },
-      {
-        "rank": 1201,
-        "name": "J4son",
-        "player_id": "tw97135682",
-        "region": "臺中市",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw97135682/"
       },
       {
         "rank": 1201,
