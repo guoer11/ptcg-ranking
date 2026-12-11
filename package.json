@@ -1,0 +1,9 @@
+{
+  "name": "ptcg-ranking-browser-dependencies",
+  "version": "3.5.9",
+  "private": true,
+  "description": "Inventory for pinned browser dependencies; no npm build step.",
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  }
+}
