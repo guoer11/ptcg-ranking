@@ -2,9 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const service = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } });
-const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false } });
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "https://guoer11.github.io",
@@ -22,7 +20,9 @@ function json(data: unknown, status = 200) {
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ ok: false }, 405);
-  const body = await req.json().catch(() => ({}));
+  const raw=await req.text();
+  if(raw.length>12000)return json({ok:false},413);
+  let body;try{body=JSON.parse(raw);}catch{return json({ok:false},400);}
   const endpoint = String(body?.endpoint || "").trim();
   if (body?.action === "family-marks") {
     const auth=String(body?.auth||"").trim();
@@ -42,12 +42,15 @@ Deno.serve(async (req: Request) => {
     for(const row of rows||[])if(Object.hasOwn(marks,row.player_id))marks[row.player_id]={attention:true,note:String(row.note||"")};
     return json({ok:true,marks});
   }
-  const playerId = String(body?.player_id || "").trim().toLowerCase();
-  if (!endpoint || !/^tw\d+$/.test(playerId)) return json({ ok: false }, 400);
-  const { data, error } = await client.rpc("family_player_attention", {
-    p_endpoint: endpoint,
-    p_player_id: playerId,
-  });
-  if (error) return json({ ok: false }, 400);
-  return json({ ok: true, attention: data === true });
+  // Legacy response shape is supported, but the active device must prove possession.
+  const playerId=String(body?.player_id||"").trim().toLowerCase();
+  const auth=String(body?.auth||"").trim();
+  if(!endpoint||endpoint.length>2048||!/^[A-Za-z0-9_-]{22}$/.test(auth)||!/^tw\d{1,16}$/.test(playerId))return json({ok:false},400);
+  const {data:device,error:deviceError}=await service.from("family_push_subscriptions").select("owner_user_id").eq("endpoint",endpoint).eq("auth",auth).eq("active",true).maybeSingle();
+  if(deviceError||!device?.owner_user_id)return json({ok:false},403);
+  const {data:allowed,error:allowError}=await service.rpc("is_pairing_member",{target_user:device.owner_user_id});
+  if(allowError||allowed!==true)return json({ok:false},403);
+  const {data:mark,error}=await service.from("player_attention_marks").select("player_id").eq("user_id",device.owner_user_id).eq("player_id",playerId).maybeSingle();
+  if(error)return json({ok:false},500);
+  return json({ok:true,attention:!!mark});
 });
