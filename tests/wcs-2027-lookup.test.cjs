@@ -10,7 +10,8 @@ assert.match(html, /id="wcs2027OnlyFilter"/);
 assert.match(html, /aria-controls="rankingContainer"/);
 assert.doesNotMatch(html, /id="wcs2027LookupResults"/);
 assert.match(html, /lookup-ui\.js\?v=2\.9\.0-r2/);
-assert.match(html, /ranking-season-ui\.js\?v=2\.9\.0-r2/);
+// Verify the versioned asset is loaded without pinning a historical cache revision.
+assert.match(html, /<script\s+src="ranking-season-ui\.js\?v=\d+\.\d+\.\d+(?:-r\d+)?"\s+defer><\/script>/);
 assert.match(renderer, /renderWcs2027RankingTable\(\)/);
 
 const rankingContainer = { innerHTML: '' };
