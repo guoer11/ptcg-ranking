@@ -11,7 +11,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
       - name: Apply v14 upgrade
         run: python scripts/upgrade_baseball_complete_v14.py
       - name: Check JavaScript syntax
