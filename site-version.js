@@ -230,7 +230,8 @@
         <div class="player-name-line player-name-combined">
           <strong class="player-name-primary${primaryClass}">${esc(primaryName)}</strong>${hasNickname ? `<span class="player-nickname${nicknameClass}">(${esc(nickname)})</span>` : ''}
         </div>
-        ${playerId ? `<div class="player-id-line"><span class="hint row-id">${esc(playerId)}</span>${worldsIcon}</div>` : ''}`;
+        ${playerId ? `<div class="player-id-line"><span class="hint row-id">${esc(playerId)}</span>${worldsIcon}</div>` : ''}
+        ${typeof officialAccountStatusHtml === 'function' ? officialAccountStatusHtml(row) : ''}`;
     };
 
     if (

@@ -149,6 +149,25 @@ function detailButton(playerId, label = '查看玩家詳細資料', demoKey = ''
   return `<button class="detail-btn" type="button" data-player-id="${esc(playerId)}" title="${esc(label)}" aria-label="${esc(label)}">⌕</button>`;
 }
 
+function isMaskedOfficialNickname(name) {
+  return typeof name === 'string' && /^[*＊]+$/.test(name.trim());
+}
+
+function officialAccountStatusHtml(row) {
+  if (!row || row.demo || !isMaskedOfficialNickname(row.name)) return '';
+  return '<div class="official-account-status" title="官方暱稱全部顯示星號，實際帳號狀態未經官方確認">疑似官方帳號狀態異常</div>';
+}
+
+function currentOfficialAccountStatusHtml(playerId) {
+  const id = String(playerId || '').trim().toLowerCase();
+  if (!id) return '';
+  for (const rows of Object.values(rankingData?.groups || {})) {
+    const official = (rows || []).find(row => String(row.player_id || '').trim().toLowerCase() === id);
+    if (official) return officialAccountStatusHtml(official);
+  }
+  return '';
+}
+
 function playerNameHtml(row) {
   const identity = identityFor(row.player_id);
   const realName = identity?.real_name;
@@ -158,7 +177,8 @@ function playerNameHtml(row) {
   return `
     <strong class="player-name${sizeClass}">${esc(displayName)}</strong>
     ${realName ? `<div class="player-real-name">${esc(realName)}</div>` : ''}
-    ${row.player_id ? `<div class="hint row-id">${esc(row.player_id)}</div>` : ''}`;
+    ${row.player_id ? `<div class="hint row-id">${esc(row.player_id)}</div>` : ''}
+    ${officialAccountStatusHtml(row)}`;
 }
 
 function demoTable() {
@@ -541,6 +561,7 @@ function renderPlayerDetail(data, calculatedEvents = null) {
 
   modalBody.innerHTML = `
     ${demoBadge}
+    ${!data.demo ? currentOfficialAccountStatusHtml(data.player_id) : ''}
     ${realNameNote}
     <section class="player-stat-grid">
       <article><strong>${esc(data.official_points ?? '—')}pt</strong><span>本季積分</span></article>
@@ -627,6 +648,7 @@ async function openPlayerModal(playerId) {
       (rows || []).map(row => ({ ...row, group }))
     ).find(row => String(row.player_id || '').toLowerCase() === String(playerId).toLowerCase());
     modalBody.innerHTML = `
+      ${currentOfficialAccountStatusHtml(playerId)}
       ${identity?.real_name ? `<div class="identity-note"><strong>${esc(identity.real_name)}</strong><span>歷史公開賽事姓名</span></div>` : ''}
       <section class="player-stat-grid">
         <article><strong>${esc(rankingInfo?.points ?? '—')}pt</strong><span>官方目前積分</span></article>

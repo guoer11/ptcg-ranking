@@ -319,7 +319,8 @@ playerNameHtml = function playerNameHtmlV210(row) {
       ${history?.worlds_2026 ? worldsIconHtml() : ''}
     </div>
     ${realName ? `<div class="player-real-name">${esc(realName)}</div>` : ''}
-    ${row.player_id ? `<div class="hint row-id">${esc(row.player_id)}</div>` : ''}`;
+    ${row.player_id ? `<div class="hint row-id">${esc(row.player_id)}</div>` : ''}
+    ${officialAccountStatusHtml(row)}`;
 };
 
 function priorSeasonDetailHtml(playerId) {

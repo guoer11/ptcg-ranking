@@ -525,3 +525,21 @@ h1 { margin: 0; font-size: clamp(28px, 5vw, 42px); }
   .event-table-scroll { display: none; }
   .event-mobile-list { display: grid; gap: 9px; }
 }
+
+/* Current official nickname masking is a data observation, not a confirmed sanction. */
+.official-account-status {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border: 1px solid #d5d9e0;
+  border-radius: 5px;
+  background: #f5f6f8;
+  color: #475569;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
