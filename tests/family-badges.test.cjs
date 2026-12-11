@@ -2,8 +2,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm'),{stripTypeScriptTypes}=require('node:module');
 const read=p=>fs.readFileSync(p,'utf8');
 let handler,deviceChecks=0,markReads=0;
-const service={from(table){const filters={};let ids=[];const q={select(){return q;},eq(k,v){filters[k]=v;return q;},in(k,v){ids=v;return q;},maybeSingle(){deviceChecks++;return Promise.resolve({data:filters.endpoint==='fixture-device'&&filters.auth==='A'.repeat(22)&&filters.active===true?{owner_user_id:'owner'}:null,error:null});},then(resolve){markReads++;assert.equal(table,'player_attention_marks');assert.equal(filters.user_id,'owner');return Promise.resolve({data:[{player_id:'tw20000001',note:'留意牌組 <b>'}].filter(x=>ids.includes(x.player_id)),error:null}).then(resolve);}};return q;},rpc(name,args){assert.equal(name,'is_pairing_member');assert.equal(args.target_user,'owner');return Promise.resolve({data:true,error:null});}};
-const anon={rpc(name){assert.equal(name,'family_player_attention');return Promise.resolve({data:true,error:null});}};
+const service={from(table){const filters={};let ids=[];const q={select(){return q;},eq(k,v){filters[k]=v;return q;},in(k,v){ids=v;return q;},maybeSingle(){if(table==='player_attention_marks'){markReads++;assert.equal(filters.user_id,'owner');return Promise.resolve({data:filters.player_id==='tw20000001'?{player_id:filters.player_id}:null,error:null});}assert.equal(table,'family_push_subscriptions');deviceChecks++;return Promise.resolve({data:filters.endpoint==='fixture-device'&&filters.auth==='A'.repeat(22)&&filters.active===true?{owner_user_id:'owner'}:null,error:null});},then(resolve){markReads++;assert.equal(table,'player_attention_marks');assert.equal(filters.user_id,'owner');return Promise.resolve({data:[{player_id:'tw20000001',note:'留意牌組 <b>'}].filter(x=>ids.includes(x.player_id)),error:null}).then(resolve);}};return q;},rpc(name,args){assert.equal(name,'is_pairing_member');assert.equal(args.target_user,'owner');return Promise.resolve({data:true,error:null});}};
+const anon={rpc(){throw Error('legacy public RPC must not be used');}};
 vm.runInNewContext(stripTypeScriptTypes(read('supabase/functions/ptcg-family-player-mark/index.ts').replace(/^import .*;\s*$/gm,''),{mode:'transform'}),{Deno:{env:{get:k=>k},serve:fn=>{handler=fn}},createClient:(_url,key)=>key==='SUPABASE_SERVICE_ROLE_KEY'?service:anon,Response,Request,console});
 const call=async body=>{const r=await handler(new Request('https://example.test/',{method:'POST',body:JSON.stringify(body)}));return {status:r.status,body:await r.json()};};
 function el(){
@@ -13,8 +13,10 @@ function el(){
 (async()=>{
  const ids=['tw10000001','tw20000001','tw10000002','tw20000002'];
  const invalid=await call({action:'family-marks',endpoint:'fixture-device',auth:'B'.repeat(22),player_ids:ids});assert.equal(invalid.status,403);assert.equal(markReads,0);
- const legacy=await call({endpoint:'fixture-device',player_id:ids[1]});assert.equal(legacy.body.attention,true);assert.equal(legacy.body.note,undefined);assert.equal(markReads,0);
- const valid=await call({action:'family-marks',endpoint:'fixture-device',auth:'A'.repeat(22),player_ids:ids});assert.equal(valid.status,200);assert.equal(valid.body.marks[ids[1]].note,'留意牌組 <b>');assert.equal(valid.body.marks[ids[3]].attention,false);assert.equal(deviceChecks,2);assert.equal(markReads,1);
+ const legacyMissing=await call({endpoint:'fixture-device',player_id:ids[1]});assert.equal(legacyMissing.status,400);assert.equal(markReads,0);
+ const legacyInvalid=await call({endpoint:'fixture-device',auth:'B'.repeat(22),player_id:ids[1]});assert.equal(legacyInvalid.status,403);assert.equal(markReads,0);
+ const legacy=await call({endpoint:'fixture-device',auth:'A'.repeat(22),player_id:ids[1]});assert.equal(legacy.status,200);assert.equal(legacy.body.attention,true);assert.equal(legacy.body.note,undefined);assert.equal(markReads,1);
+ const valid=await call({action:'family-marks',endpoint:'fixture-device',auth:'A'.repeat(22),player_ids:ids});assert.equal(valid.status,200);assert.equal(valid.body.marks[ids[1]].note,'留意牌組 <b>');assert.equal(valid.body.marks[ids[3]].attention,false);assert.equal(deviceChecks,4);assert.equal(markReads,2);
  const hosts=ids.map(id=>Object.assign(el(),{dataset:{familyBadgeId:id}}));
  const root=Object.assign(el(),{hidden:false,querySelectorAll:()=>hosts,insertAdjacentElement(){}});let task;const events={};
  const doc={readyState:'loading',body:{},addEventListener(n,fn){events[n]=fn;},getElementById:id=>id==='familyMatchSummary'?root:id==='familyBadgeLegend'?{}:null,createElement:el,querySelectorAll:()=>[]};
