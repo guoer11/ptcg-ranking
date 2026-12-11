@@ -1,3 +1,4 @@
+import {createRemoteJWKSet,jwtVerify} from "npm:jose@5.9.6";
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -170,6 +171,50 @@ async function pollAll() {
   return result;
 }
 
+
+// Polling is server-only. Cron uses the existing Vault credential; Actions use signed,
+// repository- and workflow-bound OIDC tokens rather than shared secrets.
+const notificationGithubKeys = createRemoteJWKSet(new URL("https://token.actions.githubusercontent.com/.well-known/jwks"));
+async function notificationAuthorized(req: Request): Promise<boolean> {
+  try {
+    const token = req.headers.get("x-github-oidc");
+    if (token !== null) {
+      if (!token || token.length > 12000) return false;
+      const { payload } = await jwtVerify(token, notificationGithubKeys, {
+        issuer: "https://token.actions.githubusercontent.com",
+        audience: "ptcg-notification-poll", algorithms: ["RS256"],
+      });
+      return payload.repository_id === "1360869476" &&
+        payload.repository === "guoer11/ptcg-ranking" &&
+        payload.ref === "refs/heads/main" &&
+        ["guoer11/ptcg-ranking/.github/workflows/update-ranking.yml@refs/heads/main",
+         "guoer11/ptcg-ranking/.github/workflows/update-tournaments.yml@refs/heads/main"].includes(String(payload.workflow_ref)) &&
+        ["push","schedule","workflow_dispatch"].includes(String(payload.event_name));
+    }
+    const supplied = req.headers.get("x-ptcg-cron-secret") || "";
+    if (!supplied || supplied.length > 512) return false;
+    const { data, error } = await service.rpc("get_ptcg_github_trigger_config_for_service");
+    const expected = String(data?.cron_secret || "");
+    if (error || !expected) return false;
+    const digest = async (v: string) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)));
+    const [a,b] = await Promise.all([digest(supplied),digest(expected)]);
+    let diff=0; for(let i=0;i<a.length;i++)diff|=a[i]^b[i];
+    return diff===0;
+  } catch { return false; }
+}
+async function guardedNotificationPoll(req: Request, channel: "push"|"line", run: () => Promise<unknown>) {
+  if (!await notificationAuthorized(req)) return json({error:"unauthorized"},403);
+  const lease=crypto.randomUUID();
+  const {data,error}=await service.rpc("ptcg_notification_acquire",{p_channel:channel,p_lease:lease});
+  if(error) return json({error:"notification lock unavailable"},503);
+  if(data!==true) return json({ok:true,skipped:"busy_or_cooldown"},202);
+  try { return json(await run()); }
+  finally {
+    const released=await service.rpc("ptcg_notification_release",{p_channel:channel,p_lease:lease});
+    if(released.error) console.error("notification lock release failed");
+  }
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
@@ -200,7 +245,7 @@ Deno.serve(async (req: Request) => {
       try { usage = await getLineUsage(); } catch (error:any) { usage = { error: String(error?.message || error) }; }
       return json({ ok: true, sent: true, usage });
     }
-    if (action === "poll") return json({ ok: true, ...(await pollAll()) });
+    if (action === "poll") return await guardedNotificationPoll(req, "line", async () => ({ok:true,...(await pollAll())}));
     return json({ error: "invalid action" }, 400);
   } catch (error:any) {
     console.error(error);

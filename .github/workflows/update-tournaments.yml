@@ -111,14 +111,17 @@ jobs:
           # 賽事資料一旦更新，立即讓 LINE 與網站 Push 都檢查一次。
           # ptcg-line / ptcg-push 目前都以「排名＋積分簽章」判斷排行榜，
           # 不會因 checked_at / updated_at 變動誤發排行榜通知。
+          set -euo pipefail
           sleep 3
-          curl --fail-with-body --silent --show-error \
-            -X POST "https://ceobnyikrudlxasyjukg.supabase.co/functions/v1/ptcg-line" \
-            -H "Content-Type: application/json" \
-            -d '{"action":"poll"}'
-          echo
-          curl --fail-with-body --silent --show-error \
-            -X POST "https://ceobnyikrudlxasyjukg.supabase.co/functions/v1/ptcg-push" \
-            -H "Content-Type: application/json" \
-            -d '{"action":"poll"}'
-          echo
+          token="$(curl --fail --silent --show-error --get \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            --data-urlencode "audience=ptcg-notification-poll" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -er '.value')"
+          echo "::add-mask::$token"
+          for channel in line push; do
+            curl --fail-with-body --silent --show-error --max-time 120 \
+              -X POST "https://ceobnyikrudlxasyjukg.supabase.co/functions/v1/ptcg-$channel" \
+              -H "Content-Type: application/json" -H "x-github-oidc: $token" \
+              -d '{"action":"poll"}'
+            echo
+          done
