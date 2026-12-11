@@ -10,7 +10,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
       - name: Apply v2 mega expansion
         run: python scripts/add_baseball_v2_mega.py
       - name: Check JavaScript syntax

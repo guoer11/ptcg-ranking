@@ -10,7 +10,7 @@ jobs:
   patch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
       - name: Move pitch controls above field
         run: python scripts/move_pitch_controls_above_field.py
       - name: Check JavaScript syntax

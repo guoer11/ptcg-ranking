@@ -10,7 +10,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
       - name: Patch verified repertoires
         run: python scripts/add_verified_pitch_repertoires.py
       - name: Check JavaScript syntax

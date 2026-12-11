@@ -11,7 +11,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
       - name: Apply edge case fixes
         run: python scripts/fix_baseball_v14_edgecases.py
       - name: Check JavaScript syntax
