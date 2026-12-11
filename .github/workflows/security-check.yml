@@ -1,34 +1,73 @@
-name: PTCG security regression and history scan
+name: PTCG security regression and secret scans
 on:
   workflow_dispatch:
   schedule:
     - cron: '17 18 * * 0'
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/security-check.yml'
-      - 'tests/security-hardening.test.cjs'
-      - 'scripts/security-scan-summary.py'
-      - 'package.json'
 permissions:
   contents: read
 concurrency:
-  group: security-check
+  group: security-check-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   regression:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - run: node tests/security-hardening.test.cjs
-  history-scan:
+  incremental-scan:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan every commit introduced by this push (private report)
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir="$(mktemp -d)"
+          trap 'rm -rf "$dir"' EXIT
+          curl --fail --silent --show-error --location --proto '=https' --max-time 90 'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz' -o "$dir/gitleaks.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $dir/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$dir/gitleaks.tar.gz" -C "$dir" gitleaks
+          rc=0
+          # Raw matches are needed only for local classification; neither the
+          # scanner log nor the private scratch report is printed or uploaded.
+          # Refuse an incomplete scan; fall back to all reachable history if
+          # a new branch, force push, or missing base prevents a safe range.
+          opts="--all"
+          if [[ "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ && "$AFTER_SHA" =~ ^[0-9a-f]{40}$ ]] &&
+             git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null &&
+             git merge-base --is-ancestor "$BEFORE_SHA" "$AFTER_SHA"; then
+            opts="$BEFORE_SHA..$AFTER_SHA"
+          else
+            echo "::warning::Push base unavailable or rewritten; scanning all reachable history."
+          fi
+          "$dir/gitleaks" git --log-opts="$opts --diff-merges=first-parent" --no-banner --exit-code=1 --report-format=json --report-path="$dir/report.json" . >"$dir/scanner.log" 2>&1 || rc=$?
+          if [ "$rc" -eq 0 ]; then echo 'No potential secrets detected in the scanned push range.'; exit 0; fi
+          if [ "$rc" -eq 1 ] && [ -s "$dir/report.json" ]; then
+            python3 scripts/security-scan-summary.py "$dir/report.json" || { echo '::error::New push matches need private review; no values logged.'; exit 1; }
+            exit 0
+          fi
+          echo "::error::Incremental scan did not complete successfully; inspect configuration."
+          exit 1
+  history-scan:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
           persist-credentials: false

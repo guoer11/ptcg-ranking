@@ -1,0 +1,3 @@
+# Security scan schedule
+
+Every main push runs regression tests and scans every introduced commit (including merge diffs); unavailable or rewritten bases fall back to all reachable history. Weekly or manually dispatched runs scan complete reachable history. Known unresolved historical matches remain visible and still fail the weekly full scan; they are not suppressed or treated as cleared. No raw matches, reports or secret values are published. ChatGPT monitoring separately tracks new or worsening findings. Actions used by PTCG workflows are pinned to verified Node.js 24-compatible releases. Application versions and production settings are unchanged.
