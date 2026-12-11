@@ -2,6 +2,16 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "ranking-2026-12-11T10:20:34+08:00",
+      "type": "ranking",
+      "title": "排行榜資料更新",
+      "updated_at": "2026-12-11T10:20:34+08:00",
+      "summary": "例行檢查完成；官方排名無變動",
+      "details": [],
+      "notified": false,
+      "trigger_source": "程式更新觸發"
+    },
+    {
       "id": "ranking-2026-12-11T09:11:10+08:00",
       "type": "ranking",
       "title": "排行榜資料更新",
@@ -84,21 +94,6 @@
       ],
       "notified": true,
       "trigger_source": "主排程（Supabase）"
-    },
-    {
-      "id": "ranking-2026-12-09T09:49:45+08:00",
-      "type": "ranking",
-      "title": "排行榜資料更新",
-      "updated_at": "2026-12-09T09:49:45+08:00",
-      "summary": "無排名／積分變動；暱稱 2、地區 0 筆異動",
-      "details": [
-        "Master：暱稱 1",
-        "Senior：暱稱 1",
-        "Master｜tw37556303｜暱稱 B.N.C 林宇廷 → B.N.C_yu-ting",
-        "Senior｜tw75131206｜暱稱 B.N.C 林奕杰 → B.N.C_yi-jie"
-      ],
-      "notified": false,
-      "trigger_source": "GitHub 備援排程"
     }
   ]
 }
