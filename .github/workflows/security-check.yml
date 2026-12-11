@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/security-check.yml'
       - 'tests/security-hardening.test.cjs'
+      - 'scripts/security-scan-summary.py'
       - 'package.json'
 permissions:
   contents: read
@@ -35,18 +36,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          umask 077
           dir="$(mktemp -d)"
           trap 'rm -rf "$dir"' EXIT
           curl --fail --silent --show-error --location --proto '=https' --max-time 90 'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz' -o "$dir/gitleaks.tar.gz"
           echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $dir/gitleaks.tar.gz" | sha256sum -c -
           tar -xzf "$dir/gitleaks.tar.gz" -C "$dir" gitleaks
           rc=0
-          "$dir/gitleaks" git --log-opts="--all" --redact=100 --no-banner --exit-code=1 --report-format=json --report-path="$dir/report.json" . >"$dir/scanner.log" 2>&1 || rc=$?
+          # Raw matches are needed only for local classification; neither the
+          # scanner log nor the private scratch report is printed or uploaded.
+          "$dir/gitleaks" git --log-opts="--all" --no-banner --exit-code=1 --report-format=json --report-path="$dir/report.json" . >"$dir/scanner.log" 2>&1 || rc=$?
           if [ "$rc" -eq 0 ]; then echo 'No potential secrets detected by Gitleaks.'; exit 0; fi
           if [ "$rc" -eq 1 ] && [ -s "$dir/report.json" ]; then
-            count="$(jq 'length' "$dir/report.json")"
-            echo "::error::Gitleaks found $count potential historical secret matches; review privately. No secret values are logged."
-          else
-            echo "::error::History scan did not complete successfully; inspect configuration."
+            python3 scripts/security-scan-summary.py "$dir/report.json" || { echo '::error::Historical matches need private review; no values logged.'; exit 1; }
+            exit 0
           fi
+          echo "::error::History scan did not complete successfully; inspect configuration."
           exit 1
