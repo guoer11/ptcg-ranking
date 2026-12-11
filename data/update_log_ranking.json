@@ -2,6 +2,16 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "ranking-2026-12-11T16:16:53+08:00",
+      "type": "ranking",
+      "title": "排行榜資料更新",
+      "updated_at": "2026-12-11T16:16:53+08:00",
+      "summary": "例行檢查完成；官方排名無變動",
+      "details": [],
+      "notified": false,
+      "trigger_source": "程式更新觸發"
+    },
+    {
       "id": "ranking-2026-12-11T16:02:13+08:00",
       "type": "ranking",
       "title": "排行榜資料更新",
@@ -43,38 +53,6 @@
       "details": [],
       "notified": false,
       "trigger_source": "程式更新觸發"
-    },
-    {
-      "id": "ranking-2026-12-11T00:05:28+08:00",
-      "type": "ranking",
-      "title": "排行榜資料更新",
-      "updated_at": "2026-12-11T00:05:28+08:00",
-      "summary": "有效排名變動：名次 5298、積分 184、進榜 40、離榜 0",
-      "details": [
-        "Master：名次 3977、積分 139、進榜 22",
-        "Senior：名次 792、積分 35、進榜 10",
-        "Junior：名次 529、積分 10、進榜 8",
-        "Master｜tw56605426｜積分 177 → 183",
-        "Master｜tw55000893｜積分 168 → 180",
-        "Master｜tw13624938｜名次 8 → 7；積分 130 → 140",
-        "Master｜tw42309306｜名次 8 → 7；積分 130 → 140",
-        "Master｜tw42912360｜名次 7 → 9",
-        "Master｜tw57017359｜名次 12 → 11；積分 122 → 126",
-        "Master｜tw11739209｜名次 11 → 12",
-        "Master｜tw00387540｜名次 18 → 14；積分 104 → 116",
-        "Master｜tw46076033｜積分 110 → 114",
-        "Master｜tw32020032｜名次 14 → 16",
-        "Master｜tw10141695｜名次 15 → 17",
-        "Master｜tw43380150｜名次 15 → 17",
-        "Master｜tw75551324｜名次 26 → 19；積分 94 → 106",
-        "Master｜tw48512422｜名次 18 → 20",
-        "Master｜tw97165922｜名次 20 → 21",
-        "Master｜tw85147749｜名次 32 → 21；積分 89 → 103",
-        "Master｜tw73106123｜名次 21 → 23",
-        "其餘 5330 筆細節省略"
-      ],
-      "notified": true,
-      "trigger_source": "主排程（Supabase）"
     }
   ]
 }
