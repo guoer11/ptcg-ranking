@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const read=p=>fs.readFileSync(p,'utf8'),hub=read('account-hub-v2.js'),owner=read('family-owner-ui.js');
+assert.match(hub,/originalShow\(name\); setViewHeading\(name\);\s*if \(name === 'family'\) document.dispatchEvent\(new CustomEvent\('account-family-opened'\)\)/);
+assert.match(owner,/familyRefreshDevicesButton/);
+const start=owner.indexOf('function refreshFamilyOwnerAuth()'),end=owner.indexOf('async function initFamilyOwnerUI()',start);
+const nodes={familyDeviceCount:{},familyDeviceList:{}},messages=[],rendered=[];
+const ctx={document:{getElementById:id=>nodes[id]},console:{warn(){}},familyOwnerClient:{auth:{getSession:async()=>({data:{session:{access_token:'fixture'}}})},rpc:async()=>({data:'admin'})},familyOwnerEnsureCard:()=>true,familyOwnerDeadline:p=>p,familyOwnerGeneration:0,familyOwnerRefreshTask:null,familyOwnerAuthorized:false,familyOwnerSession:null,familyOwnerPlayers:[],familyOwnerSetBusy(){},familyOwnerMessage:m=>messages.push(m),familyOwnerReadError:m=>messages.push(m),familyOwnerRequest:async()=>({devices:[{id:1},{id:2}]}),familyRenderInviteFilter(){},renderFamilyDevices:d=>rendered.push(d)};
+vm.createContext(ctx);vm.runInContext(owner.slice(start,end),ctx);
+(async()=>{const a=ctx.refreshFamilyOwnerAuth(),b=ctx.refreshFamilyOwnerAuth();assert.equal(a,b);await a;assert.equal(rendered.length,1);assert.equal(rendered[0].length,2);assert.equal(ctx.familyOwnerAuthorized,true);ctx.familyOwnerClient.auth.getSession=async()=>{throw Error('timeout')};await ctx.refreshFamilyOwnerAuth();assert.equal(ctx.familyOwnerAuthorized,false);assert.equal(messages.at(-1),'timeout');assert.equal(rendered.length,1);assert.equal(ctx.familyOwnerRefreshTask,null);console.log('PASS: family open event, single refresh, existing devices and session error');})().catch(e=>{console.error(e);process.exitCode=1});

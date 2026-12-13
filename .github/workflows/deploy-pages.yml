@@ -74,6 +74,7 @@ jobs:
           node tests/multi-player-badges.test.cjs
           node tests/family-badges.test.cjs
           node tests/security-hardening.test.cjs
+          node tests/family-owner-loading.test.cjs
           node --check family-owner-ui.js
           node --check family-notify.js
           node --check family-round-query.js

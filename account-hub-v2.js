@@ -149,7 +149,10 @@
 
     if (!window.__accountAppShowWrapped && typeof window.showAccountHubView === 'function') {
       const originalShow = window.showAccountHubView;
-      window.showAccountHubView = name => { originalShow(name); setViewHeading(name); };
+      window.showAccountHubView = name => {
+        originalShow(name); setViewHeading(name);
+        if (name === 'family') document.dispatchEvent(new CustomEvent('account-family-opened'));
+      };
       window.__accountAppShowWrapped = true;
     }
 

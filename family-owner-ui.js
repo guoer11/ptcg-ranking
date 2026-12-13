@@ -8,6 +8,18 @@ let familyOwnerAuthorized = false;
 let familyOwnerBusy = false;
 let familyOwnerAuthBound = false;
 let familyOwnerPlayers = [];
+let familyOwnerRefreshTask = null;
+let familyOwnerGeneration = 0;
+function familyOwnerDeadline(promise, ms=12000) {
+  let timer;
+  return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('家庭通知讀取逾時，請重新讀取。')),ms);})]).finally(()=>clearTimeout(timer));
+}
+function familyOwnerReadError(message) {
+  const list=document.getElementById('familyDeviceList'),count=document.getElementById('familyDeviceCount');
+  if(count)count.textContent='— 台';
+  if(list)list.textContent='無法確認已綁定裝置，請重新讀取。';
+  familyOwnerMessage(message,'error');
+}
 function familyFilterHTML(mode='all',ids=[]) {
   const options=[...new Map([...familyOwnerPlayers,...ids.map(id=>({id,name:familyOwnerPlayers.find(p=>p.id===id)?.name||''}))].map(p=>[p.id,p])).values()];
   return `<fieldset class="family-filter"><legend>接收玩家</legend><label><input type="radio" data-filter-mode value="all" ${mode==='all'?'checked':''}> 全部追蹤玩家</label><label><input type="radio" data-filter-mode value="custom" ${mode==='custom'?'checked':''}> 指定追蹤玩家</label><div data-filter-options ${mode==='custom'?'':'hidden'}>${options.map(p=>`<label><input type="checkbox" data-filter-id value="${familyOwnerEscape(p.id)}" ${ids.includes(p.id)?'checked':''}> ${familyOwnerEscape(p.name?p.name+' · '+p.id:p.id)}</label>`).join('')}<label>其他 PTCG ID（以空格或逗號分隔）<input class="search-input" data-extra-ids placeholder="tw12345678"></label></div></fieldset>`;
@@ -59,7 +71,7 @@ function familyOwnerEnsureCard() {
         <strong>家庭通知裝置</strong>
         <span>家人的手機 只接收 Round 配對與最終排名網站推播，不需要 Google 登入，也不增加 LINE 官方帳號訊息量。</span>
       </div>
-      <span id="familyDeviceCount" class="family-owner-count">0 台</span>
+      <span id="familyDeviceCount" class="family-owner-count">— 台</span>
     </div>
     <div class="family-owner-form">
       <label for="familyDeviceLabel">裝置名稱</label>
@@ -78,15 +90,17 @@ function familyOwnerEnsureCard() {
     </div>
     <div id="familyNotificationMessage" class="family-owner-message">正在確認家庭通知權限…</div>
     <div class="family-owner-devices">
-      <div class="family-owner-devices-head"><strong>已綁定裝置</strong><span>只收配對通知</span></div>
+      <div class="family-owner-devices-head"><strong>已綁定裝置</strong><button id="familyRefreshDevicesButton" type="button" class="secondary-btn">重新讀取</button></div>
       <div id="familyDeviceList"><div class="family-owner-empty">讀取中…</div></div>
     </div>`;
   card.dataset.familyOwnerReady = '1';
   familyRenderInviteFilter();
 
+  document.getElementById('familyRefreshDevicesButton')?.addEventListener('click', () => {void initFamilyOwnerUI();});
   document.getElementById('familyCreateInviteButton')?.addEventListener('click', createFamilyInvite);
   document.getElementById('familyCopyInviteButton')?.addEventListener('click', copyFamilyInvite);
   document.getElementById('familyShareInviteButton')?.addEventListener('click', shareFamilyInvite);
+  familyOwnerSetBusy(false);
   return card;
 }
 
@@ -108,15 +122,15 @@ function familyOwnerSetBusy(busy) {
 
 async function familyOwnerRequest(action, extra = {}) {
   if (!familyOwnerSession?.access_token) throw new Error('請先以授權帳號登入');
-  const response = await fetch(FAMILY_OWNER_FUNCTION_URL, {
+  const response = await familyOwnerDeadline(fetch(FAMILY_OWNER_FUNCTION_URL, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${familyOwnerSession.access_token}`,
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({ action, ...extra })
-  });
-  const data = await response.json().catch(() => ({}));
+  }));
+  const data = await familyOwnerDeadline(response.json().catch(() => ({})));
   if (!response.ok || !data?.ok) throw new Error(data?.error || '家庭通知服務回應失敗');
   return data;
 }
@@ -212,7 +226,7 @@ async function refreshFamilyDevices() {
     renderFamilyDevices(data.devices || []);
   } catch (error) {
     console.warn('家庭通知裝置讀取失敗', error);
-    familyOwnerMessage('家庭通知裝置讀取失敗。', 'error');
+    familyOwnerReadError('家庭通知裝置讀取失敗，請重新讀取。');
   }
 }
 
@@ -278,49 +292,65 @@ async function shareFamilyInvite() {
   await copyFamilyInvite();
 }
 
-async function refreshFamilyOwnerAuth() {
-  if (!familyOwnerClient || !familyOwnerEnsureCard()) return;
-  const { data } = await familyOwnerClient.auth.getSession();
-  familyOwnerSession = data?.session || null;
-  familyOwnerAuthorized = false;
-  familyOwnerSetBusy(false);
-
-  if (!familyOwnerSession) {
-    renderFamilyDevices([]);
-    familyOwnerMessage('請先到「個人資料」以授權 Google 帳號登入。');
-    return;
-  }
-
-  try {
-    const { data: allowed, error } = await familyOwnerClient.rpc('pairing_access_role');
-    if (error) throw error;
-    familyOwnerAuthorized = ['admin','guest'].includes(allowed);
-    if(allowed==='guest')familyOwnerPlayers=[];
-    familyOwnerSetBusy(false);
-    if (!familyOwnerAuthorized) {
-      renderFamilyDevices([]);
-      familyOwnerMessage('目前帳號沒有家庭通知管理權限。', 'error');
-      return;
+function refreshFamilyOwnerAuth() {
+  if (!familyOwnerClient || !familyOwnerEnsureCard()) return Promise.resolve();
+  if (familyOwnerRefreshTask) return familyOwnerRefreshTask;
+  const generation=++familyOwnerGeneration;
+  familyOwnerRefreshTask=(async()=>{
+    familyOwnerAuthorized=false;
+    familyOwnerSetBusy(true);
+    familyOwnerMessage('正在確認家庭通知權限…');
+    const count=document.getElementById('familyDeviceCount'),list=document.getElementById('familyDeviceList');
+    if(count)count.textContent='— 台';
+    if(list)list.textContent='讀取中…';
+    try {
+      const {data,error}=await familyOwnerDeadline(familyOwnerClient.auth.getSession());
+      if(error)throw error;
+      if(generation!==familyOwnerGeneration)return;
+      familyOwnerSession=data?.session||null;
+      if(!familyOwnerSession){
+        familyOwnerReadError('請先到「個人資料」以授權 Google 帳號登入。');return;
+      }
+      const {data:allowed,error:roleError}=await familyOwnerDeadline(familyOwnerClient.rpc('pairing_access_role'));
+      if(roleError)throw roleError;
+      if(generation!==familyOwnerGeneration)return;
+      familyOwnerAuthorized=['admin','guest'].includes(allowed);
+      if(allowed==='guest')familyOwnerPlayers=[];
+      if(!familyOwnerAuthorized){familyOwnerReadError('目前帳號沒有家庭通知管理權限。');return;}
+      const result=await familyOwnerRequest('list-devices');
+      if(generation!==familyOwnerGeneration)return;
+      if(result.players)familyOwnerPlayers=result.players;
+      familyRenderInviteFilter();
+      renderFamilyDevices(result.devices||[]);
+      familyOwnerMessage('可產生一次性邀請連結，家庭裝置只會收到配對與最終排名網站推播。');
+    }catch(error){
+      if(generation!==familyOwnerGeneration)return;
+      console.warn('家庭通知讀取失敗',error);
+      familyOwnerAuthorized=false;
+      familyOwnerReadError(error?.message||'家庭通知權限確認失敗，請重新讀取。');
+    }finally{
+      if(generation===familyOwnerGeneration)familyOwnerSetBusy(false);
     }
-    familyOwnerMessage('可產生一次性邀請連結，家庭裝置只會收到配對與最終排名網站推播。');
-    await refreshFamilyDevices();
-  } catch (error) {
-    console.warn('家庭通知權限確認失敗', error);
-    familyOwnerAuthorized = false;
-    familyOwnerSetBusy(false);
-    familyOwnerMessage('家庭通知權限確認失敗。', 'error');
-  }
+  })().finally(()=>{familyOwnerRefreshTask=null;});
+  return familyOwnerRefreshTask;
 }
 
 async function initFamilyOwnerUI() {
   familyOwnerEnsureStyle();
-  if (!familyOwnerEnsureCard() || !window.supabase?.createClient) return false;
+  if (!familyOwnerEnsureCard()) return false;
+  if(!window.supabase?.createClient){if(!document.querySelector('[data-account-view="family"]')?.hidden)familyOwnerReadError('帳號服務尚未載入，請重新讀取。');return false;}
 
   if (!familyOwnerClient) familyOwnerClient = (typeof identityClient!=='undefined'&&identityClient)||(typeof pairingClient!=='undefined'&&pairingClient)||null;
-  if(!familyOwnerClient)return false;
+  if(!familyOwnerClient){if(!document.querySelector('[data-account-view="family"]')?.hidden)familyOwnerReadError('帳號服務尚未就緒，請重新讀取。');return false;}
   if (!familyOwnerAuthBound) {
     familyOwnerAuthBound = true;
-    familyOwnerClient.auth.onAuthStateChange(() => setTimeout(()=>{if(!document.querySelector('[data-account-view="family"]')?.hidden)void refreshFamilyOwnerAuth();}, 0));
+    familyOwnerClient.auth.onAuthStateChange((event,session) => {
+      if(event==='SIGNED_OUT'||(familyOwnerSession&&session?.user?.id!==familyOwnerSession.user?.id)){
+        familyOwnerGeneration++;familyOwnerAuthorized=false;familyOwnerSession=null;familyOwnerSetBusy(false);
+        familyOwnerReadError('登入狀態已變更，請重新讀取。');
+      }
+      setTimeout(async()=>{if(document.querySelector('[data-account-view="family"]')?.hidden)return;try{if(familyOwnerRefreshTask)await familyOwnerRefreshTask;await refreshFamilyOwnerAuth();}catch(_){}},0);
+    });
   }
   if(!document.querySelector('[data-account-view="family"]')?.hidden)await refreshFamilyOwnerAuth();
   return true;
