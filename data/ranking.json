@@ -2,7 +2,7 @@
   "season": "2026-27",
   "season_start": "2026-09-01",
   "tracking_end": "2027-07-31",
-  "updated_at": "2026-12-12T00:05:24+08:00",
+  "updated_at": "2026-12-13T14:23:17+08:00",
   "source": "https://asia.pokemon-card.com/tw/mypage/ranking/",
   "groups": {
     "Master": [
@@ -34402,14 +34402,6 @@
       },
       {
         "rank": 265,
-        "name": "Alice",
-        "player_id": "tw61675906",
-        "region": "桃園市",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw61675906/"
-      },
-      {
-        "rank": 265,
         "name": "Allen",
         "player_id": "tw53903775",
         "region": "宜蘭縣",
@@ -38495,6 +38487,14 @@
         "region": "高雄市",
         "points": 0,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw41116602/"
+      },
+      {
+        "rank": 265,
+        "name": "water",
+        "player_id": "tw61675906",
+        "region": "桃園市",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw61675906/"
       },
       {
         "rank": 265,
