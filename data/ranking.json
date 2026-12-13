@@ -2,7 +2,7 @@
   "season": "2026-27",
   "season_start": "2026-09-01",
   "tracking_end": "2027-07-31",
-  "updated_at": "2026-12-13T14:23:17+08:00",
+  "updated_at": "2026-12-14T00:05:29+08:00",
   "source": "https://asia.pokemon-card.com/tw/mypage/ranking/",
   "groups": {
     "Master": [
@@ -4728,7 +4728,7 @@
       },
       {
         "rank": 552,
-        "name": "TiM-N1ARK",
+        "name": "TiM-BCR(N1ARK)",
         "player_id": "tw19291467",
         "region": "高雄市",
         "points": 12,
@@ -21264,7 +21264,7 @@
       },
       {
         "rank": 1201,
-        "name": "OooReeOoo",
+        "name": "OooReeOoo-BCR",
         "player_id": "tw08440084",
         "region": "高雄市",
         "points": 0,
@@ -32378,7 +32378,7 @@
       },
       {
         "rank": 37,
-        "name": "Sean-N1ARK",
+        "name": "Sean-BCR(N1ARK)",
         "player_id": "tw36617899",
         "region": "高雄市",
         "points": 67,

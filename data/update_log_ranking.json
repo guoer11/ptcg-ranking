@@ -2,6 +2,22 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "ranking-2026-12-14T00:05:29+08:00",
+      "type": "ranking",
+      "title": "排行榜資料更新",
+      "updated_at": "2026-12-14T00:05:29+08:00",
+      "summary": "無排名／積分變動；暱稱 3、地區 0 筆異動",
+      "details": [
+        "Master：暱稱 2",
+        "Senior：暱稱 1",
+        "Master｜tw19291467｜暱稱 TiM-N1ARK → TiM-BCR(N1ARK)",
+        "Master｜tw08440084｜暱稱 OooReeOoo → OooReeOoo-BCR",
+        "Senior｜tw36617899｜暱稱 Sean-N1ARK → Sean-BCR(N1ARK)"
+      ],
+      "notified": false,
+      "trigger_source": "主排程（Supabase）"
+    },
+    {
       "id": "ranking-2026-12-13T14:23:17+08:00",
       "type": "ranking",
       "title": "排行榜資料更新",
@@ -46,16 +62,6 @@
       ],
       "notified": false,
       "trigger_source": "主排程（Supabase）"
-    },
-    {
-      "id": "ranking-2026-12-11T16:16:53+08:00",
-      "type": "ranking",
-      "title": "排行榜資料更新",
-      "updated_at": "2026-12-11T16:16:53+08:00",
-      "summary": "例行檢查完成；官方排名無變動",
-      "details": [],
-      "notified": false,
-      "trigger_source": "程式更新觸發"
     }
   ]
 }
