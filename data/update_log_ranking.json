@@ -2,6 +2,19 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "ranking-2026-12-14T14:22:47+08:00",
+      "type": "ranking",
+      "title": "排行榜資料更新",
+      "updated_at": "2026-12-14T14:22:47+08:00",
+      "summary": "無排名／積分變動；暱稱 1、地區 0 筆異動",
+      "details": [
+        "Senior：暱稱 1",
+        "Senior｜tw80275315｜暱稱 Yulincheng → YULIN-BCR(N1ARK)"
+      ],
+      "notified": false,
+      "trigger_source": "GitHub 備援排程"
+    },
+    {
       "id": "ranking-2026-12-14T00:05:29+08:00",
       "type": "ranking",
       "title": "排行榜資料更新",
@@ -49,19 +62,6 @@
       "details": [],
       "notified": false,
       "trigger_source": "GitHub 備援排程"
-    },
-    {
-      "id": "ranking-2026-12-12T00:05:24+08:00",
-      "type": "ranking",
-      "title": "排行榜資料更新",
-      "updated_at": "2026-12-12T00:05:24+08:00",
-      "summary": "無排名／積分變動；暱稱 1、地區 0 筆異動",
-      "details": [
-        "Master：暱稱 1",
-        "Master｜tw56336073｜暱稱 xinyu's_dog → Damn"
-      ],
-      "notified": false,
-      "trigger_source": "主排程（Supabase）"
     }
   ]
 }

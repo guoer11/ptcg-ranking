@@ -2,7 +2,7 @@
   "season": "2026-27",
   "season_start": "2026-09-01",
   "tracking_end": "2027-07-31",
-  "updated_at": "2026-12-14T00:05:29+08:00",
+  "updated_at": "2026-12-14T14:22:47+08:00",
   "source": "https://asia.pokemon-card.com/tw/mypage/ranking/",
   "groups": {
     "Master": [
@@ -32474,19 +32474,19 @@
       },
       {
         "rank": 49,
+        "name": "YULIN-BCR(N1ARK)",
+        "player_id": "tw80275315",
+        "region": "高雄市",
+        "points": 56,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw80275315/"
+      },
+      {
+        "rank": 49,
         "name": "Yu",
         "player_id": "tw77197938",
         "region": "桃園市",
         "points": 56,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw77197938/"
-      },
-      {
-        "rank": 49,
-        "name": "Yulincheng",
-        "player_id": "tw80275315",
-        "region": "高雄市",
-        "points": 56,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw80275315/"
       },
       {
         "rank": 52,
