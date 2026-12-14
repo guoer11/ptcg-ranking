@@ -202,6 +202,11 @@ async function loadPrivateIdentities() {
       return;
     }
     identityAuthorized = true;
+    if(identityAccessRole==='guest'&&typeof window!=='undefined'&&typeof window.PTCGApplyGuestRankingDefault==='function'){
+      void identityDeadline(identityClient.rpc('pairing_my_guest_defaults'),5000).then(result=>{
+        if(!result.error&&requestId===identityLoadRequestId&&currentIdentityUserId()===userId&&identityAccessRole==='guest')window.PTCGApplyGuestRankingDefault(result.data?.group,userId);
+      }).catch(error=>console.warn('預設排行榜組別讀取失敗',error));
+    }
     identityLoadState = 'loading';
     await refreshPairingNavAccess();
     updateIdentityAuthUI('已確認授權，正在載入真實姓名…');

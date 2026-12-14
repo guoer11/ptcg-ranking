@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+const read=p=>fs.readFileSync(p,'utf8'),app=read('app.js'),pair=read('pairing.js'),edge=read('supabase/functions/ptcg-pairing-watch/index.ts'),admin=read('pairing-guest-admin.js'),auth=read('auth-ui.js'),stable=read('pairing-auth-stability.js');
+const clicks=[];const ctx=vm.createContext({window:{},document:{querySelector:s=>({click:()=>clicks.push(s)})}});
+vm.runInContext(app.slice(app.indexOf('let rankingGroupManuallySelected'),app.indexOf('let searchKeyword')),ctx);
+ctx.window.PTCGApplyGuestRankingDefault('Senior','guest1');ctx.window.PTCGApplyGuestRankingDefault('Master','guest1');assert.equal(clicks.length,1);assert.match(clicks[0],/Senior/);
+ctx.window.PTCGApplyGuestRankingDefault('Master','guest2');assert.match(clicks[1],/Master/);
+vm.runInContext('rankingGroupManuallySelected=true',ctx);ctx.window.PTCGApplyGuestRankingDefault('Junior','guest3');assert.equal(clicks.length,2);
+assert.match(pair,/const MAX_TRACKED_PLAYERS = 3;/);assert.match(pair,/extraPlayerInputs\(\).length>=MAX_TRACKED_PLAYERS-1/);assert.match(edge,/const MAX_TRACKED_PLAYERS = 3;/);assert.match(edge,/value.length > MAX_TRACKED_PLAYERS/);
+assert.match(admin,/default_player_id/);assert.match(admin,/default_group/);assert.match(admin,/update\(readDefaults\(\)\)\.eq\('email',row.email\)/);assert.match(auth,/pairing_my_guest_defaults/);assert.match(stable,/pairing_my_guest_defaults/);assert.match(stable,/generation!==checkGeneration\|\|pairingSession\?\.user\?\.id!==userId/);
+assert.match(read('pairing.html'),/同一場賽事最多 3 人/);assert.match(read('pairing.html'),/僅適用高級球、紀念球及大師球賽事/);
+const sql=read('supabase/migrations/20261214003930_guest_player_group_defaults_and_three_player_limit_v360.sql');assert.match(sql,/cardinality\(player_ids\) <= 3/);assert.match(sql,/g.email=private.pairing_guest_email\(auth.uid\(\)\)/);assert.match(sql,/FROM PUBLIC,anon,authenticated/);
+console.log('PASS: three-player cap, guest-scoped defaults, manual group switching, admin edit and database ownership');

@@ -20,6 +20,7 @@ jobs:
           persist-credentials: false
       - run: node tests/security-hardening.test.cjs
       - run: node tests/family-owner-loading.test.cjs
+      - run: node tests/guest-defaults.test.cjs
   incremental-scan:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest

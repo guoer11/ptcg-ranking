@@ -7,6 +7,17 @@
   let generation=0,busy=false;
   const validEmail=value=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)&&value.length<=254;
   const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
+  const groups=[['','未設定（原預設）'],['Junior','孩童組'],['Senior','少年組'],['Master','大師組']];
+  function defaultFields(parent,player='',group=''){
+    const playerLabel=el('label','小孩 PTCG ID（追蹤玩家 1）'),playerInput=el('input','','search-input');
+    playerInput.type='text';playerInput.maxLength=18;playerInput.autocomplete='off';playerInput.placeholder='tw 開頭的 PTCG ID';playerInput.value=player||'';playerLabel.append(playerInput);
+    const groupLabel=el('label','預設排行榜組別'),groupInput=el('select','','search-input');
+    for(const [value,label] of groups){const option=el('option',label);option.value=value;groupInput.append(option);}
+    groupInput.value=group||'';groupLabel.append(groupInput);
+    for(const label of [playerLabel,groupLabel]){label.style.display='block';label.style.marginTop='8px';parent.append(label);}
+    for(const input of [playerInput,groupInput]){input.style.width='100%';input.style.boxSizing='border-box';}
+    return ()=>{const id=playerInput.value.trim().toLowerCase();if(id&&!/^tw\d{1,16}$/.test(id))throw Error('請輸入有效的 PTCG ID（tw 加數字）。');return {default_player_id:id||null,default_group:groupInput.value||null};};
+  }
   function setMessage(text,error=false){const node=byId('pairingGuestMessage');if(node){node.textContent=text;node.className='pairing-scout-message'+(error?' error':'');}}
   function applyRole(){
     const guest=role()==='guest';
@@ -24,6 +35,7 @@
     if(!byId('pairingGuestAdmin')){
       const section=el('section','','push-status-box');section.id='pairingGuestAdmin';section.hidden=true;
       section.innerHTML='<strong>即時配對授權管理</strong><small>授權即時配對、共用牌組與賽事歷史唯讀查詢，私人備註與 LINE 不開放。停用不會刪除已貢獻的牌組。</small><label>家長名稱<input id="pairingGuestName" class="search-input" maxlength="80" placeholder="方便辨識"></label><label>Google 帳號<input id="pairingGuestEmail" class="search-input" type="email" maxlength="254" autocomplete="off" placeholder="example@gmail.com"></label><div class="push-actions"><button id="pairingGuestAdd" class="primary-btn" type="button">新增授權</button><button id="pairingGuestRefresh" class="secondary-btn" type="button">重新讀取</button></div><p id="pairingGuestMessage" role="status" aria-live="polite"></p><div id="pairingGuestList"></div>';
+      const initial=el('div');section.insertBefore(initial,section.querySelector('.push-actions'));const readDefaults=defaultFields(initial);
       host.append(section);
       byId('pairingGuestAdd').onclick=async()=>{
         if(busy||role()!=='admin'||!session())return;
@@ -31,9 +43,9 @@
         if(!name||!validEmail(email))return setMessage('請輸入家長名稱及有效的 Google 電子郵件。',true);
         busy=true;
         try{
-          const {error}=await client().from('pairing_guest_grants').insert({email,display_name:name,active:true});
+          const {error}=await client().from('pairing_guest_grants').insert({email,display_name:name,active:true,...readDefaults()});
           if(error)throw error;
-          byId('pairingGuestName').value='';byId('pairingGuestEmail').value='';await refresh();
+          byId('pairingGuestName').value='';byId('pairingGuestEmail').value='';initial.querySelectorAll('input,select').forEach(input=>input.value='');await refresh();
           setMessage('授權已新增，家長可用該 Google 帳號登入。');
         }catch(error){setMessage(error?.code==='23505'?'此帳號已在清單中，可直接恢復授權。':error?.message||'新增失敗',true);}
         finally{busy=false;}
@@ -47,7 +59,7 @@
     if(role()!=='admin'||!client()||!session()||!byId('pairingGuestList'))return;
     const version=++generation,uid=session().user.id;
     try{
-      const {data,error}=await client().from('pairing_guest_grants').select('email,display_name,active,created_at').order('created_at');
+      const {data,error}=await client().from('pairing_guest_grants').select('email,display_name,active,created_at,default_player_id,default_group').order('created_at');
       if(error)throw error;
       if(version!==generation||role()!=='admin'||session()?.user.id!==uid)return;
       const list=byId('pairingGuestList');list.replaceChildren();
@@ -67,7 +79,13 @@
           }catch(error){setMessage(error?.message||'更新失敗',true);}
           finally{busy=false;button.disabled=false;}
         };
-        card.append(text,button);list.append(card);
+        const readDefaults=defaultFields(text,row.default_player_id,row.default_group);
+        const save=el('button','儲存預設設定','secondary-btn');save.type='button';save.style.marginTop='8px';
+        save.onclick=async()=>{if(role()!=='admin'||busy||!session())return;busy=true;save.disabled=true;try{
+          const {error}=await client().from('pairing_guest_grants').update(readDefaults()).eq('email',row.email);if(error)throw error;
+          await refresh();setMessage('預設玩家及排行榜組別已儲存；家長重新開啟頁面後生效。');
+        }catch(error){setMessage(error?.message||'儲存失敗',true);}finally{busy=false;save.disabled=false;}};
+        text.append(save);text.style.minWidth='0';card.append(text,button);list.append(card);
       }
     }catch(error){if(version===generation)setMessage(error?.message||'授權清單讀取失敗',true);}
   }

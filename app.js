@@ -10,6 +10,14 @@ const DEMO_ROWS = [
 let rankingData = { updated_at: null, groups: { Master: [], Senior: [], Junior: [] } };
 let identityData = { updated_at: null, count: 0, players: {} };
 let activeGroup = 'Junior';
+let rankingGroupManuallySelected = false;
+let rankingDefaultAppliedUser = '';
+if(typeof window!=='undefined')window.PTCGApplyGuestRankingDefault = function(group,userId){
+  if(!['Junior','Senior','Master'].includes(group)||!userId||rankingDefaultAppliedUser===userId)return;
+  rankingDefaultAppliedUser=userId;
+  if(rankingGroupManuallySelected)return;
+  document.querySelector('.tab[data-group="'+group+'"]')?.click();
+};
 let searchKeyword = '';
 let tournamentDataCache = null;
 let rankingView = 'official';
@@ -667,7 +675,8 @@ async function openPlayerModal(playerId) {
 }
 
 document.querySelectorAll('.tab').forEach(button => {
-  button.addEventListener('click', () => {
+  button.addEventListener('click', event => {
+    if(event?.isTrusted)rankingGroupManuallySelected=true;
     document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
     button.classList.add('active');
     activeGroup = button.dataset.group;

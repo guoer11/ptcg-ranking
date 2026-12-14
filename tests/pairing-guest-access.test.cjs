@@ -25,6 +25,6 @@ vm.runInContext("sendLine=async()=>{recordLine();return {sent:true}};sendWebPush
   assert.match(read('supabase/functions/ptcg-pairing-archive/index.ts'),/const member=await requireMember\(req\)/);
   assert.match(read('supabase/functions/ptcg-line/index.ts'),/is_pairing_authorized/);
   assert.match(read('pairing-guest-admin.js'),/pairing_guest_grants/);
-  assert.match(read('index.html'),/pairing-guest-admin\.js\?v=3\.3\.0/);
+  assert.match(read('index.html'),/pairing-guest-admin\.js\?v=3\.6\.0/);
   console.log('PASS: guest LINE isolation, revoked delivery blocked, shared reads, Realtime and admin-only archive mutations');
 })().catch(e=>{console.error(e);process.exitCode=1});

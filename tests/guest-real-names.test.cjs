@@ -31,7 +31,7 @@ const run=code=>vm.runInContext(code,context);
  assert.doesNotMatch(read('app.js'),/fetch\(`data\/player_identity\.json/);
  assert.match(auth,/identityLoadState = 'ready'/);
  assert.match(read('history-center.js'),/rpc\('pairing_access_role'\)/);
- assert.match(read('index.html'),/auth-ui\.js\?v=3\.3\.0/);
+ assert.match(read('index.html'),/auth-ui\.js\?v=3\.6\.0/);
  const version=read('tournaments.html').match(/src="tournaments\.js\?v=(\d+)\.(\d+)\.(\d+)"/);
  assert.ok(version,'tournaments script must retain a versioned cache key');
  const [major,minor,patch]=version.slice(1).map(Number);
