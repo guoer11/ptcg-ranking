@@ -17,6 +17,7 @@ class ScanSummaryTest(unittest.TestCase):
         for path, variable, value in summary.PUBLIC_STORAGE_IDENTIFIERS:
             row = {"RuleID": "generic-api-key", "File": path, "Secret": value, "Match": variable + '="' + value + '"'}
             self.assertEqual(summary.classify(row), "public_browser_storage_identifier")
+            self.assertEqual(summary.classify({**row, "File": "scripts/security-scan-summary.py", "Match": variable + '", "' + value + '"'}), "public_browser_storage_identifier")
             for change in ({"File": "unreviewed.js"}, {"RuleID": "another-rule"}, {"Secret": value + "x"}, {"Match": 'secret="' + value + '"'}):
                 self.assertEqual(summary.classify({**row, **change}), "unreviewed")
 

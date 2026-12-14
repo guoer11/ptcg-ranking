@@ -62,6 +62,12 @@ def classify(item):
                 pattern = re.escape(variable) + r"\s*=\s*(['\"])" + re.escape(value) + r"\1[;\s]?"
                 if re.fullmatch(pattern, match.strip()):
                     return "public_browser_storage_identifier"
+            # The reviewed literal also appears in this classifier's own
+            # allowlist. Match its exact tuple syntax, not arbitrary usage.
+            if item.get("File") == "scripts/security-scan-summary.py" and secret == value:
+                pattern = re.escape(variable) + r'"\s*,\s*"' + re.escape(value) + r'"'
+                if re.fullmatch(pattern, match.strip()):
+                    return "public_browser_storage_identifier"
     return "unreviewed"
 
 def diagnostic_shape(item):
