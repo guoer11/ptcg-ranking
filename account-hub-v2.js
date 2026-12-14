@@ -6,6 +6,7 @@
     bell: '<svg class="cute-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 15.8h9.8l-1.2-1.7V10a3.7 3.7 0 0 0-7.4 0v4.1l-1.2 1.7Z"/><path d="M10 18.1c.4 1.2 1.1 1.8 2 1.8s1.6-.6 2-1.8"/><path d="M17.7 5.4l.4.9.9.4-.9.4-.4.9-.4-.9-.9-.4.9-.4.4-.9Z" class="cute-spark"/></svg>',
     notifySettings: '<img class="account-q-icon" src="assets/q-icons/notification-settings.webp?v=1.9.1-r1" alt="" aria-hidden="true" />',
     web: '<img class="account-q-icon" src="assets/q-icons/web-push.webp?v=1.9.1-r1" alt="" aria-hidden="true" />',
+    grants: '<svg class="account-q-svg" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#543e32" stroke-width="3" stroke-linejoin="round"><path fill="#91caff" d="M32 4Q43 12 56 12V29Q56 48 32 60Q8 48 8 29V12Q21 12 32 4Z"/><path fill="#ffdb77" d="M28 34a10 10 0 1 1 7 5l-10 10h-7v-7h5v-4Z"/><circle fill="#fff" cx="39" cy="26" r="3"/></g></svg>',
     line: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.7 2 11.2c0 4 3.5 7.3 8.2 8 .3.1.8.2.9.5.1.2.1.6 0 1l-.2 1.2c0 .3-.2 1.3 1.1.7 1.3-.5 6.8-4 9.3-6.9.5-.7.7-1.4.7-2.2C22 8.9 17.5 3 12 3Z"/></svg>',
     deckGroup: '<img class="account-q-icon" src="assets/q-icons/deck-settings.webp?v=1.9.1-r1" alt="" aria-hidden="true" />',
     deckList: '<img class="account-q-icon" src="assets/q-icons/deck-list.webp?v=1.9.1-r1" alt="" aria-hidden="true" />',
@@ -128,6 +129,7 @@
       deck: ['牌組設定', '管理牌組偵察的下拉選單'],
       updates: ['最近更新紀錄', '排行榜與賽事合計顯示最新 5 筆資料變動'],
       web: ['網站推播通知', '推播狀態與接收項目'],
+      grants: ['授權管理', '管理即時配對使用者與權限'],
       line: ['LINE 通知', '連線狀態與測試發送']
     };
     const [heading, copy] = headings[name] || headings.home;
@@ -143,6 +145,13 @@
     if (!modal || !body || !home || home.dataset.appStyleReady === '1') return false;
 
     splitNotificationViews(body);
+    const grants = document.createElement('section');
+    grants.className = 'account-detail-view';
+    grants.dataset.accountView = 'grants';
+    grants.hidden = true;
+    grants.innerHTML = '<button class="account-back-row" type="button" data-account-back>‹ <span>帳號與通知</span></button>';
+    grants.firstElementChild.onclick = () => window.showAccountHubView('home');
+    body.append(grants);
     addFamilyView(body);
     addDeckView(body);
     addUpdateLogView(body);
@@ -150,6 +159,7 @@
     if (!window.__accountAppShowWrapped && typeof window.showAccountHubView === 'function') {
       const originalShow = window.showAccountHubView;
       window.showAccountHubView = name => {
+        if (['line','grants'].includes(name) && !window.accountIsAdmin?.()) name = 'home';
         originalShow(name); setViewHeading(name);
         if (name === 'family') document.dispatchEvent(new CustomEvent('account-family-opened'));
       };
@@ -166,6 +176,7 @@
         <div class="account-app-list">
           ${row(ICONS.account, 'account', '個人資料', 'Google 帳號 · 登入 / 登出', 'account')}
           ${row(ICONS.family, 'family', '家庭共享', '管理家庭通知裝置', 'family')}
+          ${row(ICONS.grants, 'account', '授權管理', '管理即時配對使用者與權限', 'grants')}
         </div>
       </section>
       <section class="account-app-group account-app-group-deck">

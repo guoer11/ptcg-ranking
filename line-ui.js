@@ -30,10 +30,11 @@ function lineSetUsage(usage) {
 }
 
 function lineSetBusy(busy) {
-  if (lineTestButton()) lineTestButton().disabled = busy || !identityAuthorized || (typeof identityAccessRole!=='undefined'&&identityAccessRole!=='admin');
+  if (lineTestButton()) lineTestButton().disabled = busy || !identityAuthorized || !window.accountIsAdmin?.();
 }
 
 async function lineRequest(action) {
+  if (!window.accountIsAdmin?.()) throw new Error('僅限管理者使用');
   if (!identitySession?.access_token) throw new Error('請先以授權帳號登入');
   const response = await fetch(LINE_FUNCTION_URL, {
     method: 'POST',
@@ -49,7 +50,7 @@ async function lineRequest(action) {
 }
 
 async function lineRefreshStatus() {
-  if (!identityAuthorized || (typeof identityAccessRole!=='undefined'&&identityAccessRole!=='admin') || !identitySession) {
+  if (!identityAuthorized || !window.accountIsAdmin?.() || !identitySession) {
     lineSetStatus(identitySession ? '目前登入的帳號沒有 LINE 通知設定權限。' : '請先在上方登入授權 Google 帳號。');
     lineSetUsage(null);
     lineSetBusy(true);
@@ -75,7 +76,7 @@ async function lineRefreshStatus() {
 }
 
 async function lineHandleTest() {
-  if (!identityAuthorized || (typeof identityAccessRole!=='undefined'&&identityAccessRole!=='admin') || !identitySession) {
+  if (!identityAuthorized || !window.accountIsAdmin?.() || !identitySession) {
     lineSetStatus('請先以授權帳號登入。');
     return;
   }

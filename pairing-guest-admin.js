@@ -4,6 +4,7 @@
   const role=()=>typeof pairingAccessRole!=='undefined'&&/\/(pairing|history)\.html$/.test(location.pathname)?pairingAccessRole:(typeof identityAccessRole!=='undefined'?identityAccessRole:'none');
   const client=()=>typeof identityClient!=='undefined'?identityClient:null;
   const session=()=>typeof identitySession!=='undefined'?identitySession:null;
+  window.accountIsAdmin=()=>role()==='admin' && !!session() && typeof identityAuthorized!=='undefined' && identityAuthorized;
   let generation=0,busy=false;
   const validEmail=value=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)&&value.length<=254;
   const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
@@ -21,20 +22,29 @@
   function setMessage(text,error=false){const node=byId('pairingGuestMessage');if(node){node.textContent=text;node.className='pairing-scout-message'+(error?' error':'');}}
   function applyRole(){
     const guest=role()==='guest';
-    document.querySelectorAll('[data-app-target="line"],[data-app-target="deck"],.push-preferences').forEach(node=>{if(guest){if(!node.hidden)node.dataset.guestHidden='1';node.hidden=true;}else if(node.dataset.guestHidden==='1'){delete node.dataset.guestHidden;node.hidden=false;}});
+    document.querySelectorAll('[data-app-target="deck"],.push-preferences').forEach(node=>{if(guest){if(!node.hidden)node.dataset.guestHidden='1';node.hidden=true;}else if(node.dataset.guestHidden==='1'){delete node.dataset.guestHidden;node.hidden=false;}});
     document.querySelectorAll('.pairing-history-moved').forEach(node=>node.hidden=!['admin','guest'].includes(role()));
     document.querySelectorAll('.site-nav a[href="history.html"]').forEach(link=>{link.hidden=!['admin','guest'].includes(role());});
     const copy=document.querySelector('.status-card small:last-child');
-    if(copy&&location.pathname.endsWith('pairing.html'))copy.textContent=guest?'網站推播 + 家庭裝置':'LINE + 網站推播';
+    if(copy&&location.pathname.endsWith('pairing.html'))copy.textContent=role()==='admin'?'LINE + 網站推播':'網站推播 + 家庭裝置';
+    const admin=window.accountIsAdmin();
+    document.querySelectorAll('[data-app-target="line"],[data-app-target="grants"]').forEach(node=>{
+      node.hidden=!admin;
+      if(admin)node.style.removeProperty('display');
+      else node.style.setProperty('display','none','important');
+    });
+    if(!admin && document.querySelector('[data-account-view="line"]:not([hidden]),[data-account-view="grants"]:not([hidden])')){
+      window.showAccountHubView?.('home');
+    }
     const section=byId('pairingGuestAdmin');
-    if(section){section.hidden=role()!=='admin';if(section.hidden){generation++;byId('pairingGuestList')?.replaceChildren();}}
+    if(section){section.hidden=!admin;if(section.hidden){generation++;byId('pairingGuestList')?.replaceChildren();}}
   }
   function ensure(){
-    const host=document.querySelector('[data-account-view="account"]');
+    const host=document.querySelector('[data-account-view="grants"]');
     if(!host)return;
     if(!byId('pairingGuestAdmin')){
       const section=el('section','','push-status-box');section.id='pairingGuestAdmin';section.hidden=true;
-      section.innerHTML='<strong>即時配對授權管理</strong><small>授權即時配對、共用牌組與賽事歷史唯讀查詢，私人備註與 LINE 不開放。停用不會刪除已貢獻的牌組。</small><label>家長名稱<input id="pairingGuestName" class="search-input" maxlength="80" placeholder="方便辨識"></label><label>Google 帳號<input id="pairingGuestEmail" class="search-input" type="email" maxlength="254" autocomplete="off" placeholder="example@gmail.com"></label><div class="push-actions"><button id="pairingGuestAdd" class="primary-btn" type="button">新增授權</button><button id="pairingGuestRefresh" class="secondary-btn" type="button">重新讀取</button></div><p id="pairingGuestMessage" role="status" aria-live="polite"></p><div id="pairingGuestList"></div>';
+      section.innerHTML='<strong>授權管理</strong><small>授權即時配對、共用牌組與賽事歷史唯讀查詢，私人備註與 LINE 不開放。停用不會刪除已貢獻的牌組。</small><label>家長名稱<input id="pairingGuestName" class="search-input" maxlength="80" placeholder="方便辨識"></label><label>Google 帳號<input id="pairingGuestEmail" class="search-input" type="email" maxlength="254" autocomplete="off" placeholder="example@gmail.com"></label><div class="push-actions"><button id="pairingGuestAdd" class="primary-btn" type="button">新增授權</button><button id="pairingGuestRefresh" class="secondary-btn" type="button">重新讀取</button></div><p id="pairingGuestMessage" role="status" aria-live="polite"></p><div id="pairingGuestList"></div>';
       const initial=el('div');section.insertBefore(initial,section.querySelector('.push-actions'));const readDefaults=defaultFields(initial);
       host.append(section);
       byId('pairingGuestAdd').onclick=async()=>{
@@ -93,5 +103,5 @@
   document.addEventListener('pairing:role-changed',()=>{ensure();applyRole();if(role()==='admin')void refresh();});
   document.addEventListener('pairing:auth-ready',applyRole);
   document.addEventListener('DOMContentLoaded',()=>{ensure();applyRole();});
-  document.addEventListener('click',event=>{if(event.target.closest?.('[data-app-target="account"],[data-account-target="account"]')&&role()==='admin')void refresh();});
+  document.addEventListener('click',event=>{if(event.target.closest?.('[data-app-target="grants"]')&&role()==='admin')void refresh();});
 })();
