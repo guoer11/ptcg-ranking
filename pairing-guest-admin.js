@@ -75,8 +75,10 @@
       const list=byId('pairingGuestList');list.replaceChildren();
       if(!data?.length){list.append(el('small','尚未授權任何使用者；原有功能不受影響。'));return;}
       for(const row of data){
-        const card=el('div','','family-owner-device');
-        const text=el('div');text.append(el('strong',row.display_name),el('small',row.email),el('small',row.active?'已啟用':'已停用'));
+        const card=el('article','','grant-card');
+        card.dataset.active=String(row.active);
+        const fields=el('div','','grant-fields'),actions=el('div','','grant-actions');
+        const text=el('div','','grant-identity');text.append(el('strong',row.display_name),el('small',row.email),el('small',row.active?'已啟用':'已停用','grant-status'));
         const button=el('button',row.active?'停用授權':'恢復授權','secondary-btn');button.type='button';
         button.onclick=async()=>{
           if(role()!=='admin'||busy)return;
@@ -89,13 +91,13 @@
           }catch(error){setMessage(error?.message||'更新失敗',true);}
           finally{busy=false;button.disabled=false;}
         };
-        const readDefaults=defaultFields(text,row.default_player_id,row.default_group);
-        const save=el('button','儲存預設設定','secondary-btn');save.type='button';save.style.marginTop='8px';
+        const readDefaults=defaultFields(fields,row.default_player_id,row.default_group);
+        const save=el('button','儲存預設設定','secondary-btn');save.type='button';
         save.onclick=async()=>{if(role()!=='admin'||busy||!session())return;busy=true;save.disabled=true;try{
           const {error}=await client().from('pairing_guest_grants').update(readDefaults()).eq('email',row.email);if(error)throw error;
           await refresh();setMessage('預設玩家及排行榜組別已儲存；使用者重新開啟頁面後生效。');
         }catch(error){setMessage(error?.message||'儲存失敗',true);}finally{busy=false;save.disabled=false;}};
-        text.append(save);text.style.minWidth='0';card.append(text,button);list.append(card);
+        actions.append(save,button);card.append(text,fields,actions);list.append(card);
       }
     }catch(error){if(version===generation)setMessage(error?.message||'授權清單讀取失敗',true);}
   }

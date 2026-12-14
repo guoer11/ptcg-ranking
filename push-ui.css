@@ -268,3 +268,33 @@
   box-sizing:border-box; margin:5px 0 0;
 }
 #pairingGuestAdmin > .push-actions { margin-top:14px; }
+
+#pairingGuestList { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:16px; }
+#pairingGuestList .grant-card {
+  padding:14px; border:1px solid #cfdded; border-radius:16px; background:#f1f6fc;
+}
+#pairingGuestList .grant-identity {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 10px;
+  border-bottom:1px solid #d9e3ef; padding-bottom:10px; overflow-wrap:anywhere;
+}
+#pairingGuestList .grant-identity strong { margin:0; color:#172b46; font-size:16px; }
+#pairingGuestList .grant-identity small { grid-column:1; color:#51627a; }
+#pairingGuestList .grant-identity .grant-status {
+  grid-column:2; grid-row:1/3; align-self:center; border-radius:99px;
+  background:#d6f3e6; color:#116541; padding:4px 10px; font-size:13px; font-weight:700;
+}
+#pairingGuestList [data-active="false"] { background:#f5f5f6; border-color:#dddfe4; }
+#pairingGuestList [data-active="false"] .grant-status { background:#e2e5eb; color:#465064; }
+#pairingGuestList .grant-fields { display:grid; gap:0 12px; grid-template-columns:minmax(0,1fr); }
+@media (min-width: 600px) {
+  #pairingGuestList .grant-fields { grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); }
+}
+#pairingGuestList .grant-fields label { font-size:14px; color:#344962; align-self:end; }
+#pairingGuestList .grant-fields .search-input { height:44px; background:white; font-size:16px; }
+#pairingGuestList .grant-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-top:14px; }
+#pairingGuestList .grant-actions button { white-space:nowrap; width:auto; min-height:40px; padding:8px 12px; font-size:14px; }
+#pairingGuestList .grant-actions button:first-child { background:#244972; border-color:#244972; color:white; }
+#pairingGuestList [data-active="true"] .grant-actions button:last-child { color:#a1353a; background:white; border-color:#e6c8cc; }
+@media (max-width: 380px) {
+  #pairingGuestList .grant-actions button { flex:1 0 100%; }
+}
