@@ -9,7 +9,7 @@
   const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
   const groups=[['','未設定（原預設）'],['Junior','孩童組'],['Senior','少年組'],['Master','大師組']];
   function defaultFields(parent,player='',group=''){
-    const playerLabel=el('label','小孩 PTCG ID（追蹤玩家 1）'),playerInput=el('input','','search-input');
+    const playerLabel=el('label','PTCG ID（追蹤玩家）'),playerInput=el('input','','search-input');
     playerInput.type='text';playerInput.maxLength=18;playerInput.autocomplete='off';playerInput.placeholder='tw 開頭的 PTCG ID';playerInput.value=player||'';playerLabel.append(playerInput);
     const groupLabel=el('label','預設排行榜組別'),groupInput=el('select','','search-input');
     for(const [value,label] of groups){const option=el('option',label);option.value=value;groupInput.append(option);}
