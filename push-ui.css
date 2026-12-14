@@ -259,3 +259,12 @@
   .account-menu-row { min-height: 72px; padding: 11px 13px; }
   .account-hub-menu { border-radius: 20px; }
 }
+
+/* Keep each grant field and its caption on separate lines. */
+#pairingGuestAdmin > small { display:block; line-height:1.55; }
+#pairingGuestAdmin label { display:block; margin-top:12px; min-width:0; }
+#pairingGuestAdmin label > .search-input {
+  display:block; width:100%; max-width:100%; min-width:0;
+  box-sizing:border-box; margin:5px 0 0;
+}
+#pairingGuestAdmin > .push-actions { margin-top:14px; }
