@@ -402,10 +402,10 @@ async function getStatus(userId: string) {
 }
 
 
-const MAX_TRACKED_PLAYERS = 5;
+const MAX_TRACKED_PLAYERS = 3;
 function validatePlayerIds(value: unknown): string[] {
   if (!Array.isArray(value) || value.length < 2 || value.length > MAX_TRACKED_PLAYERS)
-    throw new Error("請輸入 2 至 5 位追蹤玩家");
+    throw new Error("請輸入 2 至 3 位追蹤玩家");
   const ids = value.map(id => String(id || "").trim().toLowerCase());
   if (ids.some(id => !/^tw\d{1,16}$/.test(id)) || new Set(ids).size !== ids.length)
     throw new Error("PTCG ID 格式錯誤或重複");

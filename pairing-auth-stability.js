@@ -72,8 +72,21 @@
 
         if (['admin','guest'].includes(data)) {
           const priorRole = pairingAccessRole;
+          const changedUser=lastAuthorizedUserId!==userId;
+          let guestDefault=changedUser?'':pairingGuestDefaultPlayerId;
+          if(data==='guest'){
+            let timer;
+            try{
+              const result=await Promise.race([pairingClient.rpc('pairing_my_guest_defaults'),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('預設玩家讀取逾時')),5000);})]);
+              if(!result.error)guestDefault=/^tw\d{1,16}$/.test(result.data?.player_id||'')?result.data.player_id:'';
+            }catch(error){console.warn('預設玩家暫時無法讀取',error);}
+            finally{clearTimeout(timer);}
+            if(generation!==checkGeneration||pairingSession?.user?.id!==userId)return;
+          }else guestDefault='';
+          const defaultChanged=pairingGuestDefaultPlayerId!==guestDefault;
+          pairingGuestDefaultPlayerId=guestDefault;
           pairingAccessRole = data;
-          if (priorRole !== data && !pairingFormEdited) resetDefaultTrackingPlayers();
+          if ((priorRole !== data || changedUser || (defaultChanged&&!sourceInput()?.value&&!activePairingWatch?.active)) && !pairingFormEdited) resetDefaultTrackingPlayers();
           lastAuthorizedUserId = userId;
           lastAuthorizedAt = Date.now();
           renderPairingAccess(true);
@@ -87,6 +100,7 @@
         lastAuthorizedUserId = '';
         lastAuthorizedAt = 0;
         pairingAccessRole = 'none';
+        pairingGuestDefaultPlayerId='';
         renderPairingAccess(false, '目前登入的帳號沒有即時配對使用權限。此功能只開放指定的授權帳號。');
         setAuthCopy('目前帳號未授權使用即時配對。');
         document.dispatchEvent(new CustomEvent('pairing:auth-ready', { detail: { allowed: false } }));

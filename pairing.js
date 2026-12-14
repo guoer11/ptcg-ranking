@@ -11,6 +11,8 @@ let pairingClient = null;
 let pairingSession = null;
 let pairingAuthorized = false;
 let pairingAccessRole = 'none';
+let pairingGuestDefaultPlayerId = '';
+const MAX_TRACKED_PLAYERS = 3;
 let lastPairing = null;
 let activePairingWatch = null;
 let pairingFormOwner = null;
@@ -612,7 +614,7 @@ async function handleEndCurrentEvent(){
 function loadHistoricalTest() {
   pairingFormEdited = true;
   if (sourceInput()) sourceInput().value = TEST_TOURNAMENT_URL;
-  if (playerInput()) playerInput().value = pairingAccessRole==='guest'?'':DEFAULT_PLAYER_ID;
+  if (playerInput()) playerInput().value = pairingAccessRole==='guest'?pairingGuestDefaultPlayerId:DEFAULT_PLAYER_ID;
   if (roundInput()) roundInput().value = '1';
   setPairingMessage('已載入 2026/9/12 高級球孩童組歷史測試場。可測 Round 配對通知或最終排名通知。');
 }
@@ -670,11 +672,11 @@ function extraPlayerInputs(){return [...(extraPlayersRoot()?.querySelectorAll('i
 function hasExtraTrackingPlayers(){return extraPlayerInputs().length>0;}
 function updateExtraPlayerButtons(){
   const add=document.getElementById('pairingAddPlayer');
-  if(add){add.hidden=extraPlayerInputs().length>=4;}
+  if(add){add.hidden=extraPlayerInputs().length>=MAX_TRACKED_PLAYERS-1;}
   extraPlayerInputs().forEach((input,i)=>{const label=input.closest('.pairing-field')?.querySelector('label');if(label)label.textContent='追蹤玩家 '+(i+2)+' PTCG ID';});
 }
 function addTrackingPlayer(value='',edited=true){
-  const root=extraPlayersRoot();if(!root||extraPlayerInputs().length>=4)return;
+  const root=extraPlayersRoot();if(!root||extraPlayerInputs().length>=MAX_TRACKED_PLAYERS-1)return;
   const row=document.createElement('div');row.className='pairing-extra-player';
   const field=document.createElement('div');field.className='pairing-field';
   const label=document.createElement('label'),input=document.createElement('input'),remove=document.createElement('button');
@@ -690,16 +692,17 @@ function addTrackingPlayer(value='',edited=true){
 function restoreExtraPlayers(ids=[]){
   const root=extraPlayersRoot();if(!root)return;
   root.replaceChildren();
-  ids.slice(1,5).forEach(id=>addTrackingPlayer(id,false));
+  ids.slice(1,MAX_TRACKED_PLAYERS).forEach(id=>addTrackingPlayer(id,false));
   updateExtraPlayerButtons();
 }
 function resetDefaultTrackingPlayers(){
-  const ids=typeof pairingAccessRole!=='undefined'&&pairingAccessRole==='guest'?[]:DEFAULT_TRACKING_IDS;
+  const ids=typeof pairingAccessRole!=='undefined'&&pairingAccessRole==='guest'?(typeof pairingGuestDefaultPlayerId==='string'&&pairingGuestDefaultPlayerId?[pairingGuestDefaultPlayerId]:[]):DEFAULT_TRACKING_IDS;
   if(playerInput())playerInput().value=ids[0]||'';
   restoreExtraPlayers(ids);
 }
 function trackingIds(){
   const ids=[playerInput()?.value,...extraPlayerInputs().map(input=>input.value)].map(normalizePlayerId);
+  if(ids.length>MAX_TRACKED_PLAYERS)throw new Error('同一場賽事最多追蹤 3 位玩家');
   if(ids.some(id=>!/^tw\d{1,16}$/.test(id)))throw new Error('請填妥所有 PTCG ID，或移除不使用的輸入欄位');
   if(new Set(ids).size!==ids.length)throw new Error('追蹤玩家 PTCG ID 不可重複');
   return ids;

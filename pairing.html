@@ -86,7 +86,7 @@
         <a class="active" href="pairing.html" aria-current="page" hidden aria-label="即時配對"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3h3v4h-3v3h-4v3h-2v-3H7v-3H4V7h3V4Zm2 2v6h6V6H9Zm-3 3v0h1V9H6Zm11 0v0h1V9h-1Z"/></svg><span class="site-desktop-label">即時配對</span><span class="site-mobile-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m3 3 4 1 13 13-3 3L4 7 3 3Zm12 12 5-5m-3 7 4 4M21 3l-4 1-5 5M9 12l-5 5 3 3 5-5M3 21l4-4"/></svg></span><span class="site-mobile-label" aria-hidden="true">配對</span></a>
         <a href="history.html" hidden aria-label="賽事歷史"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3V5Zm2 6h14v9H5v-9Zm4 3v2h6v-2H9Z"/></svg><span class="site-desktop-label">賽事歷史</span><span class="site-mobile-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 11a9 9 0 1 1 2 6m-2-6V4m0 7h7m2-5v6l4 2"/></svg></span><span class="site-mobile-label" aria-hidden="true">歷史</span></a>
       </nav>
-      <div class="header-inner"><div><p class="eyebrow">Pokémon TCG Taiwan</p><h1>即時配對</h1><p class="subtitle">TCG マイスター配對查詢、姓名對照、各輪與最終排名通知</p></div><div class="status-card"><span class="status-dot"></span><div><strong>後端監控可用</strong><small>每 5 秒檢查配對 / Final rank</small><small>LINE + 網站推播</small></div></div></div>
+      <div class="header-inner"><div><p class="eyebrow">Pokémon TCG Taiwan</p><h1>即時配對</h1><p class="subtitle">TCG マイスター配對查詢、姓名對照、各輪與最終排名通知</p><p class="subtitle">僅適用高級球、紀念球及大師球賽事（須使用官方 TCG マイスター 配對系統）。</p></div><div class="status-card"><span class="status-dot"></span><div><strong>後端監控可用</strong><small>每 5 秒檢查配對 / Final rank</small><small>LINE + 網站推播</small></div></div></div>
     </div>
   </header>
 
@@ -100,7 +100,7 @@
           <div class="pairing-field"><label for="pairingSourceUrl">活動網址 / Round 配對網址</label><input id="pairingSourceUrl" class="search-input" type="url" inputmode="url" placeholder="https://tcg.sfc-jpn.jp/tour.asp?tid=..." autocomplete="off" /></div>
           <div class="pairing-row"><div class="pairing-field"><label for="pairingPlayerId">追蹤玩家 1 PTCG ID</label><input id="pairingPlayerId" class="search-input" type="text" value="tw39371632" autocomplete="off" autocapitalize="none" /></div><div class="pairing-field"><label for="pairingRound">Round</label><input id="pairingRound" class="search-input" type="number" min="1" step="1" value="1" inputmode="numeric" /></div></div>
           <div id="pairingExtraPlayers" class="pairing-extra-players"></div>
-          <div class="pairing-extra-actions"><button id="pairingAddPlayer" type="button" class="secondary-btn">＋ 新增追蹤玩家</button><small>同一場賽事最多 5 人，每輪合併通知</small></div>
+          <div class="pairing-extra-actions"><button id="pairingAddPlayer" type="button" class="secondary-btn">＋ 新增追蹤玩家</button><small>同一場賽事最多 3 人，每輪合併通知</small></div>
           <div class="pairing-actions"><button id="pairingLookupButton" class="primary-btn" type="button">開始追蹤</button><button id="pairingOpenOfficialButton" class="secondary-btn" type="button">開官方配對頁</button></div>
           <p class="section-note" style="margin:0;">按一次即可查詢本輪；進行中賽事自動監控，已結束賽事則只查指定 Round，不會發送追蹤通知。</p>
         </div>
@@ -165,8 +165,8 @@
   <script src="site-nav-viewport.js?v=3.5.5" defer></script>
   <script src="official-decks.js?v=3.5.2-r2" defer></script>
   <script src="pairing-guest-admin.js?v=3.3.0" defer></script>
-  <script src="pairing-auth-stability.js?v=3.0.0" defer></script>
-  <script src="pairing-3.0.0.js?v=event-r1-official-deck" defer></script>
+  <script src="pairing-auth-stability.js?v=3.6.0" defer></script>
+  <script src="pairing-3.0.0.js?v=3.6.0" defer></script>
   <script src="pairing-odds-engine.js?v=1.11.0-r1" defer></script>
   <script src="pairing-odds.js?v=2.10.1-r2" defer></script>
   <script id="ptcgPlayerBadgesJs" src="player-badges-2.18.1.js" defer></script>
