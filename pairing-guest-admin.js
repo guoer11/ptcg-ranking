@@ -44,8 +44,8 @@
     if(!host)return;
     if(!byId('pairingGuestAdmin')){
       const section=el('section','','push-status-box');section.id='pairingGuestAdmin';section.hidden=true;
-      section.innerHTML='<strong>授權管理</strong><small>授權即時配對、共用牌組與賽事歷史唯讀查詢，私人備註與 LINE 不開放。停用不會刪除已貢獻的牌組。</small><label>使用者名稱<input id="pairingGuestName" class="search-input" maxlength="80" placeholder="方便辨識"></label><label>Google 帳號<input id="pairingGuestEmail" class="search-input" type="email" maxlength="254" autocomplete="off" placeholder="example@gmail.com"></label><div class="push-actions"><button id="pairingGuestAdd" class="primary-btn" type="button">新增授權</button><button id="pairingGuestRefresh" class="secondary-btn" type="button">重新讀取</button></div><p id="pairingGuestMessage" role="status" aria-live="polite"></p><div id="pairingGuestList"></div>';
-      const initial=el('div');section.insertBefore(initial,section.querySelector('.push-actions'));const readDefaults=defaultFields(initial);
+      section.innerHTML='<div class="grant-create"><strong>授權管理</strong><small>授權即時配對、共用牌組與賽事歷史唯讀查詢，私人備註與 LINE 不開放。停用不會刪除已貢獻的牌組。</small><label>使用者名稱<input id="pairingGuestName" class="search-input" maxlength="80" placeholder="方便辨識"></label><label>Google 帳號<input id="pairingGuestEmail" class="search-input" type="email" maxlength="254" autocomplete="off" placeholder="example@gmail.com"></label><div class="push-actions"><button id="pairingGuestAdd" class="primary-btn" type="button">新增授權</button><button id="pairingGuestRefresh" class="secondary-btn" type="button">重新讀取</button></div></div><p id="pairingGuestMessage" role="status" aria-live="polite"></p><div id="pairingGuestList"></div>';
+      const initial=el('div');section.querySelector(".grant-create").insertBefore(initial,section.querySelector('.push-actions'));const readDefaults=defaultFields(initial);
       host.append(section);
       byId('pairingGuestAdd').onclick=async()=>{
         if(busy||role()!=='admin'||!session())return;

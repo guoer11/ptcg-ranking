@@ -261,15 +261,19 @@
 }
 
 /* Keep each grant field and its caption on separate lines. */
-#pairingGuestAdmin > small { display:block; line-height:1.55; }
+#pairingGuestAdmin .grant-create > small { display:block; line-height:1.55; }
 #pairingGuestAdmin label { display:block; margin-top:12px; min-width:0; }
 #pairingGuestAdmin label > .search-input {
   display:block; width:100%; max-width:100%; min-width:0;
   box-sizing:border-box; margin:5px 0 0;
 }
-#pairingGuestAdmin > .push-actions { margin-top:14px; }
+#pairingGuestAdmin .grant-create > .push-actions { margin:14px 0 0; border:1px solid #cfdded; border-radius:12px; }
+#pairingGuestAdmin .grant-create .search-input { background:#fff; }
+#pairingGuestAdmin .grant-create label { color:#344962; font-size:14px; }
+#pairingGuestAdmin .grant-create > strong { color:#172b46; font-size:16px; }
 
 #pairingGuestList { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:16px; }
+#pairingGuestAdmin .grant-create,
 #pairingGuestList .grant-card {
   padding:14px; border:1px solid #cfdded; border-radius:16px; background:#f1f6fc;
 }
