@@ -50,6 +50,11 @@
         existing?.remove();
         return;
       }
+      const line = cell.querySelector('.player-name-line');
+      if (line) {
+        if (existing?.parentElement !== line) line.append(existing || badge());
+        return;
+      }
       if (existing) return;
       // Place outside .player-badge-row so the original badge script cannot overwrite it.
       const anchor = cell.querySelector('.player-id-line') || cell.querySelector('.row-id')?.parentElement || cell;
