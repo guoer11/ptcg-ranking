@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync('app.js','utf8');
+const c={esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+vm.createContext(c);
+vm.runInContext(src.slice(src.indexOf('function compactEventName('),src.indexOf('function eventsHtml(')),c);
+assert.equal(c.desktopEventName('2026-27 Taiwan Premier Ball League TCG Category Junior Division'),'2026-27 臺灣紀念球聯盟賽 (孩童組)');
+assert.equal(c.desktopEventName('2026-27 Taiwan Great Ball League Season 1'),'2026-27 臺灣超級球聯盟賽 賽季 1');
+assert.equal(c.desktopEventName('2026-27 Taiwan Ultra Ball League Season 1-3 Senior Division'),'2026-27 臺灣高級球聯盟賽 賽季 1-3 (少年組)');
+assert.equal(c.desktopEventName('2026-27 Taiwan Master Ball League TCG Category Master Division'),'2026-27 臺灣大師球聯盟賽 (大師組)');
+assert.equal(c.desktopEventName('2026-27 臺灣高級球聯盟賽 賽季 1-4 (孩童組)'),'2026-27 臺灣高級球聯盟賽 賽季 1-4 (孩童組)');
+assert.equal(c.desktopEventName('Other Tournament'),'Other Tournament');
+assert(c.desktopEventNameHtml('2026-27 Taiwan Premier Ball League TCG Category Junior Division').includes('<span class="event-name-group">(孩童組)</span>'));
+assert.equal(c.compactEventName('2026-27 Taiwan Great Ball League Season 1'),'超級球季賽 1');
+assert.equal(c.desktopEventNameHtml('<script>'),'&lt;script&gt;');
+console.log('PASS: desktop tournament names translated, season and division preserved; mobile unchanged');

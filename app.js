@@ -464,9 +464,23 @@ function formatEventDate(date) {
   return match ? `${match[1]}/${match[2]}/${match[3]}` : (date || '—');
 }
 
+// Desktop retains season and division instead of using the mobile compact name.
+function desktopEventName(value) {
+  const raw = String(value || '').trim();
+  if (!/(?:Great|Ultra|Premier|Master)\s+Ball\s+League/i.test(raw)) return raw;
+  const labels = { great: '超級球', ultra: '高級球', premier: '紀念球', master: '大師球' };
+  return raw
+    .replace(/\bTaiwan\s+(?=(?:Great|Ultra|Premier|Master)\s+Ball\s+League)/ig, '臺灣')
+    .replace(/\b(Great|Ultra|Premier|Master)\s+Ball\s+League\b/ig, (_, ball) => labels[ball.toLowerCase()] + '聯盟賽')
+    .replace(/\s+TCG\s+Category\b/ig, '')
+    .replace(/\bSeason\s+(\d+(?:\s*-\s*\d+)?)/ig, (_, season) => '賽季 ' + season.replace(/\s*-\s*/g, '-'))
+    .replace(/\s*[（(]?\s*(Junior|Senior|Master)\s+Division\s*[）)]?\s*$/i, (_, group) => ' (' + ({junior:'孩童組',senior:'少年組',master:'大師組'})[group.toLowerCase()] + ')')
+    .replace(/\s+/g, ' ').trim();
+}
+
 // 桌機賽事表：組別獨立成第二行，不影響手機卡片。
 function desktopEventNameHtml(value) {
-  const text = String(value || '').trim();
+  const text = desktopEventName(value);
   const group = text.match(/^(.*?)\s*[（(]\s*(孩童組|少年組|大師組)\s*[）)]\s*$/);
   if (!group) return esc(text || '—');
   return `<span class="event-name-main">${esc(group[1].trim())}</span><span class="event-name-group">(${esc(group[2])})</span>`;
