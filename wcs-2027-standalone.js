@@ -38,39 +38,6 @@
     return node;
   }
 
-  // Measure text, not character count. Only use already-rendered, authorized names.
-  function mobileBadgeCandidates(cell) {
-    const primary = cell.querySelector('.player-name-primary');
-    const nickname = cell.querySelector('.player-nickname');
-    const name = nickname || primary || cell.querySelector('.player-name');
-    const real = nickname ? primary : cell.querySelector('.player-real-name');
-    return [name, real, cell.querySelector('.row-id')].filter((node, i, all) => node && all.indexOf(node) === i);
-  }
-  function fitsMobileBadge(cell, anchor, width) {
-    const range = document.createRange();
-    range.selectNodeContents(anchor);
-    const rects = Array.from(range.getClientRects()).filter(r => r.width > 0 && r.height > 0);
-    if (!rects.length) return false;
-    const first = rects[0];
-    // Wrapped nicknames are not forced into one line.
-    if (rects.some(r => r.top >= first.bottom || r.bottom <= first.top)) return false;
-    const right = Math.max(...rects.map(r => r.right));
-    const cellRect = cell.getBoundingClientRect();
-    const host = anchor.closest('.player-name-line, .player-id-line');
-    const hostRect = host?.getBoundingClientRect();
-    const limit = Math.min(cellRect.right - parseFloat(getComputedStyle(cell).paddingRight || '0'), hostRect?.right ?? Infinity);
-    // Do not displace a sibling already on this text line (including old WCS icons).
-    if (host && Array.from(host.children).some(other => {
-      if (other === anchor || other.classList.contains('wcs2027-independent-icon')) return false;
-      const r = other.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && r.right > right + 1 && r.top < first.bottom && r.bottom > first.top;
-    })) return false;
-    return right + width + 6 <= limit;
-  }
-  function mobileBadgeAnchor(cell, width, fits = fitsMobileBadge) {
-    return mobileBadgeCandidates(cell).find(anchor => fits(cell, anchor, width)) || null;
-  }
-
   function decorateRanking() {
     const root = document.getElementById('rankingContainer');
     if (!root) return;
@@ -83,23 +50,11 @@
         existing?.remove();
         return;
       }
-      // Keep other badges in their original row. Temporarily exclude our own
-      // icon from width measurements so repeated observer callbacks are stable.
-      const node = existing || badge();
-      const fallback = cell.querySelector(':scope > .player-badge-row') || cell;
-      let anchor = null;
-      if (window.matchMedia('(max-width: 760px)').matches) {
-        const previousDisplay = node.style.display;
-        node.style.display = 'none';
-        try {
-          anchor = mobileBadgeAnchor(cell, 21);
-        } finally {
-          node.style.display = previousDisplay;
-        }
+      // The badge row may arrive later or be rebuilt after attention changes.
+      const target = cell.querySelector(':scope > .player-badge-row') || cell;
+      if (!existing || existing.parentElement !== target || target.lastElementChild !== existing) {
+        target.append(existing || badge());
       }
-      const target = anchor || fallback;
-      node.classList.toggle('wcs2027-mobile-inline', Boolean(anchor));
-      if (node.parentElement !== target || target.lastElementChild !== node) target.append(node);
     });
   }
 
@@ -158,8 +113,6 @@
     if (modalBody) new MutationObserver(schedule).observe(modalBody, { childList: true, subtree: true });
     const modal = document.getElementById('playerModal');
     if (modal) new MutationObserver(schedule).observe(modal, { attributes: true, attributeFilter: ['class'] });
-    window.addEventListener('resize', schedule, { passive: true });
-    document.fonts?.ready.then(schedule);
     schedule();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });

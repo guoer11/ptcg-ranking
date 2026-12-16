@@ -241,3 +241,29 @@
 .player-attention-note-form button{padding:8px 12px;border:1px solid #c4d3e8;border-radius:8px;background:#eef4fc;color:#24558d;font-size:13px;font-weight:800;cursor:pointer}
 .player-attention-note-form button:disabled{opacity:.55;cursor:default}
 .player-attention-note-status{flex-basis:100%;color:#52657f;font-size:12px}
+
+/* Ranking only, mobile only: 2025–2026 badge. Other season/ball badges stay put. */
+#rankingContainer .wcs2026-inline-copy { display:none; }
+@media (max-width:760px) {
+  #rankingContainer .player-name-line:not(.player-name-combined) {
+    display:block; line-height:1.3;
+  }
+  #rankingContainer .player-name-line:not(.player-name-combined) > .player-name {
+    display:inline; white-space:normal; overflow-wrap:anywhere;
+  }
+  #rankingContainer .wcs2026-source-hidden { display:none !important; }
+  #rankingContainer .wcs2026-inline-copy {
+    display:inline-flex; align-items:center; vertical-align:middle;
+    margin-left:4px; width:20px; height:22px; line-height:1; flex:0 0 auto;
+    white-space:nowrap; box-sizing:border-box;
+  }
+  #rankingContainer .wcs2026-inline-copy img {
+    display:block; width:20px; height:22px; object-fit:contain;
+  }
+  #rankingContainer .wcs2026-copy-fallback::before {content:"WCS";font-size:9px;font-weight:700}
+  #rankingContainer td.wcs2026-mobile-fallback .player-badge-row {display:flex;}
+  #rankingContainer td.wcs2026-mobile-fallback .player-badge-row > .player-badge-wcs {display:inline-flex}
+  #rankingContainer td.wcs2026-mobile-fallback .player-name-line .wcs-player-icon,
+  #rankingContainer td.wcs2026-mobile-fallback .player-id-line > .wcs-id-icon {display:none;}
+  #rankingContainer .player-badge-row:has(> .wcs2026-source-hidden:only-child) {display:none}
+}

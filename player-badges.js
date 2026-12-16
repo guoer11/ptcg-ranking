@@ -294,6 +294,79 @@
     }
   }
 
+  // Ranking-only positioning for the 2025–2026 badge. Never add name data:
+  // candidates are limited to text already rendered by the authorized UI.
+  function mobileWcs2026Candidates(cell) {
+    const primary = cell.querySelector('.player-name-primary');
+    const nickname = cell.querySelector('.player-nickname');
+    const name = nickname || primary || cell.querySelector('.player-name');
+    const real = nickname ? primary : cell.querySelector('.player-real-name');
+    return [name, real, cell.querySelector('.row-id')].filter((node, i, all) => node && all.indexOf(node) === i);
+  }
+  function fitsWcs2026Line(cell, anchor, width = 24) {
+    const range = document.createRange();
+    range.selectNodeContents(anchor);
+    const rects = Array.from(range.getClientRects()).filter(r => r.width > 0 && r.height > 0);
+    if (!rects.length) return false;
+    const first = rects[0];
+    if (rects.some(r => r.top >= first.bottom || r.bottom <= first.top)) return false;
+    const right = Math.max(...rects.map(r => r.right));
+    const cellRect = cell.getBoundingClientRect();
+    const host = anchor.closest('.player-name-line, .player-id-line');
+    const limit = Math.min(cellRect.right - parseFloat(getComputedStyle(cell).paddingRight || '0'), host?.getBoundingClientRect().right ?? Infinity);
+    // The icon must not push another existing item onto a new line.
+    if (host && Array.from(host.children).some(other => {
+      if (other === anchor) return false;
+      const r = other.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.right > right + 1 && r.top < first.bottom && r.bottom > first.top;
+    })) return false;
+    return right + width <= limit;
+  }
+  function chooseWcs2026Anchor(cell, fits = fitsWcs2026Line) {
+    return mobileWcs2026Candidates(cell).find(anchor => fits(cell, anchor)) || null;
+  }
+  function positionRankingWcs2026(cell) {
+    if (!window.matchMedia) return;
+    const oldCopy = cell.querySelector('.wcs2026-inline-copy');
+    const sources = Array.from(cell.querySelectorAll('.player-name-line .wcs-player-icon, .player-id-line > .wcs-id-icon, .player-badge-row > .player-badge-wcs'))
+      .filter(node => !node.closest('.wcs2026-inline-copy'));
+    const mobile = window.matchMedia('(max-width: 760px)').matches;
+    let anchor = null;
+    if (mobile && sources.length) {
+      const nodes = oldCopy ? [...sources, oldCopy] : sources;
+      const oldDisplays = nodes.map(node => node.style.display);
+      nodes.forEach(node => { node.style.display = 'none'; });
+      try { anchor = chooseWcs2026Anchor(cell); }
+      finally { nodes.forEach((node, i) => { node.style.display = oldDisplays[i]; }); }
+    }
+    // Keep original badge nodes intact for desktop and later data refreshes.
+    const source = sources.find(node => node.querySelector('img')) || sources[0];
+    const src = source?.querySelector('img')?.getAttribute('src') || '';
+    if (anchor && source) {
+      let copy = oldCopy;
+      if (!copy || copy.dataset.image !== src) {
+        oldCopy?.remove();
+        copy = document.createElement('span');
+        copy.className = 'wcs2026-inline-copy';
+        copy.dataset.image = src;
+        copy.title = '2025-2026 世界賽選手';
+        copy.setAttribute('role','img');
+        copy.setAttribute('aria-label','2025-2026 世界賽選手');
+        if (src) {
+          const img = document.createElement('img');
+          img.src = src; img.alt = '';
+          copy.appendChild(img);
+        } else {
+          // CSS fallback avoids changing the PTCG ID textContent.
+          copy.classList.add('wcs2026-copy-fallback');
+        }
+      }
+      if (copy.parentElement !== anchor) anchor.appendChild(copy);
+    } else oldCopy?.remove();
+    sources.forEach(node => node.classList.toggle('wcs2026-source-hidden', Boolean(anchor)));
+    cell.classList.toggle('wcs2026-mobile-fallback', mobile && !anchor && sources.some(node => node.classList.contains('player-badge-wcs')));
+  }
+
   function decorateRanking() {
     const container = document.getElementById('rankingContainer');
     if (!container) return;
@@ -311,6 +384,7 @@
       const signature = badgeSignature(id);
       if (!generated) {
         badgeRow?.remove();
+        positionRankingWcs2026(playerCell);
         continue;
       }
       if (!badgeRow) {
@@ -322,6 +396,7 @@
         badgeRow.innerHTML = generated;
         badgeRow.dataset.badgeSignature = signature;
       }
+      positionRankingWcs2026(playerCell);
     }
     ensureLegend('rankingBadgeLegend', container, 'afterend');
   }
@@ -494,6 +569,8 @@
   }
 
   function installObservers() {
+    window.addEventListener?.('resize', scheduleDecorate, { passive: true });
+    document.fonts?.ready.then(scheduleDecorate);
     const observer = new MutationObserver(scheduleDecorate);
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
     document.addEventListener('pairing:match-rendered', event => {
