@@ -2,6 +2,16 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "tournaments-2026-12-16T15:47:55+08:00",
+      "type": "tournaments",
+      "title": "賽事資訊更新",
+      "updated_at": "2026-12-16T15:47:55+08:00",
+      "summary": "例行檢查完成；賽事可見內容無變動",
+      "details": [],
+      "notified": false,
+      "trigger_source": "GitHub 備援排程"
+    },
+    {
       "id": "tournaments-2026-12-16T12:23:46+08:00",
       "type": "tournaments",
       "title": "賽事資訊更新",
@@ -40,21 +50,6 @@
       "details": [],
       "notified": false,
       "trigger_source": "主排程（Supabase）"
-    },
-    {
-      "id": "tournaments-2026-12-15T20:44:32+08:00",
-      "type": "tournaments",
-      "title": "賽事資訊更新",
-      "updated_at": "2026-12-15T20:44:32+08:00",
-      "summary": "新增成績 4 場",
-      "details": [
-        "新增官方成績｜#71892｜2026-12-12｜The ONE集換式卡牌會所｜臺北市｜16 筆",
-        "新增官方成績｜#72100｜2026-12-12｜Bruce桌遊空間-三多店｜高雄市｜16 筆",
-        "新增官方成績｜#71891｜2026-12-13｜貓腳印-苗栗店｜苗栗縣｜16 筆",
-        "新增官方成績｜#72007｜2026-12-13｜踢桌子｜新竹縣｜32 筆"
-      ],
-      "notified": true,
-      "trigger_source": "GitHub 備援排程"
     }
   ]
 }

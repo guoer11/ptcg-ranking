@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-16T12:23:46+08:00",
+  "updated_at": "2026-12-16T15:47:55+08:00",
   "source": "https://asia.pokemon-card.com/tw/event-search/list/",
   "authority_note": "本資料供賽事整理與積分核算輔助；正式積分與排名以 Pokémon Asia 官方排行榜為準。",
   "schedule": [
@@ -250,7 +250,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T15:01:03+08:00",
-      "checked_at": "2026-12-16T12:23:24+08:00"
+      "checked_at": "2026-12-16T15:47:37+08:00"
     },
     {
       "event_id": "66339",
@@ -493,7 +493,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T15:01:04+08:00",
-      "checked_at": "2026-12-16T12:23:27+08:00"
+      "checked_at": "2026-12-16T15:47:39+08:00"
     },
     {
       "event_id": "66340",
@@ -568,7 +568,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T15:01:04+08:00",
-      "checked_at": "2026-12-16T12:23:28+08:00"
+      "checked_at": "2026-12-16T15:47:40+08:00"
     },
     {
       "event_id": "66341",
@@ -811,7 +811,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T15:01:05+08:00",
-      "checked_at": "2026-12-16T12:23:31+08:00"
+      "checked_at": "2026-12-16T15:47:42+08:00"
     },
     {
       "event_id": "66342",
@@ -942,7 +942,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T15:01:05+08:00",
-      "checked_at": "2026-12-16T12:23:33+08:00"
+      "checked_at": "2026-12-16T15:47:44+08:00"
     },
     {
       "event_id": "66343",
@@ -1185,7 +1185,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T15:01:06+08:00",
-      "checked_at": "2026-12-16T12:23:35+08:00"
+      "checked_at": "2026-12-16T15:47:45+08:00"
     },
     {
       "event_id": "66344",
@@ -1428,7 +1428,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T15:01:06+08:00",
-      "checked_at": "2026-12-16T12:23:38+08:00"
+      "checked_at": "2026-12-16T15:47:47+08:00"
     },
     {
       "event_id": "66345",
@@ -1559,7 +1559,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T15:01:06+08:00",
-      "checked_at": "2026-12-16T12:23:39+08:00"
+      "checked_at": "2026-12-16T15:47:49+08:00"
     },
     {
       "event_id": "66346",
@@ -1802,7 +1802,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T15:01:07+08:00",
-      "checked_at": "2026-12-16T12:23:41+08:00"
+      "checked_at": "2026-12-16T15:47:51+08:00"
     },
     {
       "event_id": "66347",
@@ -1877,7 +1877,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T15:01:07+08:00",
-      "checked_at": "2026-12-16T12:23:42+08:00"
+      "checked_at": "2026-12-16T15:47:52+08:00"
     },
     {
       "event_id": "66348",
@@ -2120,7 +2120,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T15:01:08+08:00",
-      "checked_at": "2026-12-16T12:23:44+08:00"
+      "checked_at": "2026-12-16T15:47:54+08:00"
     },
     {
       "event_id": "66349",
@@ -2251,7 +2251,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T15:01:08+08:00",
-      "checked_at": "2026-12-16T12:23:46+08:00"
+      "checked_at": "2026-12-16T15:47:55+08:00"
     },
     {
       "event_id": "66951",
@@ -2494,7 +2494,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:38:34+08:00",
-      "checked_at": "2026-12-16T12:18:08+08:00",
+      "checked_at": "2026-12-16T15:42:48+08:00",
       "official_status": "active"
     },
     {
@@ -4306,7 +4306,7 @@
       ],
       "result_count": 256,
       "discovered_at": "2026-09-09T10:38:33+08:00",
-      "checked_at": "2026-12-16T12:18:04+08:00",
+      "checked_at": "2026-12-16T15:42:44+08:00",
       "official_status": "active"
     },
     {
@@ -4550,7 +4550,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:38:34+08:00",
-      "checked_at": "2026-12-16T12:18:06+08:00",
+      "checked_at": "2026-12-16T15:42:46+08:00",
       "official_status": "active"
     },
     {
@@ -4626,7 +4626,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T10:20:46+08:00",
-      "checked_at": "2026-12-16T12:17:20+08:00",
+      "checked_at": "2026-12-16T15:42:05+08:00",
       "official_status": "active"
     },
     {
@@ -4758,7 +4758,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:20:46+08:00",
-      "checked_at": "2026-12-16T12:17:22+08:00",
+      "checked_at": "2026-12-16T15:42:06+08:00",
       "official_status": "active"
     },
     {
@@ -4890,7 +4890,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:20:47+08:00",
-      "checked_at": "2026-12-16T12:17:23+08:00",
+      "checked_at": "2026-12-16T15:42:08+08:00",
       "official_status": "active"
     },
     {
@@ -5022,7 +5022,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:20:48+08:00",
-      "checked_at": "2026-12-16T12:17:25+08:00",
+      "checked_at": "2026-12-16T15:42:09+08:00",
       "official_status": "active"
     },
     {
@@ -5266,7 +5266,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:20:48+08:00",
-      "checked_at": "2026-12-16T12:17:27+08:00",
+      "checked_at": "2026-12-16T15:42:11+08:00",
       "official_status": "active"
     },
     {
@@ -5510,7 +5510,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:20:49+08:00",
-      "checked_at": "2026-12-16T12:17:29+08:00",
+      "checked_at": "2026-12-16T15:42:13+08:00",
       "official_status": "active"
     },
     {
@@ -5978,7 +5978,7 @@
       ],
       "result_count": 64,
       "discovered_at": "2026-09-09T10:20:59+08:00",
-      "checked_at": "2026-12-16T12:19:03+08:00",
+      "checked_at": "2026-12-16T15:43:39+08:00",
       "official_status": "active"
     },
     {
@@ -6222,7 +6222,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:20:50+08:00",
-      "checked_at": "2026-12-16T12:17:32+08:00",
+      "checked_at": "2026-12-16T15:42:15+08:00",
       "official_status": "active"
     },
     {
@@ -6466,7 +6466,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:20:51+08:00",
-      "checked_at": "2026-12-16T12:17:34+08:00",
+      "checked_at": "2026-12-16T15:42:17+08:00",
       "official_status": "active"
     },
     {
@@ -6710,7 +6710,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:20:51+08:00",
-      "checked_at": "2026-12-16T12:17:36+08:00",
+      "checked_at": "2026-12-16T15:42:19+08:00",
       "official_status": "active"
     },
     {
@@ -6786,7 +6786,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T10:20:52+08:00",
-      "checked_at": "2026-12-16T12:17:38+08:00",
+      "checked_at": "2026-12-16T15:42:20+08:00",
       "official_status": "active"
     },
     {
@@ -6918,7 +6918,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:20:53+08:00",
-      "checked_at": "2026-12-16T12:17:40+08:00",
+      "checked_at": "2026-12-16T15:42:22+08:00",
       "official_status": "active"
     },
     {
@@ -7162,7 +7162,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:20:53+08:00",
-      "checked_at": "2026-12-16T12:17:42+08:00",
+      "checked_at": "2026-12-16T15:42:24+08:00",
       "official_status": "active"
     },
     {
@@ -7238,7 +7238,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T10:20:54+08:00",
-      "checked_at": "2026-12-16T12:17:43+08:00",
+      "checked_at": "2026-12-16T15:42:26+08:00",
       "official_status": "active"
     },
     {
@@ -7482,7 +7482,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:20:54+08:00",
-      "checked_at": "2026-12-16T12:17:46+08:00",
+      "checked_at": "2026-12-16T15:42:28+08:00",
       "official_status": "active"
     },
     {
@@ -7614,7 +7614,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:20:55+08:00",
-      "checked_at": "2026-12-16T12:17:47+08:00",
+      "checked_at": "2026-12-16T15:42:29+08:00",
       "official_status": "active"
     },
     {
@@ -7746,7 +7746,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:20:55+08:00",
-      "checked_at": "2026-12-16T12:17:49+08:00",
+      "checked_at": "2026-12-16T15:42:30+08:00",
       "official_status": "active"
     },
     {
@@ -7990,7 +7990,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:20:56+08:00",
-      "checked_at": "2026-12-16T12:17:51+08:00",
+      "checked_at": "2026-12-16T15:42:33+08:00",
       "official_status": "active"
     },
     {
@@ -8009,7 +8009,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-09-09T10:20:57+08:00",
-      "checked_at": "2026-12-16T12:17:52+08:00",
+      "checked_at": "2026-12-16T15:42:34+08:00",
       "official_status": "active"
     },
     {
@@ -8253,7 +8253,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:03+08:00",
-      "checked_at": "2026-12-16T12:19:19+08:00",
+      "checked_at": "2026-12-16T15:43:53+08:00",
       "official_status": "active"
     },
     {
@@ -8497,7 +8497,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:05+08:00",
-      "checked_at": "2026-12-16T12:19:32+08:00",
+      "checked_at": "2026-12-16T15:44:04+08:00",
       "official_status": "active"
     },
     {
@@ -8629,7 +8629,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:05+08:00",
-      "checked_at": "2026-12-16T12:19:36+08:00",
+      "checked_at": "2026-12-16T15:44:10+08:00",
       "official_status": "active"
     },
     {
@@ -8873,7 +8873,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:16+08:00",
-      "checked_at": "2026-12-16T12:20:38+08:00",
+      "checked_at": "2026-12-16T15:45:07+08:00",
       "official_status": "active"
     },
     {
@@ -8949,7 +8949,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T10:21:00+08:00",
-      "checked_at": "2026-12-16T12:19:05+08:00",
+      "checked_at": "2026-12-16T15:43:41+08:00",
       "official_status": "active"
     },
     {
@@ -9081,7 +9081,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:01+08:00",
-      "checked_at": "2026-12-16T12:19:07+08:00",
+      "checked_at": "2026-12-16T15:43:42+08:00",
       "official_status": "active"
     },
     {
@@ -9325,7 +9325,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:11+08:00",
-      "checked_at": "2026-12-16T12:20:08+08:00",
+      "checked_at": "2026-12-16T15:44:38+08:00",
       "official_status": "active"
     },
     {
@@ -9457,7 +9457,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:11+08:00",
-      "checked_at": "2026-12-16T12:20:15+08:00",
+      "checked_at": "2026-12-16T15:44:46+08:00",
       "official_status": "active"
     },
     {
@@ -9533,7 +9533,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T10:21:15+08:00",
-      "checked_at": "2026-12-16T12:20:33+08:00",
+      "checked_at": "2026-12-16T15:45:02+08:00",
       "official_status": "active"
     },
     {
@@ -9552,7 +9552,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-09-09T10:20:59+08:00",
-      "checked_at": "2026-12-16T12:16:36+08:00",
+      "checked_at": "2026-12-16T15:41:25+08:00",
       "official_status": "active",
       "replaced_by_event_id": "69713"
     },
@@ -9685,7 +9685,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:08+08:00",
-      "checked_at": "2026-12-16T12:19:48+08:00",
+      "checked_at": "2026-12-16T15:44:19+08:00",
       "official_status": "active"
     },
     {
@@ -9817,7 +9817,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:13+08:00",
-      "checked_at": "2026-12-16T12:20:20+08:00",
+      "checked_at": "2026-12-16T15:44:50+08:00",
       "official_status": "active"
     },
     {
@@ -9949,7 +9949,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:18+08:00",
-      "checked_at": "2026-12-16T12:20:50+08:00",
+      "checked_at": "2026-12-16T15:45:17+08:00",
       "official_status": "active"
     },
     {
@@ -10193,7 +10193,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-12-11T09:00:00+08:00",
-      "checked_at": "2026-12-16T12:21:38+08:00",
+      "checked_at": "2026-12-16T15:46:01+08:00",
       "official_status": "active"
     },
     {
@@ -10437,7 +10437,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:02+08:00",
-      "checked_at": "2026-12-16T12:19:09+08:00",
+      "checked_at": "2026-12-16T15:43:44+08:00",
       "official_status": "active"
     },
     {
@@ -10569,7 +10569,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:04+08:00",
-      "checked_at": "2026-12-16T12:19:29+08:00",
+      "checked_at": "2026-12-16T15:44:02+08:00",
       "official_status": "active"
     },
     {
@@ -10813,7 +10813,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:06+08:00",
-      "checked_at": "2026-12-16T12:19:41+08:00",
+      "checked_at": "2026-12-16T15:44:13+08:00",
       "official_status": "active"
     },
     {
@@ -10945,7 +10945,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:21+08:00",
-      "checked_at": "2026-12-16T12:21:09+08:00",
+      "checked_at": "2026-12-16T15:45:36+08:00",
       "official_status": "active"
     },
     {
@@ -11189,7 +11189,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:38:36+08:00",
-      "checked_at": "2026-12-16T12:18:24+08:00",
+      "checked_at": "2026-12-16T15:43:03+08:00",
       "official_status": "active"
     },
     {
@@ -13001,7 +13001,7 @@
       ],
       "result_count": 256,
       "discovered_at": "2026-09-09T10:38:35+08:00",
-      "checked_at": "2026-12-16T12:18:19+08:00",
+      "checked_at": "2026-12-16T15:42:58+08:00",
       "official_status": "active"
     },
     {
@@ -13245,7 +13245,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:38:36+08:00",
-      "checked_at": "2026-12-16T12:18:21+08:00",
+      "checked_at": "2026-12-16T15:43:01+08:00",
       "official_status": "active"
     },
     {
@@ -13713,7 +13713,7 @@
       ],
       "result_count": 64,
       "discovered_at": "2026-09-09T10:20:58+08:00",
-      "checked_at": "2026-12-16T12:18:59+08:00",
+      "checked_at": "2026-12-16T15:43:36+08:00",
       "official_status": "active"
     },
     {
@@ -13957,7 +13957,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:09+08:00",
-      "checked_at": "2026-12-16T12:19:57+08:00",
+      "checked_at": "2026-12-16T15:44:26+08:00",
       "official_status": "active"
     },
     {
@@ -14201,7 +14201,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:09+08:00",
-      "checked_at": "2026-12-16T12:20:01+08:00",
+      "checked_at": "2026-12-16T15:44:31+08:00",
       "official_status": "active"
     },
     {
@@ -14333,7 +14333,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:12+08:00",
-      "checked_at": "2026-12-16T12:20:18+08:00",
+      "checked_at": "2026-12-16T15:44:48+08:00",
       "official_status": "active"
     },
     {
@@ -14465,7 +14465,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:20+08:00",
-      "checked_at": "2026-12-16T12:21:00+08:00",
+      "checked_at": "2026-12-16T15:45:28+08:00",
       "official_status": "active"
     },
     {
@@ -14541,7 +14541,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T10:21:22+08:00",
-      "checked_at": "2026-12-16T12:21:18+08:00",
+      "checked_at": "2026-12-16T15:45:42+08:00",
       "official_status": "active"
     },
     {
@@ -14617,7 +14617,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T10:21:07+08:00",
-      "checked_at": "2026-12-16T12:19:45+08:00",
+      "checked_at": "2026-12-16T15:44:16+08:00",
       "official_status": "active"
     },
     {
@@ -14693,7 +14693,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T10:21:08+08:00",
-      "checked_at": "2026-12-16T12:19:53+08:00",
+      "checked_at": "2026-12-16T15:44:23+08:00",
       "official_status": "active"
     },
     {
@@ -14937,7 +14937,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:16+08:00",
-      "checked_at": "2026-12-16T12:20:36+08:00",
+      "checked_at": "2026-12-16T15:45:04+08:00",
       "official_status": "active"
     },
     {
@@ -15181,7 +15181,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:13+08:00",
-      "checked_at": "2026-12-16T12:20:23+08:00",
+      "checked_at": "2026-12-16T15:44:53+08:00",
       "official_status": "active"
     },
     {
@@ -15313,7 +15313,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:17+08:00",
-      "checked_at": "2026-12-16T12:20:42+08:00",
+      "checked_at": "2026-12-16T15:45:11+08:00",
       "official_status": "active"
     },
     {
@@ -15557,7 +15557,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:18+08:00",
-      "checked_at": "2026-12-16T12:20:52+08:00",
+      "checked_at": "2026-12-16T15:45:19+08:00",
       "official_status": "active"
     },
     {
@@ -15633,7 +15633,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T10:21:19+08:00",
-      "checked_at": "2026-12-16T12:20:59+08:00",
+      "checked_at": "2026-12-16T15:45:26+08:00",
       "official_status": "active"
     },
     {
@@ -15765,7 +15765,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:21+08:00",
-      "checked_at": "2026-12-16T12:21:04+08:00",
+      "checked_at": "2026-12-16T15:45:31+08:00",
       "official_status": "active"
     },
     {
@@ -16009,7 +16009,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:22+08:00",
-      "checked_at": "2026-12-16T12:21:14+08:00",
+      "checked_at": "2026-12-16T15:45:40+08:00",
       "official_status": "active"
     },
     {
@@ -16141,7 +16141,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:04+08:00",
-      "checked_at": "2026-12-16T12:19:24+08:00",
+      "checked_at": "2026-12-16T15:43:57+08:00",
       "official_status": "active"
     },
     {
@@ -16385,7 +16385,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:10+08:00",
-      "checked_at": "2026-12-16T12:20:06+08:00",
+      "checked_at": "2026-12-16T15:44:36+08:00",
       "official_status": "active"
     },
     {
@@ -16517,7 +16517,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-09T10:21:19+08:00",
-      "checked_at": "2026-12-16T12:20:56+08:00",
+      "checked_at": "2026-12-16T15:45:22+08:00",
       "official_status": "active"
     },
     {
@@ -16761,7 +16761,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:23+08:00",
-      "checked_at": "2026-12-16T12:21:22+08:00",
+      "checked_at": "2026-12-16T15:45:46+08:00",
       "official_status": "active"
     },
     {
@@ -17005,7 +17005,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:38:39+08:00",
-      "checked_at": "2026-12-16T12:18:39+08:00",
+      "checked_at": "2026-12-16T15:43:19+08:00",
       "official_status": "active"
     },
     {
@@ -18817,7 +18817,7 @@
       ],
       "result_count": 256,
       "discovered_at": "2026-09-09T10:38:37+08:00",
-      "checked_at": "2026-12-16T12:18:34+08:00",
+      "checked_at": "2026-12-16T15:43:15+08:00",
       "official_status": "active"
     },
     {
@@ -19061,7 +19061,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:38:38+08:00",
-      "checked_at": "2026-12-16T12:18:37+08:00",
+      "checked_at": "2026-12-16T15:43:17+08:00",
       "official_status": "active"
     },
     {
@@ -19529,7 +19529,7 @@
       ],
       "result_count": 64,
       "discovered_at": "2026-09-09T10:20:58+08:00",
-      "checked_at": "2026-12-16T12:18:55+08:00",
+      "checked_at": "2026-12-16T15:43:32+08:00",
       "official_status": "active"
     },
     {
@@ -19773,7 +19773,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:02+08:00",
-      "checked_at": "2026-12-16T12:19:12+08:00",
+      "checked_at": "2026-12-16T15:43:46+08:00",
       "official_status": "active"
     },
     {
@@ -19849,7 +19849,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T10:21:07+08:00",
-      "checked_at": "2026-12-16T12:19:46+08:00",
+      "checked_at": "2026-12-16T15:44:17+08:00",
       "official_status": "active"
     },
     {
@@ -20093,7 +20093,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:21:14+08:00",
-      "checked_at": "2026-12-16T12:20:28+08:00",
+      "checked_at": "2026-12-16T15:44:57+08:00",
       "official_status": "active"
     },
     {
@@ -20169,7 +20169,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-09T10:21:17+08:00",
-      "checked_at": "2026-12-16T12:20:47+08:00",
+      "checked_at": "2026-12-16T15:45:14+08:00",
       "official_status": "active"
     },
     {
@@ -20188,7 +20188,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-09-23T17:12:28+08:00",
-      "checked_at": "2026-12-16T12:19:22+08:00",
+      "checked_at": "2026-12-16T15:43:56+08:00",
       "official_status": "active"
     },
     {
@@ -20432,7 +20432,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:32+08:00",
-      "checked_at": "2026-12-16T12:19:34+08:00",
+      "checked_at": "2026-12-16T15:44:07+08:00",
       "official_status": "active"
     },
     {
@@ -20508,7 +20508,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-23T17:12:45+08:00",
-      "checked_at": "2026-12-16T12:20:17+08:00",
+      "checked_at": "2026-12-16T15:44:47+08:00",
       "official_status": "active"
     },
     {
@@ -20640,7 +20640,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:46+08:00",
-      "checked_at": "2026-12-16T12:20:21+08:00",
+      "checked_at": "2026-12-16T15:44:51+08:00",
       "official_status": "active"
     },
     {
@@ -20884,7 +20884,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:52+08:00",
-      "checked_at": "2026-12-16T12:20:45+08:00",
+      "checked_at": "2026-12-16T15:45:13+08:00",
       "official_status": "active"
     },
     {
@@ -21128,7 +21128,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-28T12:03:01+08:00",
-      "checked_at": "2026-12-16T12:21:33+08:00",
+      "checked_at": "2026-12-16T15:45:56+08:00",
       "official_status": "active"
     },
     {
@@ -21372,7 +21372,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:28+08:00",
-      "checked_at": "2026-12-16T12:19:22+08:00",
+      "checked_at": "2026-12-16T15:43:55+08:00",
       "official_status": "active"
     },
     {
@@ -21616,7 +21616,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:30+08:00",
-      "checked_at": "2026-12-16T12:19:28+08:00",
+      "checked_at": "2026-12-16T15:44:01+08:00",
       "official_status": "active"
     },
     {
@@ -21748,7 +21748,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:37+08:00",
-      "checked_at": "2026-12-16T12:19:51+08:00",
+      "checked_at": "2026-12-16T15:44:22+08:00",
       "official_status": "active"
     },
     {
@@ -21824,7 +21824,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-23T17:13:03+08:00",
-      "checked_at": "2026-12-16T12:21:23+08:00",
+      "checked_at": "2026-12-16T15:45:48+08:00",
       "official_status": "active"
     },
     {
@@ -22068,7 +22068,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:26+08:00",
-      "checked_at": "2026-12-16T12:19:14+08:00",
+      "checked_at": "2026-12-16T15:43:48+08:00",
       "official_status": "active"
     },
     {
@@ -22312,7 +22312,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:47+08:00",
-      "checked_at": "2026-12-16T12:20:25+08:00",
+      "checked_at": "2026-12-16T15:44:55+08:00",
       "official_status": "active"
     },
     {
@@ -22444,7 +22444,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:49+08:00",
-      "checked_at": "2026-12-16T12:20:32+08:00",
+      "checked_at": "2026-12-16T15:45:01+08:00",
       "official_status": "active"
     },
     {
@@ -22688,7 +22688,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:51+08:00",
-      "checked_at": "2026-12-16T12:20:40+08:00",
+      "checked_at": "2026-12-16T15:45:09+08:00",
       "official_status": "active"
     },
     {
@@ -22820,7 +22820,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:13:00+08:00",
-      "checked_at": "2026-12-16T12:21:11+08:00",
+      "checked_at": "2026-12-16T15:45:38+08:00",
       "official_status": "active"
     },
     {
@@ -22952,7 +22952,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:13:04+08:00",
-      "checked_at": "2026-12-16T12:21:24+08:00",
+      "checked_at": "2026-12-16T15:45:50+08:00",
       "official_status": "active"
     },
     {
@@ -23196,7 +23196,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:27+08:00",
-      "checked_at": "2026-12-16T12:19:17+08:00",
+      "checked_at": "2026-12-16T15:43:51+08:00",
       "official_status": "active"
     },
     {
@@ -23328,7 +23328,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:33+08:00",
-      "checked_at": "2026-12-16T12:19:38+08:00",
+      "checked_at": "2026-12-16T15:44:11+08:00",
       "official_status": "active"
     },
     {
@@ -23572,7 +23572,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:34+08:00",
-      "checked_at": "2026-12-16T12:19:43+08:00",
+      "checked_at": "2026-12-16T15:44:15+08:00",
       "official_status": "active"
     },
     {
@@ -23648,7 +23648,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-23T17:12:40+08:00",
-      "checked_at": "2026-12-16T12:19:59+08:00",
+      "checked_at": "2026-12-16T15:44:29+08:00",
       "official_status": "active"
     },
     {
@@ -23724,7 +23724,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-23T17:13:05+08:00",
-      "checked_at": "2026-12-16T12:21:28+08:00",
+      "checked_at": "2026-12-16T15:45:53+08:00",
       "official_status": "active"
     },
     {
@@ -23743,7 +23743,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-21T12:03:02+08:00",
-      "checked_at": "2026-12-16T12:19:35+08:00",
+      "checked_at": "2026-12-16T15:44:07+08:00",
       "official_status": "active"
     },
     {
@@ -23875,7 +23875,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:36+08:00",
-      "checked_at": "2026-12-16T12:19:50+08:00",
+      "checked_at": "2026-12-16T15:44:20+08:00",
       "official_status": "active"
     },
     {
@@ -24007,7 +24007,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:43+08:00",
-      "checked_at": "2026-12-16T12:20:12+08:00",
+      "checked_at": "2026-12-16T15:44:42+08:00",
       "official_status": "active"
     },
     {
@@ -24251,7 +24251,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:48+08:00",
-      "checked_at": "2026-12-16T12:20:31+08:00",
+      "checked_at": "2026-12-16T15:44:59+08:00",
       "official_status": "active"
     },
     {
@@ -24383,7 +24383,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:56+08:00",
-      "checked_at": "2026-12-16T12:20:57+08:00",
+      "checked_at": "2026-12-16T15:45:25+08:00",
       "official_status": "active"
     },
     {
@@ -24515,7 +24515,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:57+08:00",
-      "checked_at": "2026-12-16T12:21:02+08:00",
+      "checked_at": "2026-12-16T15:45:29+08:00",
       "official_status": "active"
     },
     {
@@ -24647,7 +24647,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-28T12:03:02+08:00",
-      "checked_at": "2026-12-16T12:21:34+08:00",
+      "checked_at": "2026-12-16T15:45:58+08:00",
       "official_status": "active"
     },
     {
@@ -24723,7 +24723,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-28T12:03:03+08:00",
-      "checked_at": "2026-12-16T12:21:36+08:00",
+      "checked_at": "2026-12-16T15:45:59+08:00",
       "official_status": "active"
     },
     {
@@ -25639,7 +25639,7 @@
       ],
       "result_count": 128,
       "discovered_at": "2026-09-09T10:20:43+08:00",
-      "checked_at": "2026-12-16T12:16:42+08:00",
+      "checked_at": "2026-12-16T15:41:30+08:00",
       "official_status": "active"
     },
     {
@@ -25658,7 +25658,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-08T00:03:21+08:00",
-      "checked_at": "2026-12-16T12:21:29+08:00",
+      "checked_at": "2026-12-16T15:45:53+08:00",
       "official_status": "active"
     },
     {
@@ -26574,7 +26574,7 @@
       ],
       "result_count": 128,
       "discovered_at": "2026-09-09T10:20:45+08:00",
-      "checked_at": "2026-12-16T12:16:56+08:00",
+      "checked_at": "2026-12-16T15:41:42+08:00",
       "official_status": "active"
     },
     {
@@ -26593,7 +26593,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-08T00:03:22+08:00",
-      "checked_at": "2026-12-16T12:21:30+08:00",
+      "checked_at": "2026-12-16T15:45:54+08:00",
       "official_status": "active"
     },
     {
@@ -27509,7 +27509,7 @@
       ],
       "result_count": 128,
       "discovered_at": "2026-09-09T10:20:44+08:00",
-      "checked_at": "2026-12-16T12:16:49+08:00",
+      "checked_at": "2026-12-16T15:41:36+08:00",
       "official_status": "active"
     },
     {
@@ -27528,7 +27528,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-08T00:03:21+08:00",
-      "checked_at": "2026-12-16T12:21:30+08:00",
+      "checked_at": "2026-12-16T15:45:54+08:00",
       "official_status": "active"
     },
     {
@@ -27547,7 +27547,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-07T23:41:52+08:00",
-      "checked_at": "2026-12-16T12:22:54+08:00",
+      "checked_at": "2026-12-16T15:47:11+08:00",
       "official_status": "active"
     },
     {
@@ -27566,7 +27566,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-07T23:41:52+08:00",
-      "checked_at": "2026-12-16T12:22:53+08:00",
+      "checked_at": "2026-12-16T15:47:10+08:00",
       "official_status": "active"
     },
     {
@@ -27585,7 +27585,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-07T23:41:51+08:00",
-      "checked_at": "2026-12-16T12:22:53+08:00",
+      "checked_at": "2026-12-16T15:47:10+08:00",
       "official_status": "active"
     },
     {
@@ -27829,7 +27829,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:42+08:00",
-      "checked_at": "2026-12-16T12:20:10+08:00",
+      "checked_at": "2026-12-16T15:44:41+08:00",
       "official_status": "active"
     },
     {
@@ -27961,7 +27961,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:55+08:00",
-      "checked_at": "2026-12-16T12:20:54+08:00",
+      "checked_at": "2026-12-16T15:45:21+08:00",
       "official_status": "active"
     },
     {
@@ -28093,7 +28093,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:59+08:00",
-      "checked_at": "2026-12-16T12:21:06+08:00",
+      "checked_at": "2026-12-16T15:45:33+08:00",
       "official_status": "active"
     },
     {
@@ -28337,7 +28337,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:59+08:00",
-      "checked_at": "2026-12-16T12:21:08+08:00",
+      "checked_at": "2026-12-16T15:45:35+08:00",
       "official_status": "active"
     },
     {
@@ -28469,7 +28469,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:13:01+08:00",
-      "checked_at": "2026-12-16T12:21:16+08:00",
+      "checked_at": "2026-12-16T15:45:41+08:00",
       "official_status": "active"
     },
     {
@@ -28545,7 +28545,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-23T17:13:02+08:00",
-      "checked_at": "2026-12-16T12:21:19+08:00",
+      "checked_at": "2026-12-16T15:45:44+08:00",
       "official_status": "active"
     },
     {
@@ -28677,7 +28677,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:29+08:00",
-      "checked_at": "2026-12-16T12:19:26+08:00",
+      "checked_at": "2026-12-16T15:43:59+08:00",
       "official_status": "active"
     },
     {
@@ -28809,7 +28809,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:38+08:00",
-      "checked_at": "2026-12-16T12:19:55+08:00",
+      "checked_at": "2026-12-16T15:44:24+08:00",
       "official_status": "active"
     },
     {
@@ -28941,7 +28941,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:12:39+08:00",
-      "checked_at": "2026-12-16T12:19:58+08:00",
+      "checked_at": "2026-12-16T15:44:28+08:00",
       "official_status": "active"
     },
     {
@@ -29185,7 +29185,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:41+08:00",
-      "checked_at": "2026-12-16T12:20:03+08:00",
+      "checked_at": "2026-12-16T15:44:34+08:00",
       "official_status": "active"
     },
     {
@@ -29429,7 +29429,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-23T17:12:43+08:00",
-      "checked_at": "2026-12-16T12:20:14+08:00",
+      "checked_at": "2026-12-16T15:44:44+08:00",
       "official_status": "active"
     },
     {
@@ -29505,7 +29505,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-09-23T17:12:53+08:00",
-      "checked_at": "2026-12-16T12:20:48+08:00",
+      "checked_at": "2026-12-16T15:45:16+08:00",
       "official_status": "active"
     },
     {
@@ -29637,7 +29637,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-09-23T17:13:05+08:00",
-      "checked_at": "2026-12-16T12:21:26+08:00",
+      "checked_at": "2026-12-16T15:45:52+08:00",
       "official_status": "active"
     },
     {
@@ -29881,7 +29881,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:38:41+08:00",
-      "checked_at": "2026-12-16T12:18:51+08:00",
+      "checked_at": "2026-12-16T15:43:29+08:00",
       "official_status": "active"
     },
     {
@@ -30797,7 +30797,7 @@
       ],
       "result_count": 128,
       "discovered_at": "2026-09-09T10:38:39+08:00",
-      "checked_at": "2026-12-16T12:18:46+08:00",
+      "checked_at": "2026-12-16T15:43:25+08:00",
       "official_status": "active"
     },
     {
@@ -31041,7 +31041,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-09-09T10:38:40+08:00",
-      "checked_at": "2026-12-16T12:18:49+08:00",
+      "checked_at": "2026-12-16T15:43:27+08:00",
       "official_status": "active"
     },
     {
@@ -31117,7 +31117,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:05:51+08:00",
-      "checked_at": "2026-12-16T12:22:21+08:00",
+      "checked_at": "2026-12-16T15:46:42+08:00",
       "official_status": "active"
     },
     {
@@ -31193,7 +31193,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:05:53+08:00",
-      "checked_at": "2026-12-16T12:22:25+08:00",
+      "checked_at": "2026-12-16T15:46:46+08:00",
       "official_status": "active"
     },
     {
@@ -31269,7 +31269,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:05:58+08:00",
-      "checked_at": "2026-12-16T12:22:37+08:00",
+      "checked_at": "2026-12-16T15:46:57+08:00",
       "official_status": "active"
     },
     {
@@ -31345,7 +31345,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:05:58+08:00",
-      "checked_at": "2026-12-16T12:22:38+08:00",
+      "checked_at": "2026-12-16T15:46:58+08:00",
       "official_status": "active"
     },
     {
@@ -31589,7 +31589,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-11-05T12:05:59+08:00",
-      "checked_at": "2026-12-16T12:22:42+08:00",
+      "checked_at": "2026-12-16T15:47:01+08:00",
       "official_status": "active"
     },
     {
@@ -31721,7 +31721,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-15T00:05:43+08:00",
-      "checked_at": "2026-12-16T12:22:46+08:00",
+      "checked_at": "2026-12-16T15:47:04+08:00",
       "official_status": "active"
     },
     {
@@ -31740,7 +31740,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-05T12:06:01+08:00",
-      "checked_at": "2026-12-16T12:22:47+08:00",
+      "checked_at": "2026-12-16T15:47:05+08:00",
       "archived_results": [
         {
           "rank": 1,
@@ -31876,7 +31876,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-05T12:06:02+08:00",
-      "checked_at": "2026-12-16T12:22:48+08:00",
+      "checked_at": "2026-12-16T15:47:05+08:00",
       "official_status": "active"
     },
     {
@@ -32344,7 +32344,7 @@
       ],
       "result_count": 64,
       "discovered_at": "2026-11-05T12:05:40+08:00",
-      "checked_at": "2026-12-16T12:22:00+08:00",
+      "checked_at": "2026-12-16T15:46:20+08:00",
       "official_status": "active"
     },
     {
@@ -32420,7 +32420,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:05:56+08:00",
-      "checked_at": "2026-12-16T12:22:31+08:00",
+      "checked_at": "2026-12-16T15:46:52+08:00",
       "official_status": "active"
     },
     {
@@ -32552,7 +32552,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:36+08:00",
-      "checked_at": "2026-12-16T12:21:47+08:00",
+      "checked_at": "2026-12-16T15:46:09+08:00",
       "official_status": "active"
     },
     {
@@ -32796,7 +32796,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-11-05T12:05:37+08:00",
-      "checked_at": "2026-12-16T12:21:50+08:00",
+      "checked_at": "2026-12-16T15:46:11+08:00",
       "official_status": "active"
     },
     {
@@ -32928,7 +32928,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:45+08:00",
-      "checked_at": "2026-12-16T12:22:10+08:00",
+      "checked_at": "2026-12-16T15:46:28+08:00",
       "official_status": "active"
     },
     {
@@ -33004,7 +33004,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:05:46+08:00",
-      "checked_at": "2026-12-16T12:22:11+08:00",
+      "checked_at": "2026-12-16T15:46:30+08:00",
       "official_status": "active"
     },
     {
@@ -33248,7 +33248,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-11-05T12:05:46+08:00",
-      "checked_at": "2026-12-16T12:22:14+08:00",
+      "checked_at": "2026-12-16T15:46:35+08:00",
       "official_status": "active"
     },
     {
@@ -33324,7 +33324,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:05:49+08:00",
-      "checked_at": "2026-12-16T12:22:19+08:00",
+      "checked_at": "2026-12-16T15:46:40+08:00",
       "official_status": "active"
     },
     {
@@ -33400,7 +33400,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:05:52+08:00",
-      "checked_at": "2026-12-16T12:22:22+08:00",
+      "checked_at": "2026-12-16T15:46:43+08:00",
       "official_status": "active"
     },
     {
@@ -33476,7 +33476,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:06:02+08:00",
-      "checked_at": "2026-12-16T12:22:49+08:00",
+      "checked_at": "2026-12-16T15:47:06+08:00",
       "official_status": "active"
     },
     {
@@ -33720,7 +33720,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-11-05T12:05:41+08:00",
-      "checked_at": "2026-12-16T12:22:04+08:00",
+      "checked_at": "2026-12-16T15:46:23+08:00",
       "official_status": "active"
     },
     {
@@ -33852,7 +33852,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:42+08:00",
-      "checked_at": "2026-12-16T12:22:05+08:00",
+      "checked_at": "2026-12-16T15:46:25+08:00",
       "official_status": "active"
     },
     {
@@ -33984,7 +33984,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:47+08:00",
-      "checked_at": "2026-12-16T12:22:16+08:00",
+      "checked_at": "2026-12-16T15:46:37+08:00",
       "official_status": "active"
     },
     {
@@ -34116,7 +34116,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:48+08:00",
-      "checked_at": "2026-12-16T12:22:17+08:00",
+      "checked_at": "2026-12-16T15:46:38+08:00",
       "official_status": "active"
     },
     {
@@ -34248,7 +34248,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:53+08:00",
-      "checked_at": "2026-12-16T12:22:24+08:00",
+      "checked_at": "2026-12-16T15:46:45+08:00",
       "official_status": "active"
     },
     {
@@ -34380,7 +34380,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:54+08:00",
-      "checked_at": "2026-12-16T12:22:27+08:00",
+      "checked_at": "2026-12-16T15:46:48+08:00",
       "official_status": "active"
     },
     {
@@ -34512,7 +34512,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:55+08:00",
-      "checked_at": "2026-12-16T12:22:30+08:00",
+      "checked_at": "2026-12-16T15:46:51+08:00",
       "official_status": "active"
     },
     {
@@ -34644,7 +34644,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:56+08:00",
-      "checked_at": "2026-12-16T12:22:33+08:00",
+      "checked_at": "2026-12-16T15:46:54+08:00",
       "official_status": "active"
     },
     {
@@ -34720,7 +34720,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:05:37+08:00",
-      "checked_at": "2026-12-16T12:21:51+08:00",
+      "checked_at": "2026-12-16T15:46:12+08:00",
       "official_status": "active"
     },
     {
@@ -34852,7 +34852,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:40+08:00",
-      "checked_at": "2026-12-16T12:21:57+08:00",
+      "checked_at": "2026-12-16T15:46:17+08:00",
       "official_status": "active"
     },
     {
@@ -34928,7 +34928,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:05:44+08:00",
-      "checked_at": "2026-12-16T12:22:08+08:00",
+      "checked_at": "2026-12-16T15:46:27+08:00",
       "official_status": "active"
     },
     {
@@ -35060,7 +35060,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:54+08:00",
-      "checked_at": "2026-12-16T12:22:28+08:00",
+      "checked_at": "2026-12-16T15:46:49+08:00",
       "official_status": "active"
     },
     {
@@ -35079,7 +35079,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-05T12:05:59+08:00",
-      "checked_at": "2026-12-16T12:22:39+08:00",
+      "checked_at": "2026-12-16T15:46:58+08:00",
       "official_status": "active"
     },
     {
@@ -35323,7 +35323,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-11-05T12:06:00+08:00",
-      "checked_at": "2026-12-16T12:22:44+08:00",
+      "checked_at": "2026-12-16T15:47:02+08:00",
       "official_status": "active"
     },
     {
@@ -35399,7 +35399,7 @@
       ],
       "result_count": 8,
       "discovered_at": "2026-11-05T12:06:03+08:00",
-      "checked_at": "2026-12-16T12:22:50+08:00",
+      "checked_at": "2026-12-16T15:47:07+08:00",
       "official_status": "active"
     },
     {
@@ -35531,7 +35531,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:06:04+08:00",
-      "checked_at": "2026-12-16T12:22:51+08:00",
+      "checked_at": "2026-12-16T15:47:09+08:00",
       "official_status": "active"
     },
     {
@@ -35663,7 +35663,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:38+08:00",
-      "checked_at": "2026-12-16T12:21:53+08:00",
+      "checked_at": "2026-12-16T15:46:14+08:00",
       "official_status": "active"
     },
     {
@@ -35795,7 +35795,7 @@
       ],
       "result_count": 16,
       "discovered_at": "2026-11-05T12:05:39+08:00",
-      "checked_at": "2026-12-16T12:21:55+08:00",
+      "checked_at": "2026-12-16T15:46:16+08:00",
       "official_status": "active"
     },
     {
@@ -35814,7 +35814,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-05T12:05:41+08:00",
-      "checked_at": "2026-12-16T12:22:01+08:00",
+      "checked_at": "2026-12-16T15:46:21+08:00",
       "official_status": "active"
     },
     {
@@ -35833,7 +35833,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-05T12:05:43+08:00",
-      "checked_at": "2026-12-16T12:22:06+08:00",
+      "checked_at": "2026-12-16T15:46:26+08:00",
       "official_status": "active"
     },
     {
@@ -35852,7 +35852,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-05T12:05:49+08:00",
-      "checked_at": "2026-12-16T12:22:18+08:00",
+      "checked_at": "2026-12-16T15:46:39+08:00",
       "official_status": "active"
     },
     {
@@ -36096,7 +36096,7 @@
       ],
       "result_count": 32,
       "discovered_at": "2026-11-05T12:05:57+08:00",
-      "checked_at": "2026-12-16T12:22:36+08:00",
+      "checked_at": "2026-12-16T15:46:55+08:00",
       "official_status": "active"
     },
     {
@@ -36115,7 +36115,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:32+08:00",
-      "checked_at": "2026-12-16T12:21:40+08:00",
+      "checked_at": "2026-12-16T15:46:03+08:00",
       "official_status": "active"
     },
     {
@@ -36134,7 +36134,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:31+08:00",
-      "checked_at": "2026-12-16T12:21:39+08:00",
+      "checked_at": "2026-12-16T15:46:01+08:00",
       "official_status": "active"
     },
     {
@@ -36153,7 +36153,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:31+08:00",
-      "checked_at": "2026-12-16T12:21:39+08:00",
+      "checked_at": "2026-12-16T15:46:02+08:00",
       "official_status": "active"
     },
     {
@@ -36172,7 +36172,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-05T12:05:50+08:00",
-      "checked_at": "2026-12-16T12:22:20+08:00",
+      "checked_at": "2026-12-16T15:46:40+08:00",
       "official_status": "active"
     },
     {
@@ -36191,7 +36191,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-05T12:06:05+08:00",
-      "checked_at": "2026-12-16T12:22:52+08:00",
+      "checked_at": "2026-12-16T15:47:09+08:00",
       "official_status": "active"
     },
     {
@@ -36210,7 +36210,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:02+08:00",
-      "checked_at": "2026-12-16T12:22:59+08:00",
+      "checked_at": "2026-12-16T15:47:15+08:00",
       "official_status": "active"
     },
     {
@@ -36229,7 +36229,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:09+08:00",
-      "checked_at": "2026-12-16T12:23:05+08:00",
+      "checked_at": "2026-12-16T15:47:20+08:00",
       "official_status": "active"
     },
     {
@@ -36248,7 +36248,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:12+08:00",
-      "checked_at": "2026-12-16T12:23:08+08:00",
+      "checked_at": "2026-12-16T15:47:22+08:00",
       "official_status": "active"
     },
     {
@@ -36267,7 +36267,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:18+08:00",
-      "checked_at": "2026-12-16T12:23:13+08:00",
+      "checked_at": "2026-12-16T15:47:27+08:00",
       "official_status": "active"
     },
     {
@@ -36286,7 +36286,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:21+08:00",
-      "checked_at": "2026-12-16T12:23:16+08:00",
+      "checked_at": "2026-12-16T15:47:30+08:00",
       "official_status": "active"
     },
     {
@@ -36305,7 +36305,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:06:57+08:00",
-      "checked_at": "2026-12-16T12:22:54+08:00",
+      "checked_at": "2026-12-16T15:47:11+08:00",
       "official_status": "active"
     },
     {
@@ -36324,7 +36324,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:00+08:00",
-      "checked_at": "2026-12-16T12:22:57+08:00",
+      "checked_at": "2026-12-16T15:47:13+08:00",
       "official_status": "active"
     },
     {
@@ -36343,7 +36343,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:06+08:00",
-      "checked_at": "2026-12-16T12:23:03+08:00",
+      "checked_at": "2026-12-16T15:47:18+08:00",
       "official_status": "active"
     },
     {
@@ -36362,7 +36362,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:22+08:00",
-      "checked_at": "2026-12-16T12:23:17+08:00",
+      "checked_at": "2026-12-16T15:47:30+08:00",
       "official_status": "active"
     },
     {
@@ -36381,7 +36381,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:22+08:00",
-      "checked_at": "2026-12-16T12:23:18+08:00",
+      "checked_at": "2026-12-16T15:47:31+08:00",
       "official_status": "active"
     },
     {
@@ -36400,7 +36400,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:03+08:00",
-      "checked_at": "2026-12-16T12:23:00+08:00",
+      "checked_at": "2026-12-16T15:47:16+08:00",
       "official_status": "active"
     },
     {
@@ -36419,7 +36419,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:05+08:00",
-      "checked_at": "2026-12-16T12:23:02+08:00",
+      "checked_at": "2026-12-16T15:47:17+08:00",
       "official_status": "active"
     },
     {
@@ -36438,7 +36438,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:05+08:00",
-      "checked_at": "2026-12-16T12:23:02+08:00",
+      "checked_at": "2026-12-16T15:47:18+08:00",
       "official_status": "active"
     },
     {
@@ -36457,7 +36457,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:19+08:00",
-      "checked_at": "2026-12-16T12:23:14+08:00",
+      "checked_at": "2026-12-16T15:47:28+08:00",
       "official_status": "active"
     },
     {
@@ -36476,7 +36476,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:23+08:00",
-      "checked_at": "2026-12-16T12:23:19+08:00",
+      "checked_at": "2026-12-16T15:47:32+08:00",
       "official_status": "active"
     },
     {
@@ -36495,7 +36495,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:03+08:00",
-      "checked_at": "2026-12-16T12:23:01+08:00",
+      "checked_at": "2026-12-16T15:47:16+08:00",
       "official_status": "active"
     },
     {
@@ -36514,7 +36514,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:13+08:00",
-      "checked_at": "2026-12-16T12:23:09+08:00",
+      "checked_at": "2026-12-16T15:47:23+08:00",
       "official_status": "active"
     },
     {
@@ -36533,7 +36533,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:14+08:00",
-      "checked_at": "2026-12-16T12:23:10+08:00",
+      "checked_at": "2026-12-16T15:47:24+08:00",
       "official_status": "active"
     },
     {
@@ -36552,7 +36552,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:20+08:00",
-      "checked_at": "2026-12-16T12:23:15+08:00",
+      "checked_at": "2026-12-16T15:47:29+08:00",
       "official_status": "active"
     },
     {
@@ -36571,7 +36571,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:21+08:00",
-      "checked_at": "2026-12-16T12:23:16+08:00",
+      "checked_at": "2026-12-16T15:47:29+08:00",
       "official_status": "active"
     },
     {
@@ -36590,7 +36590,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:24+08:00",
-      "checked_at": "2026-12-16T12:23:20+08:00",
+      "checked_at": "2026-12-16T15:47:32+08:00",
       "official_status": "active"
     },
     {
@@ -36609,7 +36609,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:06:59+08:00",
-      "checked_at": "2026-12-16T12:22:56+08:00",
+      "checked_at": "2026-12-16T15:47:12+08:00",
       "official_status": "active"
     },
     {
@@ -36628,7 +36628,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:04+08:00",
-      "checked_at": "2026-12-16T12:23:01+08:00",
+      "checked_at": "2026-12-16T15:47:17+08:00",
       "official_status": "active"
     },
     {
@@ -36647,7 +36647,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:10+08:00",
-      "checked_at": "2026-12-16T12:23:06+08:00",
+      "checked_at": "2026-12-16T15:47:21+08:00",
       "official_status": "active"
     },
     {
@@ -36666,7 +36666,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:14+08:00",
-      "checked_at": "2026-12-16T12:23:09+08:00",
+      "checked_at": "2026-12-16T15:47:24+08:00",
       "official_status": "active"
     },
     {
@@ -36685,7 +36685,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:16+08:00",
-      "checked_at": "2026-12-16T12:23:11+08:00",
+      "checked_at": "2026-12-16T15:47:25+08:00",
       "official_status": "active"
     },
     {
@@ -36704,7 +36704,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:16+08:00",
-      "checked_at": "2026-12-16T12:23:12+08:00",
+      "checked_at": "2026-12-16T15:47:26+08:00",
       "official_status": "active"
     },
     {
@@ -36723,7 +36723,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:17+08:00",
-      "checked_at": "2026-12-16T12:23:12+08:00",
+      "checked_at": "2026-12-16T15:47:26+08:00",
       "official_status": "active"
     },
     {
@@ -36742,7 +36742,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:33+08:00",
-      "checked_at": "2026-12-16T12:21:41+08:00",
+      "checked_at": "2026-12-16T15:46:04+08:00",
       "official_status": "active"
     },
     {
@@ -36761,7 +36761,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:32+08:00",
-      "checked_at": "2026-12-16T12:21:40+08:00",
+      "checked_at": "2026-12-16T15:46:03+08:00",
       "official_status": "active"
     },
     {
@@ -36780,7 +36780,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:33+08:00",
-      "checked_at": "2026-12-16T12:21:41+08:00",
+      "checked_at": "2026-12-16T15:46:04+08:00",
       "official_status": "active"
     },
     {
@@ -36799,7 +36799,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:11+08:00",
-      "checked_at": "2026-12-16T12:23:07+08:00",
+      "checked_at": "2026-12-16T15:47:22+08:00",
       "official_status": "active"
     },
     {
@@ -36818,7 +36818,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:25+08:00",
-      "checked_at": "2026-12-16T12:23:21+08:00",
+      "checked_at": "2026-12-16T15:47:33+08:00",
       "official_status": "active"
     },
     {
@@ -36837,7 +36837,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:06:59+08:00",
-      "checked_at": "2026-12-16T12:22:57+08:00",
+      "checked_at": "2026-12-16T15:47:13+08:00",
       "official_status": "active"
     },
     {
@@ -36856,7 +36856,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:01+08:00",
-      "checked_at": "2026-12-16T12:22:59+08:00",
+      "checked_at": "2026-12-16T15:47:15+08:00",
       "official_status": "active"
     },
     {
@@ -36875,7 +36875,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:08+08:00",
-      "checked_at": "2026-12-16T12:23:04+08:00",
+      "checked_at": "2026-12-16T15:47:20+08:00",
       "official_status": "active"
     },
     {
@@ -36894,7 +36894,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:19+08:00",
-      "checked_at": "2026-12-16T12:23:15+08:00",
+      "checked_at": "2026-12-16T15:47:28+08:00",
       "official_status": "active"
     },
     {
@@ -36913,7 +36913,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:24+08:00",
-      "checked_at": "2026-12-16T12:23:20+08:00",
+      "checked_at": "2026-12-16T15:47:33+08:00",
       "official_status": "active"
     },
     {
@@ -36932,7 +36932,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:25+08:00",
-      "checked_at": "2026-12-16T12:23:21+08:00",
+      "checked_at": "2026-12-16T15:47:34+08:00",
       "official_status": "active"
     },
     {
@@ -36951,7 +36951,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:26+08:00",
-      "checked_at": "2026-12-16T12:23:22+08:00",
+      "checked_at": "2026-12-16T15:47:35+08:00",
       "official_status": "active"
     },
     {
@@ -36970,7 +36970,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:06:58+08:00",
-      "checked_at": "2026-12-16T12:22:55+08:00",
+      "checked_at": "2026-12-16T15:47:12+08:00",
       "official_status": "active"
     },
     {
@@ -36989,7 +36989,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:01+08:00",
-      "checked_at": "2026-12-16T12:22:58+08:00",
+      "checked_at": "2026-12-16T15:47:14+08:00",
       "official_status": "active"
     },
     {
@@ -37008,7 +37008,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:07+08:00",
-      "checked_at": "2026-12-16T12:23:04+08:00",
+      "checked_at": "2026-12-16T15:47:19+08:00",
       "official_status": "active"
     },
     {
@@ -37027,7 +37027,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:10+08:00",
-      "checked_at": "2026-12-16T12:23:06+08:00",
+      "checked_at": "2026-12-16T15:47:21+08:00",
       "official_status": "active"
     },
     {
@@ -37046,7 +37046,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-11-30T12:07:15+08:00",
-      "checked_at": "2026-12-16T12:23:10+08:00",
+      "checked_at": "2026-12-16T15:47:25+08:00",
       "official_status": "active"
     },
     {
@@ -37065,7 +37065,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:35+08:00",
-      "checked_at": "2026-12-16T12:21:43+08:00",
+      "checked_at": "2026-12-16T15:46:06+08:00",
       "official_status": "active"
     },
     {
@@ -37084,7 +37084,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:34+08:00",
-      "checked_at": "2026-12-16T12:21:42+08:00",
+      "checked_at": "2026-12-16T15:46:05+08:00",
       "official_status": "active"
     },
     {
@@ -37103,7 +37103,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:34+08:00",
-      "checked_at": "2026-12-16T12:21:43+08:00",
+      "checked_at": "2026-12-16T15:46:06+08:00",
       "official_status": "active"
     },
     {
@@ -37122,7 +37122,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:36+08:00",
-      "checked_at": "2026-12-16T12:21:46+08:00",
+      "checked_at": "2026-12-16T15:46:08+08:00",
       "official_status": "active"
     },
     {
@@ -37141,7 +37141,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:35+08:00",
-      "checked_at": "2026-12-16T12:21:44+08:00",
+      "checked_at": "2026-12-16T15:46:07+08:00",
       "official_status": "active"
     },
     {
@@ -37160,7 +37160,7 @@
       "results": [],
       "result_count": 0,
       "discovered_at": "2026-10-22T21:02:36+08:00",
-      "checked_at": "2026-12-16T12:21:45+08:00",
+      "checked_at": "2026-12-16T15:46:07+08:00",
       "official_status": "active"
     }
   ]
