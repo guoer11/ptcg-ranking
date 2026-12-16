@@ -2,7 +2,7 @@
   "season": "2026-27",
   "season_start": "2026-09-01",
   "tracking_end": "2027-07-31",
-  "updated_at": "2026-12-16T00:05:27+08:00",
+  "updated_at": "2026-12-16T15:40:59+08:00",
   "source": "https://asia.pokemon-card.com/tw/mypage/ranking/",
   "groups": {
     "Master": [
@@ -1216,14 +1216,6 @@
       },
       {
         "rank": 150,
-        "name": "Ming",
-        "player_id": "tw90996252",
-        "region": "宜蘭縣",
-        "points": 42,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw90996252/"
-      },
-      {
-        "rank": 150,
         "name": "NewFlavors",
         "player_id": "tw17203659",
         "region": "臺北市",
@@ -1237,6 +1229,14 @@
         "region": "桃園市",
         "points": 42,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw62315993/"
+      },
+      {
+        "rank": 150,
+        "name": "ShiMing",
+        "player_id": "tw90996252",
+        "region": "宜蘭縣",
+        "points": 42,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw90996252/"
       },
       {
         "rank": 150,
