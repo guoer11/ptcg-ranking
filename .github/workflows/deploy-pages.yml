@@ -108,6 +108,7 @@ jobs:
           node tests/desktop-event-name.test.cjs
           node tests/official-account-status.test.cjs
           node tests/wcs-2027-lookup.test.cjs
+          node tests/wcs-mobile-badge.test.cjs
           node tests/pairing-scout-safety.test.cjs
           node --check deck-settings-ui.js
           node tests/deck-rename.test.cjs

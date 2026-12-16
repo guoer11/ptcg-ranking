@@ -23,3 +23,12 @@
   #rankingContainer .wcs2027-independent-icon img {width:21px;height:21px}
   #rankingContainer .player-name-line .wcs-player-icon {flex:0 0 22px;width:22px;height:25px}
 }
+
+/* Mobile only: attach the independent 2027 icon to a measured text line. */
+@media (max-width:760px) {
+  #rankingContainer .wcs2027-mobile-inline {
+    display:inline-flex;align-items:center;vertical-align:middle;
+    margin:0 0 0 4px;line-height:1;white-space:nowrap;
+  }
+  #rankingContainer .wcs2027-mobile-inline img {width:21px;height:21px}
+}
