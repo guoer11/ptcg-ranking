@@ -262,7 +262,7 @@
   }
   #rankingContainer .wcs2026-copy-fallback::before {content:"WCS";font-size:9px;font-weight:700}
   #rankingContainer td.wcs2026-mobile-fallback .player-badge-row {display:flex;}
-  #rankingContainer td.wcs2026-mobile-fallback .player-badge-row > .player-badge-wcs {display:inline-flex}
+  #rankingContainer td.wcs2026-mobile-fallback .player-badge-row > .player-badge-wcs {display:inline-flex !important}
   #rankingContainer td.wcs2026-mobile-fallback .player-name-line .wcs-player-icon,
   #rankingContainer td.wcs2026-mobile-fallback .player-id-line > .wcs-id-icon {display:none;}
   #rankingContainer .player-badge-row:has(> .wcs2026-source-hidden:only-child) {display:none}
