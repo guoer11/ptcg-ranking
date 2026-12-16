@@ -12,3 +12,13 @@
 /* Keep the legacy badge when no season icon is available above. */
 #rankingContainer td:has(.player-name-line .wcs-player-icon) .player-badge-row .player-badge-wcs,
 #rankingContainer td:has(.player-name-line .wcs-player-icon) .player-badge-row:has(> .player-badge-wcs:only-child) {display:none}
+
+@media (max-width:760px) {
+  #rankingContainer .player-name-line { flex-wrap:wrap; gap:4px 7px; }
+  #rankingContainer .player-name-line > .player-name {
+    flex:0 0 100%;
+    white-space:normal;
+    word-break:normal;
+    overflow-wrap:anywhere;
+  }
+}
