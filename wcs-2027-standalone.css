@@ -7,18 +7,19 @@
 .wcs2027-independent-detail small{color:#526575;font-size:11px}
 @media(max-width:620px){.wcs2027-independent-icon img{width:24px;height:24px}.wcs2027-independent-detail{padding:10px;font-size:12px}}
 
-#rankingContainer .player-name-line > .wcs2027-independent-icon {margin:0}
+#rankingContainer .player-badge-row > .wcs2027-independent-icon {margin:0}
 #rankingContainer .player-name-line > .player-name {min-width:0;overflow-wrap:anywhere}
 /* Keep the legacy badge when no season icon is available above. */
 #rankingContainer td:has(.player-name-line .wcs-player-icon) .player-badge-row .player-badge-wcs,
 #rankingContainer td:has(.player-name-line .wcs-player-icon) .player-badge-row:has(> .player-badge-wcs:only-child) {display:none}
 
+#rankingContainer .player-name-line { flex-wrap:wrap; row-gap:3px; }
+#rankingContainer .player-name-line > .player-name {
+  flex:0 1 auto; max-width:100%; white-space:normal; word-break:normal;
+}
+#rankingContainer td > .wcs2027-independent-icon {display:flex;width:fit-content;margin:4px 0 0}
+#rankingContainer .player-badge-row {flex-wrap:wrap;align-items:center}
 @media (max-width:760px) {
-  #rankingContainer .player-name-line { flex-wrap:wrap; gap:4px 7px; }
-  #rankingContainer .player-name-line > .player-name {
-    flex:0 0 100%;
-    white-space:normal;
-    word-break:normal;
-    overflow-wrap:anywhere;
-  }
+  #rankingContainer .wcs2027-independent-icon img {width:21px;height:21px}
+  #rankingContainer .player-name-line .wcs-player-icon {flex:0 0 22px;width:22px;height:25px}
 }

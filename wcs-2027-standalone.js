@@ -50,17 +50,11 @@
         existing?.remove();
         return;
       }
-      const line = cell.querySelector('.player-name-line');
-      if (line) {
-        if (existing?.parentElement !== line) line.append(existing || badge());
-        return;
+      // The badge row may arrive later or be rebuilt after attention changes.
+      const target = cell.querySelector(':scope > .player-badge-row') || cell;
+      if (!existing || existing.parentElement !== target || target.lastElementChild !== existing) {
+        target.append(existing || badge());
       }
-      if (existing) return;
-      // Place outside .player-badge-row so the original badge script cannot overwrite it.
-      const anchor = cell.querySelector('.player-id-line') || cell.querySelector('.row-id')?.parentElement || cell;
-      const mark = badge();
-      if (anchor === cell) cell.append(mark);
-      else anchor.insertAdjacentElement('afterend', mark);
     });
   }
 
