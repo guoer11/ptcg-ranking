@@ -441,6 +441,13 @@ function calculatedPointsHtml(events, officialPoints) {
     </section>`;
 }
 
+function eventNameDivision(name) {
+  const raw = String(name || '').trim();
+  const zh = raw.match(/[（(]\s*(孩童組|少年組|大師組)\s*[）)]\s*$/);
+  if (zh) return zh[1];
+  const en = raw.match(/\b(Junior|Senior|Master)\s+Division\b/i);
+  return en ? ({junior:'孩童組',senior:'少年組',master:'大師組'})[en[1].toLowerCase()] : '';
+}
 function compactEventName(name) {
   const raw = String(name || '').trim();
   if (!raw) return '—';
@@ -448,7 +455,9 @@ function compactEventName(name) {
   if (seasonMatch) {
     const labels = { great: '超級球季賽', ultra: '高級球季賽', premier: '紀念球賽', master: '大師球賽' };
     const label = labels[seasonMatch[1].toLowerCase()] || raw;
-    return seasonMatch[2] ? `${label} ${seasonMatch[2]}` : label;
+    const group = eventNameDivision(raw);
+    const title = seasonMatch[2] ? `${label} ${seasonMatch[2]}` : label;
+    return title + (group ? `(${group})` : '');
   }
   return raw
     .replace(/^2026-27\s+Taiwan\s+/i, '')
@@ -478,12 +487,12 @@ function desktopEventName(value) {
     .replace(/\s+/g, ' ').trim();
 }
 
-// 桌機賽事表：組別獨立成第二行，不影響手機卡片。
+// 桌機賽事表：賽事與組別接續顯示，僅在欄寬不足時自然換行。
 function desktopEventNameHtml(value) {
   const text = desktopEventName(value);
   const group = text.match(/^(.*?)\s*[（(]\s*(孩童組|少年組|大師組)\s*[）)]\s*$/);
   if (!group) return esc(text || '—');
-  return `<span class="event-name-main">${esc(group[1].trim())}</span><span class="event-name-group">(${esc(group[2])})</span>`;
+  return `${esc(group[1].trim())}<span class="event-name-group">(${esc(group[2])})</span>`;
 }
 
 function eventsHtml(data) {
