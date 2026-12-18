@@ -2,7 +2,7 @@
   "season": "2026-27",
   "season_start": "2026-09-01",
   "tracking_end": "2027-07-31",
-  "updated_at": "2026-12-18T00:05:26+08:00",
+  "updated_at": "2026-12-19T00:05:37+08:00",
   "source": "https://asia.pokemon-card.com/tw/mypage/ranking/",
   "groups": {
     "Master": [
@@ -34498,6 +34498,14 @@
       },
       {
         "rank": 273,
+        "name": "********************",
+        "player_id": "tw13742663",
+        "region": "臺中市",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw13742663/"
+      },
+      {
+        "rank": 273,
         "name": "-_-",
         "player_id": "tw76139736",
         "region": "桃園市",
@@ -34519,6 +34527,14 @@
         "region": "新竹市",
         "points": 0,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw06633673/"
+      },
+      {
+        "rank": 273,
+        "name": "123456789",
+        "player_id": "tw69404327",
+        "region": "臺中市",
+        "points": 0,
+        "player_url": "https://asia.pokemon-card.com/tw/users/tw69404327/"
       },
       {
         "rank": 273,
@@ -34559,14 +34575,6 @@
         "region": "新北市",
         "points": 0,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw84049011/"
-      },
-      {
-        "rank": 273,
-        "name": "123456789",
-        "player_id": "tw69404327",
-        "region": "臺中市",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw69404327/"
       },
       {
         "rank": 273,
@@ -36751,14 +36759,6 @@
         "region": "臺北市",
         "points": 0,
         "player_url": "https://asia.pokemon-card.com/tw/users/tw03698623/"
-      },
-      {
-        "rank": 273,
-        "name": "Mcqueen",
-        "player_id": "tw13742663",
-        "region": "臺中市",
-        "points": 0,
-        "player_url": "https://asia.pokemon-card.com/tw/users/tw13742663/"
       },
       {
         "rank": 273,
