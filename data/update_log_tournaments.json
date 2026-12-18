@@ -2,6 +2,16 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "tournaments-2026-12-18T17:08:00+08:00",
+      "type": "tournaments",
+      "title": "賽事資訊更新",
+      "updated_at": "2026-12-18T17:08:00+08:00",
+      "summary": "例行檢查完成；賽事可見內容無變動",
+      "details": [],
+      "notified": false,
+      "trigger_source": "主排程（Supabase）"
+    },
+    {
       "id": "tournaments-2026-12-18T12:08:14+08:00",
       "type": "tournaments",
       "title": "賽事資訊更新",
@@ -39,18 +49,6 @@
       "summary": "例行檢查完成；賽事可見內容無變動",
       "details": [],
       "notified": false,
-      "trigger_source": "GitHub 備援排程"
-    },
-    {
-      "id": "tournaments-2026-12-17T19:01:49+08:00",
-      "type": "tournaments",
-      "title": "賽事資訊更新",
-      "updated_at": "2026-12-17T19:01:49+08:00",
-      "summary": "新增成績 1 場",
-      "details": [
-        "新增官方成績｜#71938｜2026-12-13｜楊梅-說書人桌遊舖｜桃園市｜8 筆"
-      ],
-      "notified": true,
       "trigger_source": "GitHub 備援排程"
     }
   ]
