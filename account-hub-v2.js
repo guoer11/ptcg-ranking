@@ -240,7 +240,7 @@
   function ensureDeckSettingsScript() {
     if ([...document.scripts].some(script => script.src.includes('deck-settings-ui.js'))) return;
     const script = document.createElement('script');
-    script.src = 'deck-settings-ui.js?v=3.4.0';
+    script.src = 'deck-settings-ui.js?v=3.6.9';
     script.defer = true;
     document.body.appendChild(script);
   }

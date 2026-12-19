@@ -113,6 +113,7 @@ jobs:
           node tests/pairing-round-sync.test.cjs
           node --check deck-settings-ui.js
           node tests/deck-rename.test.cjs
+          node tests/deck-catalog-guest.test.cjs
           node --check deck-distribution.js
           node tests/deck-distribution.test.cjs
           node --check official-decks.js

@@ -10,6 +10,8 @@
   let authBound = false;
   let busy = false;
   let admin = false;
+  let member = false;
+  let generation = 0;
   let editing = null;
 
   const $ = id => document.getElementById(id);
@@ -75,8 +77,8 @@
     busy = Boolean(next);
     const input = $('deckSettingsName');
     const add = $('deckSettingsAdd');
-    if (input) input.disabled = busy || !session || !admin;
-    if (add) add.disabled = busy || !session || !admin;
+    if (input) input.disabled = busy || !session || !member;
+    if (add) add.disabled = busy || !session || !member;
     document.querySelectorAll('[data-deck-settings-rule],[data-deck-settings-delete],[data-deck-settings-edit],[data-deck-settings-save],[data-deck-settings-cancel],#deckSettingsRenameName').forEach(button => {
       button.disabled = busy || !session || !admin;
     });
@@ -86,9 +88,9 @@
     const list = $('deckSettingsList');
     if (!list) return;
 
-    if (!session || !admin) {
-      list.innerHTML = session?'<div class="deck-settings-empty">牌組設定僅限管理者使用。</div>':'<div class="deck-settings-empty">請先到「個人資料」登入 Google 帳號。</div>';
-      setMessage(session?'僅管理者可管理共用牌組清單。':'登入後即可管理共用牌組清單。');
+    if (!session || !member) {
+      list.innerHTML = session?'<div class="deck-settings-empty">牌組清單僅限授權帳號使用。</div>':'<div class="deck-settings-empty">請先到「個人資料」登入 Google 帳號。</div>';
+      setMessage(session?'請向管理者申請授權。':'登入並取得授權後即可使用共用牌組清單。');
       setBusy(false);
       return;
     }
@@ -100,14 +102,14 @@
       return;
     }
 
-    list.innerHTML = catalog.map(item => Number(item.id)===editing?`
+    list.innerHTML = catalog.map(item => admin&&Number(item.id)===editing?`
       <div class="deck-settings-row deck-settings-row-editing">
         <input id="deckSettingsRenameName" class="search-input" maxlength="40" value="${escapeHtml(item.name)}" aria-label="修改牌組名稱" autocomplete="off">
         <div class="deck-settings-row-actions"><button type="button" data-deck-settings-save="${item.id}">儲存</button><button type="button" data-deck-settings-cancel>取消</button></div>
       </div>`:`
       <div class="deck-settings-row">
         <span>${escapeHtml(item.name)}</span>
-        <div class="deck-settings-row-actions"><button type="button" data-deck-settings-rule="${item.id}" aria-label="官方牌組辨識規則 ${escapeHtml(item.name)}">辨識規則</button><button type="button" data-deck-settings-edit="${item.id}" aria-label="修改 ${escapeHtml(item.name)}">修改</button><button type="button" data-deck-settings-delete="${item.id}" aria-label="刪除 ${escapeHtml(item.name)}">刪除</button></div>
+        ${admin?`<div class="deck-settings-row-actions"><button type="button" data-deck-settings-rule="${item.id}" aria-label="官方牌組辨識規則 ${escapeHtml(item.name)}">辨識規則</button><button type="button" data-deck-settings-edit="${item.id}" aria-label="修改 ${escapeHtml(item.name)}">修改</button><button type="button" data-deck-settings-delete="${item.id}" aria-label="刪除 ${escapeHtml(item.name)}">刪除</button></div>`:``}
       </div>`).join('');
 
     list.querySelectorAll('[data-deck-settings-rule]').forEach(button=>button.addEventListener('click',()=>{if(busy||!admin||!session)return;const item=catalog.find(x=>String(x.id)===button.dataset.deckSettingsRule);if(item)void window.PTCGOfficialDecks?.openRules(client,item);}));
@@ -118,23 +120,24 @@
     list.querySelector('[data-deck-settings-save]')?.addEventListener('click',renameDeck);
     list.querySelector('[data-deck-settings-cancel]')?.addEventListener('click',()=>{editing=null;render();});
     $('deckSettingsRenameName')?.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();void renameDeck();}else if(event.key==='Escape'){editing=null;render();}});
-    setMessage(`已建立 ${catalog.length} 個牌組選項。`, 'success');
+    setMessage(`共 ${catalog.length} 個牌組選項。${admin?'':'可新增共用牌組；修改、刪除與辨識規則由管理者處理。'}`, 'success');
     setBusy(false);
   }
 
   async function loadCatalog() {
-    if (!client || !session || !admin) {
+    if (!client || !session || !member) {
       catalog = [];
       render();
       return;
     }
     setMessage('正在讀取牌組清單…');
-    const { data, error } = await client
-      .from('pairing_deck_catalog')
-      .select('id,name,sort_order')
-      .eq('user_id',session.user.id)
+    const ticket=generation,uid=session.user.id;
+    let query=client.from('pairing_deck_catalog').select('id,name,sort_order');
+    if(admin)query=query.eq('user_id',uid);
+    const { data, error } = await query
       .order('sort_order', { ascending: true })
       .order('id', { ascending: true });
+    if(ticket!==generation||session?.user?.id!==uid||!member)return;
     if (error) throw error;
     catalog = data || [];
     render();
@@ -161,11 +164,11 @@
   }
 
   async function addDeck() {
-    if (busy || !admin) return;
+    if (busy || !member) return;
     const input = $('deckSettingsName');
     const name = String(input?.value || '').trim();
     if (!session) return setMessage('請先登入 Google 帳號。', 'error');
-    if (!name) return setMessage('請輸入牌組名稱。', 'error');
+    if (!name || Array.from(name).length>40) return setMessage('請輸入 1 至 40 字的牌組名稱。', 'error');
     if (catalog.some(item => item.name.toLowerCase() === name.toLowerCase())) {
       return setMessage('這個牌組名稱已經存在。', 'error');
     }
@@ -179,7 +182,7 @@
     });
     if (error) {
       setBusy(false);
-      return setMessage(`新增失敗：${error.message}`, 'error');
+      return setMessage(error.code==='23505'?'這個牌組名稱已經存在。':`新增失敗：${error.message}`, 'error');
     }
 
     if (input) input.value = '';
@@ -209,14 +212,22 @@
 
   async function refreshSession() {
     if (!client || !ensureCard()) return;
-    const { data } = await client.auth.getSession();
-    session = data?.session || null;
-    admin=false;editing=null;
-    setBusy(false);
+    const ticket=++generation;
+    session=null;admin=false;member=false;editing=null;catalog=[];render();
     try {
-      if(session){const access=await client.rpc('pairing_access_role');if(access.error)throw access.error;admin=access.data==='admin';}
+      const { data } = await client.auth.getSession();
+      if(ticket!==generation)return;
+      session = data?.session || null;
+      if(session){
+        const access=await client.rpc('pairing_access_role');
+        if(ticket!==generation)return;
+        if(access.error)throw access.error;
+        admin=access.data==='admin';member=admin||access.data==='guest';
+      }
       await loadCatalog();
     } catch (error) {
+      if(ticket!==generation)return;
+      admin=false;member=false;
       console.warn('牌組設定讀取失敗', error);
       catalog = [];
       render();
@@ -251,6 +262,7 @@
   document.addEventListener('account-deck-view-ready', () => init());
   document.addEventListener('account-hub-ready', () => init());
   document.addEventListener('deck-settings-opened', () => init());
+  document.addEventListener('pairing:role-changed',()=>{if(client&&!document.querySelector('[data-account-view="deck"]')?.hidden)void refreshSession();});
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
 })();

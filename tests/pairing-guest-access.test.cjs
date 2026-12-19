@@ -25,7 +25,7 @@ vm.runInContext("sendLine=async()=>{recordLine();return {sent:true}};sendWebPush
   assert.match(read('supabase/functions/ptcg-pairing-archive/index.ts'),/const member=await requireMember\(req\)/);
   assert.match(read('supabase/functions/ptcg-line/index.ts'),/is_pairing_authorized/);
   assert.match(read('pairing-guest-admin.js'),/pairing_guest_grants/);
-  assert.match(read('index.html'),/pairing-guest-admin\.js\?v=3\.6\.2/);
+  const release=read('site-version.js').match(/const SITE_VERSION = 'v([^']+)'/)[1];assert(read('index.html').includes('pairing-guest-admin.js?v='+release));
   const events={}, rows=[{},{}].map(()=>({style:{removeProperty(){},setProperty(){}}}));
   const views=['home','line','grants'].map(accountView=>({dataset:{accountView},hidden:accountView!=='home'}));
   const modal={querySelectorAll:()=>views,querySelector:()=>null};

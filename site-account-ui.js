@@ -243,6 +243,6 @@ function siteAccountInit() {
 
 siteAccountLoadScript('push-ui.js?v=0.18.0-r2', 'initPushUI');
 siteAccountLoadScript('line-ui.js?v=0.13.1-r1', 'initLineUI');
-siteAccountLoadScript('account-hub-v2.js?v=3.5.10', '');
+siteAccountLoadScript('account-hub-v2.js?v=3.6.9', '');
 siteAccountLoadScript('family-owner-ui.js?v=3.5.10', '');
 document.addEventListener('DOMContentLoaded', siteAccountInit);
