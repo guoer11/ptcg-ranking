@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const j=fs.readFileSync('deck-settings-ui.js','utf8'),g=fs.readFileSync('pairing-guest-admin.js','utf8');
 new vm.Script(j);new vm.Script(g);
-const nodes=new Map(),node=id=>{if(!nodes.has(id))nodes.set(id,{value:'',disabled:false,innerHTML:'',textContent:'',querySelectorAll:()=>[],querySelector:()=>null});return nodes.get(id);};
+const nodes=new Map(),node=id=>{if(!nodes.has(id))nodes.set(id,{value:'',disabled:false,innerHTML:'',textContent:'',querySelectorAll:()=>[],querySelector:()=>null,addEventListener(){}});return nodes.get(id);};
 let calls=[],scoped=false;
 const q={select(){return q},eq(){scoped=true;return q},order(){return q},then(resolve){return Promise.resolve({data:[{id:1,name:'原牌組',sort_order:0}],error:null}).then(resolve)},insert:async row=>{calls.push(row);return {error:null}}};
 const ctx=vm.createContext({$:node,session:{user:{id:'guest'}},member:true,admin:false,busy:false,editing:null,catalog:[],generation:0,client:{from:()=>q},escapeHtml:s=>s,document:{querySelectorAll:()=>[],dispatchEvent(){}},CustomEvent:class{},console});
