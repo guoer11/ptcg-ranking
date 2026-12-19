@@ -185,7 +185,7 @@ function rememberCurrentPairingEvent(watch){
   const key=currentEventKey();
   if(!key||!pairingAuthorized||!watch?.active||watch.user_id!==pairingSession?.user?.id)return;
   try{
-    const parsed=normalizeRoundUrl(watch.source_url);
+    const parsed=pairingRestoredRound(watch,null,null);
     if(String(parsed.tid)!==String(watch.tid))return;
     const value={tid:String(watch.tid),url:parsed.url,round:parsed.round,player_id:watch.player_id,player_ids:watch.player_ids||[watch.player_id]};
     currentEventMemory={key,value};
@@ -201,7 +201,24 @@ function renderCurrentEventControls(){
   const row=document.getElementById('pairingCurrentEventActions');
   if(row)row.hidden=!readCurrentPairingEvent();
 }
-function syncPairingWatchForm(watch) {
+// A running watch retains its original source_url even after a newer round is queried.
+function pairingRestoredRound(watch, saved, requested) {
+  const base=normalizeRoundUrl(watch.source_url);
+  if(requested && String(requested.tid)===base.tid) return normalizeRoundUrl(base.url,requested.round);
+  const savedRound=saved?.tid===base.tid?Number(saved.round):0;
+  const current=Number(watch.current_round);
+  return normalizeRoundUrl(base.url,Math.max(base.round,Number.isInteger(savedRound)&&savedRound>0?savedRound:0,Number.isInteger(current)&&current>0?current:0));
+}
+function pairingFormContextKey(){
+  try{const p=normalizeRoundUrl(sourceInput()?.value,Number(roundInput()?.value||1));return p.tid+':'+p.round;}catch{return '';}
+}
+function applyPairingRoundContext(parsed){
+  const previous=pairingFormContextKey();
+  if(sourceInput())sourceInput().value=parsed.url;
+  if(roundInput())roundInput().value=String(parsed.round);
+  if(previous!==parsed.tid+':'+parsed.round)document.dispatchEvent(new CustomEvent('pairing:round-context-changed',{detail:parsed}));
+}
+function syncPairingWatchForm(watch, requested=null) {
   const userId = pairingSession?.user?.id;
   if (!pairingAuthorized || !userId) return;
   if (watch && watch.user_id !== userId) return;
@@ -232,19 +249,19 @@ function syncPairingWatchForm(watch) {
   if (pairingFormEdited) return;
 
   try {
-    let parsed = normalizeRoundUrl(watch.source_url);
+    let savedUrl=null;
     try {
       const saved = JSON.parse(localStorage.getItem(pairingWatchFormKey()) || 'null');
       if (saved?.watch_id === watch.id && saved?.tid === String(watch.tid) && saved?.player_id === watch.player_id) {
-        const savedUrl = normalizeRoundUrl(saved.url, saved.round);
-        if (savedUrl.tid === String(watch.tid)) parsed = savedUrl;
+        const candidate=normalizeRoundUrl(saved.url,saved.round);
+        if(candidate.tid===String(watch.tid))savedUrl=candidate;
       }
     } catch (_) { /* Fall back to the active watch's backend URL. */ }
-
-    if (sourceInput()) sourceInput().value = parsed.url;
+    const parsed=pairingRestoredRound(watch,savedUrl,requested);
+    applyPairingRoundContext(parsed);
     if (playerInput()) playerInput().value = watch.player_id;
     restoreExtraPlayers(watch.player_ids||[watch.player_id]);
-    if (roundInput()) roundInput().value = String(parsed.round);
+    rememberCurrentPairingEvent({...watch,source_url:parsed.url,current_round:parsed.round});
     savePairingWatchForm();
   } catch (error) {
     console.warn('監控網址還原失敗', error);
@@ -553,7 +570,7 @@ async function handleStartWatch() {
     const data = await authorizedWatchRequest('start', { url: parsed.url, player_id: playerId, player_ids:[playerId] });
     clearSavedPairingWatchForm();
     pairingFormEdited = false;
-    syncPairingWatchForm(data.watch);
+    syncPairingWatchForm(data.watch,parsed);
     renderWatchStatus(data.watch);
     document.dispatchEvent(new CustomEvent('pairing:tracking-started', {
       detail: { watch: data.watch, parsed, playerId, pairing: pairingData }
@@ -763,7 +780,7 @@ async function handleMultiWatch(){
     }
     renderMultiCards(lookup.batch,lookup.cards);
     const started=await authorizedWatchRequest('start-multi',payload);
-    clearSavedPairingWatchForm();pairingFormEdited=false;syncPairingWatchForm(started.watch);renderWatchStatus(started.watch);
+    clearSavedPairingWatchForm();pairingFormEdited=false;syncPairingWatchForm(started.watch,parsed);renderWatchStatus(started.watch);
     document.dispatchEvent(new CustomEvent('pairing:tracking-started',{detail:{watch:started.watch,parsed,playerId:ids[0],playerIds:ids,pairing:first}}));
     if(rank.batch?.is_interim)renderMultiCards(rank.batch,rank.cards,'interim');
     setPairingMessage('已開始追蹤 '+ids.length+' 位玩家；每輪合併 LINE、網站推播與家庭通知。','success');

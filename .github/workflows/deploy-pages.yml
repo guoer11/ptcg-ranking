@@ -110,6 +110,7 @@ jobs:
           node tests/wcs-2027-lookup.test.cjs
           node tests/wcs-mobile-badge.test.cjs
           node tests/pairing-scout-safety.test.cjs
+          node tests/pairing-round-sync.test.cjs
           node --check deck-settings-ui.js
           node tests/deck-rename.test.cjs
           node --check deck-distribution.js

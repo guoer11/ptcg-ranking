@@ -161,17 +161,17 @@
 
   <footer class="footer"><div class="wrap">非官方網站。本頁僅協助整理公開配對資訊，Pokémon 相關商標屬原權利人所有。</div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="site-version.js?v=3.6.7" defer></script>
+  <script src="site-version.js?v=3.6.8" defer></script>
   <script src="site-nav-viewport.js?v=3.5.5" defer></script>
   <script src="official-decks.js?v=3.5.2-r2" defer></script>
   <script src="pairing-guest-admin.js?v=3.6.2" defer></script>
   <script src="pairing-auth-stability.js?v=3.6.0" defer></script>
-  <script src="pairing-3.0.0.js?v=3.6.0" defer></script>
+  <script src="pairing-3.0.0.js?v=3.6.8" defer></script>
   <script src="pairing-odds-engine.js?v=1.11.0-r1" defer></script>
   <script src="pairing-odds.js?v=2.10.1-r2" defer></script>
   <script id="ptcgPlayerBadgesJs" src="player-badges-2.18.1.js" defer></script>
   <script src="deck-distribution.js?v=3.5.3" defer></script>
-  <script src="pairing-deck-scout.js?v=3.2.0" defer></script>
+  <script src="pairing-deck-scout.js?v=3.6.8" defer></script>
   <script id="ptcgPairingV222R4" src="pairing-v222-r4.js?v=2.7.0-r2" defer></script>
   <script src="pairing-history.js?v=3.2.0" defer></script>
   <script src="pairing-match-archive.js?v=3.0.0-top8" defer></script>
@@ -229,7 +229,7 @@
           const existing = (await authorizedWatchRequest('status')).watch;
           if (existing?.active && existing.tid === parsed.tid
               && existing.player_id === playerId) {
-            syncPairingWatchForm(existing);
+            syncPairingWatchForm(existing,parsed);
             renderWatchStatus(existing);
             await renderFinalRank(finalState.ranking);
             setPairingMessage(`已顯示 Round ${finalState.ranking.round || parsed.round} 暫定排名。原本每 5 秒追蹤繼續運作，不會重發之前 Round 的通知；正式成績仍待官方公布。`, 'success');
@@ -239,7 +239,7 @@
         const started = await authorizedWatchRequest('start', { url: parsed.url, player_id: playerId, player_ids:[playerId] });
         clearSavedPairingWatchForm();
         pairingFormEdited = false;
-        syncPairingWatchForm(started.watch);
+        syncPairingWatchForm(started.watch,parsed);
         renderWatchStatus(started.watch);
         document.dispatchEvent(new CustomEvent('pairing:tracking-started', {
           detail: { watch: started.watch, parsed, playerId, pairing: pairingData }
@@ -374,6 +374,7 @@
       });
       document.addEventListener('pairing:match-rendered', () => scheduleFirstTable(false));
       document.addEventListener('pairing:tracking-started', () => scheduleFirstTable(true));
+      document.addEventListener('pairing:round-context-changed', () => scheduleFirstTable(true));
       setTimeout(() => scheduleFirstTable(true), 700);
     });
   </script>

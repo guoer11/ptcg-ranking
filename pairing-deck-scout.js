@@ -711,6 +711,7 @@
     }
   });
   document.addEventListener('pairing:match-rendered', event => decorateMainPairing(event.detail));
+  document.addEventListener('pairing:round-context-changed', invalidateScoutContext);
   document.addEventListener('pairing:tracking-started', () => {
     if (currentContext && !isCurrentScout(currentContext.data)) invalidateScoutContext();
   });
