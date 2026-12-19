@@ -22,5 +22,7 @@ assert.equal(input.value,'');assert.deepEqual(extras,[],'guest does not inherit 
 vm.runInContext("globalThis.pairingGuestDefaultPlayerId='tw12345678';resetDefaultTrackingPlayers()",ctx);assert.equal(input.value,'tw12345678');assert.deepEqual(extras,[]);
 assert.match(source,/function initPairingPage\(\)[\s\S]*?resetDefaultTrackingPlayers\(\)/);
 assert.match(source,/if \(reopened && !data\.watch\?\.active && !readCurrentPairingEvent\(\)\) \{[\s\S]*?resetDefaultTrackingPlayers\(\)/);
-assert.match(fs.readFileSync('pairing.html','utf8'),/src="pairing-3\.0\.0\.js\?v=3\.6\.0"/);
+const version=fs.readFileSync('site-version.js','utf8').match(/const SITE_VERSION = 'v([^']+)'/)[1];
+const html=fs.readFileSync('pairing.html','utf8');
+assert(html.includes('src="pairing-3.0.0.js?v='+version+'"'),'pairing script cache version matches site release');
 console.log('PASS: two default players, saved active watches preserved, manual selection retained');
