@@ -22,9 +22,9 @@ def build_knockout(payload, official, preliminary, existing):
         raise ValueError("Invalid event ID or TID")
     event = next((x for x in official["events"] if str(x["event_id"]) == event_id), None)
     source = preliminary.get("events", {}).get(event_id)
-    if not event or event.get("group") != "Junior" or event.get("league") != "Ultra":
-        raise ValueError("Not a registered Junior Ultra event")
-    if not source or source.get("tid") != tid or source.get("date") != event.get("date"):
+    if not event or event.get("group") not in ("Junior", "Senior") or event.get("league") != "Ultra":
+        raise ValueError("Not a registered Junior/Senior Ultra event")
+    if not source or source.get("tid") != tid or source.get("date") != event.get("date") or source.get("group", "Junior") != event.get("group") or source.get("league", "Ultra") != "Ultra":
         raise ValueError("Preliminary standings are not linked to this official event")
     if len(source.get("standings") or []) < 9:
         raise ValueError("Missing complete preliminary standings")
@@ -55,7 +55,7 @@ def build_knockout(payload, official, preliminary, existing):
     if not source_url.startswith("https://tcg.sfc-jpn.jp/tourround.asp?tid=" + tid + "&"):
         raise ValueError("Unverified official ranking URL")
     row = {
-        "event_id": event_id, "date": event["date"], "league": "Ultra", "group": "Junior",
+        "event_id": event_id, "date": event["date"], "league": "Ultra", "group": event["group"],
         "source_type": "owner_entered_knockout", "source_url": source_url,
         "verification": "Authorized owner-entered final Top 8 placements; validated against the archived official preliminary Top 8. Pokémon Asia official results take priority.",
         "results": sorted(results, key=lambda r: (r["final_rank"], r["preliminary_rank"]))

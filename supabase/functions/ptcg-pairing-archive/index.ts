@@ -409,7 +409,11 @@ function cleanWinners(raw:any):BracketWinners {
   for(const k of BRACKET_KEYS){const id=String(raw[k]||"").trim().toLowerCase();if(id&&!/^tw[0-9]{6,12}$/.test(id))throw new Error("勝者 ID 不符合格式");out[k]=id;}
   return out;
 }
-function isJuniorUltra(title:string){return /(UBL|高級球)/i.test(title)&&/(孩童|Junior)/i.test(title);}
+function ultraTop8Group(title:string):string{
+  if(!/(UBL|高級球|Ultra)/i.test(title)||/(大師組|Master)/i.test(title))return "";
+  const junior=/(孩童|Junior)/i.test(title),senior=/(少年|Senior)/i.test(title);
+  return junior===senior?"":junior?"Junior":"Senior";
+}
 function verifiedTop(final:any){
   const all=final?.standings;
   if(!Array.isArray(all)||all.length<9||Number(final.player_count)!==all.length||!["official_final","completed_last_round"].includes(String(final.source_status)))throw new Error("完整的預賽最終排名尚未封存");
@@ -467,7 +471,7 @@ async function liveKnockout(body:any,userId:string,readOnly=false){
     if(lock.data){
       try{
         const published=await publishedRounds(tid);
-        if(isJuniorUltra(String(published.title||""))){
+        if(ultraTop8Group(String(published.title||""))){
           const final=await saveFinal(tid,lock.data.expected_rounds==null?null:Number(lock.data.expected_rounds));
           if(final.available)await db.from("ptcg_match_archives").update({title:published.title,final_seen_at:now(),poll_until:addMinutes(45),updated_at:now()}).eq("tid",tid).is("final_seen_at",null);
         }
@@ -475,7 +479,7 @@ async function liveKnockout(body:any,userId:string,readOnly=false){
       state=await currentKnockout(tid);
     }
   }
-  if(!state.event?.final_seen_at||!isJuniorUltra(String(state.event.title||"")))return {ok:true,archive:null,tid};
+  if(!state.event?.final_seen_at||!ultraTop8Group(String(state.event.title||"")))return {ok:true,archive:null,tid};
   let top:any[];try{top=verifiedTop(state.final);}catch(_){return {ok:true,archive:null,tid};}
   const ids=top.map(p=>String(p.id).toLowerCase());
   const [names,decks]=await Promise.all([
@@ -507,10 +511,14 @@ async function writeKnockout(tid:string,eventId:string,podium:any,existing:any){
   return r.data;
 }
 async function mappedTop8Event(tid:string){
+  const {data:event,error}=await db.from("ptcg_match_archives").select("title").eq("tid",tid).maybeSingle();
+  if(error)throw error;
+  const group=ultraTop8Group(String(event?.title||""));
+  if(!group)return "";
   const [sources,tournaments]=await Promise.all([publicGitJson("data/preliminary_sources.json"),publicGitJson("data/tournaments.json")]);
-  const linked=(sources.sources||[]).find((x:any)=>String(x.tid)===tid&&x.league==="Ultra"&&x.group==="Junior");
+  const linked=(sources.sources||[]).find((x:any)=>String(x.tid)===tid&&x.league==="Ultra"&&x.group===group);
   if(!linked)return "";
-  const official=(tournaments.events||[]).some((x:any)=>String(x.event_id)===String(linked.event_id)&&x.league==="Ultra"&&x.group==="Junior");
+  const official=(tournaments.events||[]).some((x:any)=>String(x.event_id)===String(linked.event_id)&&x.league==="Ultra"&&x.group===group);
   return official?String(linked.event_id):"";
 }
 async function syncReadyTop8(tid:string){
@@ -549,7 +557,7 @@ async function saveKnockoutBracket(body:any,userId:string) {
   const admin=await memberEvent(userId,tid);
   const incoming=cleanWinners(body.winners),base=body.base_winners?cleanWinners(body.base_winners):null;
   const state=await currentKnockout(tid);
-  if(!state.event?.final_seen_at||!isJuniorUltra(String(state.event.title||"")))throw new Error("這場尚未確認高級球孩童組的預賽最終排名");
+  if(!state.event?.final_seen_at||!ultraTop8Group(String(state.event.title||"")))throw new Error("這場尚未確認高級球孩童／少年組的預賽最終排名");
   const top=verifiedTop(state.final);
   if(invalidWinners(top,incoming).length)throw new Error("勝者與前一輪對戰結果不相符");
   for(let attempt=0;attempt<5;attempt++){
@@ -605,7 +613,7 @@ async function saveKnockout(body:any) {
   if(chosen.some(id=>!/^tw[0-9]{6,12}$/.test(id))||new Set(chosen).size!==4)
     throw new Error("冠軍、亞軍、兩位四強必須是四位不同的選手");
   const archive=await db.from("ptcg_match_archives")
-    .select("tid,status,final_seen_at").eq("tid",tid).maybeSingle();
+    .select("tid,title,status,final_seen_at").eq("tid",tid).maybeSingle();
   if(archive.error)throw archive.error;
   if(!archive.data?.final_seen_at||archive.data.status!=="completed")
     throw new Error("這場還沒完成最終排名封存");
@@ -622,11 +630,13 @@ async function saveKnockout(body:any) {
   const [sources,tournaments]=await Promise.all([
     publicGitJson("data/preliminary_sources.json"),publicGitJson("data/tournaments.json")
   ]);
+  const group=ultraTop8Group(String(archive.data?.title||""));
+  if(!group)throw new Error("僅支援高級球孩童與少年組 TOP8");
   const source=(sources.sources||[]).find((x:any)=>
     String(x.event_id)===eventId&&String(x.tid)===tid
-    &&x.league==="Ultra"&&x.group==="Junior");
+    &&x.league==="Ultra"&&x.group===group);
   const official=(tournaments.events||[]).find((x:any)=>String(x.event_id)===eventId
-    &&x.league==="Ultra"&&x.group==="Junior");
+    &&x.league==="Ultra"&&x.group===group);
   if(!source||!official)throw new Error("這場尚未完成高級球試算來源對應，稍後再儲存");
   const results=top.map((p:any)=>{
     const id=String(p.id).toLowerCase();

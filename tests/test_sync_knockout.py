@@ -32,6 +32,15 @@ class KnockoutTests(unittest.TestCase):
                 if change=="wrong_prelim":p["results"][0]["preliminary_rank"]=2
                 if change=="missing_semi":p["results"][3]["final_rank"]=5
                 with self.assertRaises(ValueError):mod.build_knockout(p,o,a,e)
+    def test_senior_group_kept_and_mismatch_rejected(self):
+        p,o,a,e=data()
+        o["events"][0]["group"]="Senior"
+        with self.assertRaises(ValueError):mod.build_knockout(p,o,a,e)
+        a["events"]["66990"]["group"]="Senior"
+        new,changed=mod.build_knockout(p,o,a,e)
+        self.assertTrue(changed)
+        self.assertEqual(new["events"]["66990"]["group"],"Senior")
+        self.assertEqual(sum(x["points"] for x in new["events"]["66990"]["results"]),375)
     def test_unmatched_group_rejected(self):
         p,o,a,e=data()
         o["events"][0]["group"]="Master"

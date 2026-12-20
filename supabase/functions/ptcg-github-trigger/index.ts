@@ -46,8 +46,13 @@ async function githubPublicData(path: string): Promise<any> {
   return JSON.parse(text);
 }
 // Only public TIDs leave the backend. Private users and scout data never do.
-type PreliminarySource = {event_id:string;tid:string;standings?:[string,number][];
+type PreliminarySource = {event_id:string;tid:string;group?:string;standings?:[string,number][];
   source_url?:string;source_status?:string;expected_rounds?:number};
+function ultraTop8Group(title:string):string{
+  if(!/(UBL|高級球|Ultra)/i.test(title)||/(大師組|Master)/i.test(title))return "";
+  const junior=/(孩童|Junior)/i.test(title),senior=/(少年|Senior)/i.test(title);
+  return junior===senior?"":junior?"Junior":"Senior";
+}
 async function discoverFinishedEvents(): Promise<PreliminarySource[]> {
   const {data: watches, error} = await service.from("pairing_watches")
     .select("tid,player_id,source_url,last_checked_at,final_notified,final_result")
@@ -126,8 +131,7 @@ async function discoverFinishedEvents(): Promise<PreliminarySource[]> {
   if(archiveError)throw archiveError;
   const validArchives=(archives||[]).filter(a =>
     /^\d{1,12}$/.test(String(a.tid))
-    && /(孩童|Junior)/i.test(String(a.title))
-    && /(UBL|高級球|Ultra)/i.test(String(a.title))
+    && Boolean(ultraTop8Group(String(a.title)))
     && /20\d{2}\/\d{1,2}\/\d{1,2}/.test(String(a.title)));
   if(validArchives.length) {
     const tids=validArchives.map(a=>String(a.tid));
@@ -144,8 +148,10 @@ async function discoverFinishedEvents(): Promise<PreliminarySource[]> {
       const dateParts=String(archive.title).match(/(20\d{2})\/(\d{1,2})\/(\d{1,2})/);
       if(!dateParts)continue;
       const date=[dateParts[1],dateParts[2].padStart(2,"0"),dateParts[3].padStart(2,"0")].join("-");
+      const group=ultraTop8Group(String(archive.title));
+      if(!group)continue;
       const possible=allEvents.filter((e:any)=>
-        e.date===date && e.group==="Junior" && e.league==="Ultra"
+        e.date===date && e.group===group && e.league==="Ultra"
         && /^\d{1,12}$/.test(String(e.event_id||""))
         && !(Array.isArray(e.results)&&e.results.length)
         && !/waiting\s*list|waitlist|候補|備取/i.test(String(e.title||"")));
@@ -184,7 +190,7 @@ async function discoverFinishedEvents(): Promise<PreliminarySource[]> {
           && compact.every((item,i)=>String(prior.standings[i]?.player_id)===item[0]
             && Number(prior.standings[i]?.rank)===item[1]))continue;
       output.set(event_id,{
-        event_id,tid,source_url:url.toString(),source_status:raw.source_status,
+        event_id,tid,group,source_url:url.toString(),source_status:raw.source_status,
         ...(expected?{expected_rounds:expected}:{}),standings:compact
       });
     }

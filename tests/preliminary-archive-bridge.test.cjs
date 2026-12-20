@@ -7,7 +7,7 @@ const sync=fs.readFileSync('sync_preliminary.py','utf8');
 const ui=fs.readFileSync('preliminary-ui.js','utf8');
 assert.match(trigger,/ptcg_match_archive_finals/,'read permanent archived results');
 assert.match(trigger,/\.eq\("status","completed"\)/,'require completed archive');
-assert.match(trigger,/e\.date===date && e\.group==="Junior" && e\.league==="Ultra"/);
+assert.match(trigger,/e\.date===date && e\.group===group && e\.league==="Ultra"/);
 assert.match(trigger,/possible\.length!==1/,'never guess duplicate event dates');
 assert.match(trigger,/!\(Array\.isArray\(e\.results\)&&e\.results\.length\)/,'official event is highest priority');
 assert.match(trigger,/source_status:raw\.source_status/);

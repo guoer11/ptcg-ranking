@@ -100,6 +100,16 @@ class ArchivedStandingsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sync.verify_archived_standings(entry,{**official_event(),"group":"Master"},"5865462")
 
+    def test_senior_ultra_archive_requires_explicit_matching_group(self):
+        event = {**official_event(), "group": "Senior"}
+        entry = archive_source()
+        with self.assertRaises(ValueError):
+            sync.verify_archived_standings(entry, event, "5865462")
+        entry["group"] = "Senior"
+        self.assertEqual(len(sync.verify_archived_standings(entry, event, "5865462")),77)
+        with self.assertRaises(ValueError):
+            sync.verify_archived_standings(entry, official_event(), "5865462")
+
     def test_formal_final_url_supported(self):
         entry=archive_source(status="official_final")
         entry["source_url"]=sync.ranking_url("5865462")

@@ -133,8 +133,11 @@ def verify_archived_standings(entry, event, tid):
     raw = entry.get("standings")
     if raw is None:
         return None
-    if event.get("league") != "Ultra" or event.get("group") != "Junior":
-        raise ValueError("Archived auto-import is limited to Junior Ultra")
+    group = event.get("group")
+    if event.get("league") != "Ultra" or group not in ("Junior", "Senior"):
+        raise ValueError("Archived auto-import is limited to Junior/Senior Ultra")
+    if entry.get("group", "Junior") != group:
+        raise ValueError("Archived group does not match official event")
     if not isinstance(raw, list) or not 9 <= len(raw) <= 1024:
         raise ValueError("Archived standings participant count is invalid")
     status = entry.get("source_status")
@@ -218,7 +221,8 @@ def sync():
             if not re.fullmatch(r"\d{1,12}", event_id) or not re.fullmatch(r"\d{1,12}", tid):
                 parser.error("invalid automatic event ID or TID")
             event = events.get(event_id)
-            if (not event or event.get("group") != "Junior" or event.get("league") not in ("Ultra", "Premier")
+            if (not event or not ((event.get("group") == "Junior" and event.get("league") in ("Ultra", "Premier"))
+                    or (event.get("group") == "Senior" and event.get("league") == "Ultra" and entry.get("standings") is not None))
                     or "waiting list" in str(event.get("title", "")).lower()
                     or "候補" in str(event.get("title", ""))
                     or event.get("results")):
@@ -243,7 +247,7 @@ def sync():
                 }
             if not match:
                 config["sources"].append({"event_id": event_id, "tid": tid,
-                                         "league": event["league"], "group": "Junior",
+                                         "league": event["league"], "group": event["group"],
                                          "ranking_type": "preliminary" if event["league"] == "Ultra" else "final"})
                 added_sources = True
                 print(f"Auto-registered event {event_id} -> TID {tid}")
@@ -252,8 +256,8 @@ def sync():
         if not (args.event_id.isdigit() and re.fullmatch(r"\d{1,12}", args.tid)):
             parser.error("Invalid official event ID or TID")
         event = events.get(args.event_id)
-        if not event or event["league"] not in ("Ultra", "Premier") or event.get("group") != "Junior":
-            parser.error("Event must be a known official Junior Ultra/Premier competition")
+        if not event or not ((event.get("group") == "Junior" and event.get("league") in ("Ultra", "Premier")) or (event.get("group") == "Senior" and event.get("league") == "Ultra")):
+            parser.error("Event must be Junior Ultra/Premier or Senior Ultra")
         match = next((row for row in config["sources"] if row["event_id"] == args.event_id), None)
         if match:
             match["tid"] = args.tid
