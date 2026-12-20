@@ -231,6 +231,9 @@
     if (error) throw error;
   }
 
+  window.PTCGScoutSaving = () => saving > 0 || Boolean($('pairingScoutUnknownToggle')?.checked &&
+    Boolean($('pairingScoutPairDeckA')?.value) !== Boolean($('pairingScoutPairDeckB')?.value));
+
   async function savePairObservation(tid, round, table, playerA, playerB, deckA, deckB) {
     if (!deckA || !deckB) return;
     const { error } = await pairingClient.from('pairing_deck_pair_observations').upsert({

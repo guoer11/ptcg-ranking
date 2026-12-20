@@ -333,7 +333,7 @@
     if(changed){generation++;current=null;eventId='';bracketWinners={};bracketBase={};bracketConflict=null;bracketDirty=false;panel.dataset.ready='0';panel.dataset.empty=message;panel.open=false;root.textContent=message;}
     panel.hidden=false;if(actions)actions.hidden=true;
   }
-  window.PTCGTop8HasUnsaved=()=>isLive()&&(bracketDirty||bracketBusy);
+  window.PTCGTop8HasUnsaved=()=>bracketDirty||bracketBusy;
   async function refreshLive(){
     if(!pairingAuthorized||!pairingSession?.access_token)return;
     if(!isLive()&&!current?.event?.tid)return;
