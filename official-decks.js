@@ -256,7 +256,7 @@ async function renderCells(root,key,load){
   const manual=tid?await c.from(manualTable).select(manualFields).eq('tid',tid):{};
   if(!valid())return;
   const extras=new Map((manual.data||[]).map(r=>[r.player_id,r]));
-  if(tid){const th=root.querySelector('thead th:nth-child(4)');if(th)th.textContent='完整牌組';}
+  if(tid){const th=root.querySelector?.('thead th:nth-child(4)');if(th)th.textContent='完整牌組';}
   const byId=new Map(result.rows.map(r=>[r.player_id,r]));
   for(const cell of cells){
    const r=byId.get(cell.dataset.officialPlayer);
