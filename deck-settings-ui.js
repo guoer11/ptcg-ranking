@@ -29,7 +29,7 @@
     if (document.querySelector('link[data-deck-settings-style]')) return;
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'deck-settings-ui.css?v=3.4.0';
+    link.href = 'deck-settings-ui.css?v=3.9.0';
     link.dataset.deckSettingsStyle = 'true';
     document.head.appendChild(link);
   }
@@ -47,7 +47,7 @@
     host.innerHTML = `
       <div class="deck-settings-intro">
         <strong>牌組清單</strong>
-        <span>先把常見的牌組名稱建好，比賽時「牌組偵察」就能直接用下拉選單快速紀錄。</span>
+        <span>比賽中可直接輸入新牌組，自動加入共用清單；賽後由管理者統一更名或合併。</span>
       </div>
       <div class="deck-settings-add">
         <input id="deckSettingsName" class="search-input" type="text" maxlength="40" placeholder="例如：多龍、忍蛙、索羅亞克" autocomplete="off" />
@@ -79,7 +79,7 @@
     const add = $('deckSettingsAdd');
     if (input) input.disabled = busy || !session || !member;
     if (add) add.disabled = busy || !session || !member;
-    document.querySelectorAll('[data-deck-settings-rule],[data-deck-settings-delete],[data-deck-settings-edit],[data-deck-settings-save],[data-deck-settings-cancel],#deckSettingsRenameName').forEach(button => {
+    document.querySelectorAll('[data-deck-settings-rule],[data-deck-settings-delete],[data-deck-settings-edit],[data-deck-settings-save],[data-deck-settings-cancel],[data-deck-settings-merge],#deckSettingsMergeTarget,#deckSettingsRenameName').forEach(button => {
       button.disabled = busy || !session || !admin;
     });
   }
@@ -105,11 +105,12 @@
     list.innerHTML = catalog.map(item => admin&&Number(item.id)===editing?`
       <div class="deck-settings-row deck-settings-row-editing">
         <input id="deckSettingsRenameName" class="search-input" maxlength="40" value="${escapeHtml(item.name)}" aria-label="修改牌組名稱" autocomplete="off">
-        <div class="deck-settings-row-actions"><button type="button" data-deck-settings-save="${item.id}">儲存</button><button type="button" data-deck-settings-cancel>取消</button></div>
+        <div class="deck-settings-row-actions"><button type="button" data-deck-settings-save="${item.id}">儲存名稱</button><button type="button" data-deck-settings-cancel>取消</button></div>
+        ${catalog.length>1?'<div class="deck-settings-merge-row"><select id="deckSettingsMergeTarget" aria-label="合併至既有牌組"><option value="">選擇要保留的牌組名稱</option>'+catalog.filter(x=>Number(x.id)!==editing).map(x=>'<option value="'+escapeHtml(x.id)+'">'+escapeHtml(x.name)+'</option>').join('')+'</select><button type="button" data-deck-settings-merge>合併</button></div>':''}
       </div>`:`
       <div class="deck-settings-row">
         <span>${escapeHtml(item.name)}</span>
-        ${admin?`<div class="deck-settings-row-actions"><button type="button" data-deck-settings-rule="${item.id}" aria-label="官方牌組辨識規則 ${escapeHtml(item.name)}">辨識規則</button><button type="button" data-deck-settings-edit="${item.id}" aria-label="修改 ${escapeHtml(item.name)}">修改</button><button type="button" data-deck-settings-delete="${item.id}" aria-label="刪除 ${escapeHtml(item.name)}">刪除</button></div>`:``}
+        ${admin?`<div class="deck-settings-row-actions"><button type="button" data-deck-settings-rule="${item.id}" aria-label="官方牌組辨識規則 ${escapeHtml(item.name)}">辨識規則</button><button type="button" data-deck-settings-edit="${item.id}" aria-label="修改或合併 ${escapeHtml(item.name)}">修改／合併</button><button type="button" data-deck-settings-delete="${item.id}" aria-label="刪除 ${escapeHtml(item.name)}">刪除</button></div>`:``}
       </div>`).join('');
 
     list.querySelectorAll('[data-deck-settings-rule]').forEach(button=>button.addEventListener('click',()=>{if(busy||!admin||!session)return;const item=catalog.find(x=>String(x.id)===button.dataset.deckSettingsRule);if(item)void window.PTCGOfficialDecks?.openRules(client,item);}));
@@ -118,9 +119,10 @@
     });
     list.querySelectorAll('[data-deck-settings-edit]').forEach(button=>button.addEventListener('click',()=>{if(busy||!admin)return;editing=Number(button.dataset.deckSettingsEdit);render();const input=$('deckSettingsRenameName');input?.focus();input?.select();}));
     list.querySelector('[data-deck-settings-save]')?.addEventListener('click',renameDeck);
+    list.querySelector('[data-deck-settings-merge]')?.addEventListener('click',mergeDeck);
     list.querySelector('[data-deck-settings-cancel]')?.addEventListener('click',()=>{editing=null;render();});
     $('deckSettingsRenameName')?.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();void renameDeck();}else if(event.key==='Escape'){editing=null;render();}});
-    setMessage(`共 ${catalog.length} 個牌組選項。${admin?'':'可新增共用牌組；修改、刪除與辨識規則由管理者處理。'}`, 'success');
+    setMessage(`共 ${catalog.length} 個牌組選項。${admin?'':'可新增共用牌組；修改、合併、刪除與辨識規則由管理者處理。'}`, 'success');
     setBusy(false);
   }
 
@@ -189,6 +191,21 @@
     await loadCatalog();
     document.dispatchEvent(new CustomEvent('deck-catalog-updated'));
     setMessage(`已新增「${name}」。`, 'success');
+  }
+
+  async function mergeDeck(){
+    if(busy||!admin||!session)return;
+    const item=catalog.find(x=>Number(x.id)===editing),target=catalog.find(x=>String(x.id)===String($('deckSettingsMergeTarget')?.value||''));
+    if(!item||!target||item.id===target.id)return setMessage('請選擇要保留的牌組名稱。','error');
+    if(!confirm('將「'+item.name+'」合併至「'+target.name+'」？原名稱會移出清單，歷史偵察紀錄及官方牌組指定名稱會改為保留的名稱。'))return;
+    setBusy(true);setMessage('正在合併牌組…');
+    try{
+      const {data,error}=await client.rpc('merge_pairing_deck',{p_id:item.id,p_expected_name:item.name,p_target_id:target.id,p_expected_target:target.name});
+      if(error)throw error;
+      editing=null;await loadCatalog();document.dispatchEvent(new CustomEvent('deck-catalog-updated'));document.dispatchEvent(new CustomEvent('official-deck:changed'));
+      setMessage('已合併至「'+target.name+'」，更新 '+(data?.scouts||0)+' 筆玩家、'+(data?.pairs||0)+' 筆雙牌組紀錄。','success');
+    }catch(error){setMessage('合併失敗：'+(error?.message||error),'error');}
+    finally{setBusy(false);}
   }
 
   async function deleteDeck(id) {

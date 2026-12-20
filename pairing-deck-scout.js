@@ -140,16 +140,48 @@
       .order('id', { ascending: true });
     if (error) throw error;
     deckCatalog = data || [];
-    if (!deckCatalog.length) {
-      setStatus('尚未設定牌組清單，請到右上角 ICON → 牌組設定新增。', 'error');
-    }
+
   }
 
-  function deckOptions(selected = '') {
-    return [
-      '<option value="">選擇牌組…</option>',
-      ...deckCatalog.map(item => `<option value="${esc(item.name)}"${item.name === selected ? ' selected' : ''}>${esc(item.name)}</option>`)
-    ].join('');
+  function scoutDeckName(value) {
+    const name=String(value||'').trim();
+    if(!name||Array.from(name).length>40)throw new Error('請輸入 1 至 40 字的牌組名稱。');
+    return name;
+  }
+  function catalogMatch(name){return deckCatalog.find(item=>String(item.name).trim().toLowerCase()===name.toLowerCase());}
+  async function ensureScoutCatalog(value,valid){
+    const name=scoutDeckName(value);
+    if(!valid())throw new Error('活動、輪次或登入帳號已變更，請重新查詢。');
+    let item=catalogMatch(name);
+    if(item)return item.name;
+    // Refresh once for concurrent additions; the database has a normalized unique index.
+    await loadCatalog();
+    if(!valid())throw new Error('活動、輪次或登入帳號已變更，請重新查詢。');
+    item=catalogMatch(name);if(item)return item.name;
+    const {error}=await pairingClient.from('pairing_deck_catalog').insert({user_id:currentUserId(),name,sort_order:deckCatalog.length});
+    if(error&&error.code!=='23505')throw error;
+    await loadCatalog();
+    if(!valid())throw new Error('活動、輪次或登入帳號已變更，請重新查詢。');
+    item=catalogMatch(name);
+    if(!item)throw new Error('新牌組尚未加入清單，請再試一次。');
+    return item.name;
+  }
+  function deckOptions(){return '<option value="">清單 ▾</option>'+deckCatalog.map(item=>'<option value="'+esc(item.name)+'">'+esc(item.name)+'</option>').join('');}
+  function scoutDeckField(selected,attrs,label){
+    return '<div class="pairing-scout-deck-field"><input type="text" maxlength="40" autocomplete="off" class="pairing-scout-deck-input search-input" '+attrs+' value="'+esc(selected)+'" data-saved-deck="'+esc(selected)+'" aria-label="'+esc(label)+'" placeholder="輸入牌組名稱"><select class="pairing-scout-deck-choice" aria-label="從牌組清單選擇">'+deckOptions()+'</select></div>';
+  }
+  function pendingScoutDeck(){
+    return Array.from(document.querySelectorAll('#pairingScoutResult .pairing-scout-deck-input')).some(input=>input.value.trim()!==input.dataset.savedDeck);
+  }
+  function allowScoutNavigation(){
+    if(saving){setStatus('正在儲存牌組，請稍後再切換。');return false;}
+    return !pendingScoutDeck()||confirm('尚有未儲存的牌組名稱，確定離開這桌？');
+  }
+  function bindScoutField(input,onSave,onChoice=onSave){
+    if(!input)return;
+    const choice=input.parentElement.querySelector('select');
+    choice?.addEventListener('change',()=>{if(!choice.value)return;input.value=choice.value;choice.value='';void onChoice();});
+    input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229){event.preventDefault();void onSave();}});
   }
 
   function matchFromRows(data, playerId) {
@@ -231,8 +263,7 @@
     if (error) throw error;
   }
 
-  window.PTCGScoutSaving = () => saving > 0 || Boolean($('pairingScoutUnknownToggle')?.checked &&
-    Boolean($('pairingScoutPairDeckA')?.value) !== Boolean($('pairingScoutPairDeckB')?.value));
+  window.PTCGScoutSaving = () => saving > 0 || pendingScoutDeck();
 
   async function savePairObservation(tid, round, table, playerA, playerB, deckA, deckB) {
     if (!deckA || !deckB) return;
@@ -323,7 +354,7 @@
     ]);
     if (!isCurrentScout(data)) return;
     // Focus can change while the three lookups above are in flight.
-    if (editingScoutDeck() || saving) {
+    if (editingScoutDeck() || pendingScoutDeck() || saving) {
       scheduleSharedSync();
       return;
     }
@@ -353,9 +384,7 @@
       return `
         <article class="pairing-scout-player">
           <div><span>玩家 ${index + 1}</span><strong>${esc(display)}</strong><small>${esc(id)}</small>${possible}${source}${conflictUI}</div>
-          <select data-scout-player="${esc(id)}" ${deckCatalog.length ? '' : 'disabled'}>
-            ${deckOptions(selected)}
-          </select>
+          <div class="pairing-scout-deck-entry">${scoutDeckField(selected,'data-scout-player="'+esc(id)+'"','玩家 '+(index+1)+' 牌組')}<button type="button" class="secondary-btn" data-scout-save>儲存</button></div>
         </article>`;
     }).join('');
 
@@ -379,11 +408,11 @@
           <small>不用判斷哪個人是哪副牌</small>
         </div>
         <div class="pairing-scout-pair-decks">
-          <label><span>看到的牌組 1</span><select id="pairingScoutPairDeckA" ${deckCatalog.length ? '' : 'disabled'}>${deckOptions(pairSaved?.deck_a || '')}</select></label>
+          <div><span>看到的牌組 1</span>${scoutDeckField(pairSaved?.deck_a||'','id="pairingScoutPairDeckA"','看到的牌組 1')}</div>
           <b>VS</b>
-          <label><span>看到的牌組 2</span><select id="pairingScoutPairDeckB" ${deckCatalog.length ? '' : 'disabled'}>${deckOptions(pairSaved?.deck_b || '')}</select></label>
+          <div><span>看到的牌組 2</span>${scoutDeckField(pairSaved?.deck_b||'','id="pairingScoutPairDeckB"','看到的牌組 2')}</div>
         </div>
-        <small class="pairing-scout-pair-tip">兩邊都選好後自動儲存；之後若確認其中一人的牌組，系統會縮小另一人的可能牌組。</small>
+        <button type="button" class="secondary-btn pairing-scout-pair-save" id="pairingScoutPairSave">儲存這桌兩副牌</button><small class="pairing-scout-pair-tip">可直接輸入或選擇牌組；新名稱儲存時加入共用清單。之後若確認其中一人的牌組，系統會縮小另一人的可能牌組。</small>
       </div>`;
 
     const toggle = $('pairingScoutUnknownToggle');
@@ -421,58 +450,54 @@
       }
       $('pairingResolvePair')?.replaceWith(panel);
     });
-    box.querySelectorAll('[data-scout-player]').forEach(select => {
-      select.addEventListener('change', async () => {
-        if (!isCurrentScout(data)) return setStatus('活動或 Round 已變更，請重新查詢配對後再存檔。', 'error');
-        const deckName = select.value;
-        if (!deckName) return;
-        select.disabled = true;
-        saving++;
-        try {
-          await saveScout(data.tid, data.round, match.table || table, select.dataset.scoutPlayer, deckName);
-          const latest=await scoutRows(data.tid,[select.dataset.scoutPlayer]);
-          setStatus(latest[0]?.conflict?'已保存你的登記；與其他紀錄衝突，等待管理者確認。':`已確認：${deckName}`,latest[0]?.conflict?'error':'success');
+    function validSave(uid){return pairingAuthorized&&currentUserId()===uid&&isCurrentScout(data);}
+    function lockFields(root,locked){root.querySelectorAll('input,select,button').forEach(el=>{el.disabled=locked;});}
+    box.querySelectorAll('[data-scout-player]').forEach(input=>{
+      const entry=input.closest('.pairing-scout-deck-entry');
+      const save=async()=>{
+        if(saving)return;
+        const uid=currentUserId(),valid=()=>validSave(uid);
+        if(!valid())return setStatus('活動或 Round 已變更，請重新查詢配對後再存檔。','error');
+        lockFields(entry,true);saving++;
+        try{
+          const deckName=await ensureScoutCatalog(input.value,valid);
+          if(!valid())return;
+          await saveScout(data.tid,data.round,match.table||table,input.dataset.scoutPlayer,deckName);
+          input.value=deckName;input.dataset.savedDeck=deckName;
+          if(!valid())return;
+          const latest=await scoutRows(data.tid,[input.dataset.scoutPlayer]);
+          if(!valid())return;
+          setStatus(latest[0]?.conflict?'已保存你的登記；與其他紀錄衝突，等待管理者確認。':'已確認：'+deckName,latest[0]?.conflict?'error':'success');
           await refreshStats(data.tid);
-        } catch (error) {
-          setStatus(`儲存失敗：${error?.message || error}`, 'error');
-        } finally {
-          select.disabled = false;
-          saving--;scheduleSharedSync();
-        }
-      });
+        }catch(error){if(valid())setStatus('儲存失敗：'+(error?.message||error),'error');}
+        finally{lockFields(entry,false);saving--;scheduleSharedSync();}
+      };
+      bindScoutField(input,save);
+      entry.querySelector('[data-scout-save]').addEventListener('click',save);
     });
-
-    async function saveUnknownPairIfReady() {
-      if (!isCurrentScout(data)) return setStatus('活動或 Round 已變更，請重新查詢配對後再存檔。', 'error');
-      const deckA = $('pairingScoutPairDeckA')?.value || '';
-      const deckB = $('pairingScoutPairDeckB')?.value || '';
-      if (!deckA || !deckB) {
-        setStatus('請把這桌看到的兩副牌都選好。');
-        return;
-      }
-      const selects = [$('pairingScoutPairDeckA'), $('pairingScoutPairDeckB')].filter(Boolean);
-      selects.forEach(select => { select.disabled = true; });
-      saving++;
-      try {
-        await savePairObservation(data.tid, data.round, match.table || table, ids[0], ids[1], deckA, deckB);
-        setStatus(`已記錄這桌：${deckA} vs ${deckB}（尚未對應玩家）`, 'success');
+    async function saveUnknownPairIfReady(){
+      if(saving)return;
+      const uid=currentUserId(),valid=()=>validSave(uid);
+      if(!valid())return setStatus('活動或 Round 已變更，請重新查詢配對後再存檔。','error');
+      if(!toggle?.checked)return;
+      const a=$('pairingScoutPairDeckA'),b=$('pairingScoutPairDeckB');
+      if(!a?.value.trim()||!b?.value.trim())return setStatus('請輸入或選擇這桌的兩副牌。');
+      lockFields(pairMode,true);saving++;
+      try{
+        const deckA=await ensureScoutCatalog(a.value,valid),deckB=await ensureScoutCatalog(b.value,valid);
+        if(!valid())return;
+        await savePairObservation(data.tid,data.round,match.table||table,ids[0],ids[1],deckA,deckB);
+        a.value=a.dataset.savedDeck=deckA;b.value=b.dataset.savedDeck=deckB;
+        if(!valid())return;
+        setStatus('已記錄這桌：'+deckA+' vs '+deckB+'（尚未對應玩家）','success');
         await refreshStats(data.tid);
-      } catch (error) {
-        setStatus(`儲存失敗：${error?.message || error}`, 'error');
-      } finally {
-        selects.forEach(select => { select.disabled = false; });
-        saving--;scheduleSharedSync();
-      }
+      }catch(error){if(valid())setStatus('儲存失敗：'+(error?.message||error),'error');}
+      finally{lockFields(pairMode,false);saving--;scheduleSharedSync();}
     }
-
-    $('pairingScoutPairDeckA')?.addEventListener('change', saveUnknownPairIfReady);
-    $('pairingScoutPairDeckB')?.addEventListener('change', saveUnknownPairIfReady);
-
-    if (!deckCatalog.length) {
-      setStatus('尚未設定牌組清單，請到右上角 ICON → 牌組設定新增。', 'error');
-    } else if (pairSaved) {
-      setStatus(`已載入這桌的未辨識紀錄：${pairSaved.deck_a} vs ${pairSaved.deck_b}`, 'success');
-    }
+    bindScoutField($('pairingScoutPairDeckA'),saveUnknownPairIfReady,()=>{});
+    bindScoutField($('pairingScoutPairDeckB'),saveUnknownPairIfReady,()=>{});
+    $('pairingScoutPairSave')?.addEventListener('click',saveUnknownPairIfReady);
+    if(pairSaved)setStatus('已載入這桌的未辨識紀錄：'+pairSaved.deck_a+' vs '+pairSaved.deck_b,'success');
   }
 
   let scoutRosterCache = null;
@@ -539,7 +564,7 @@
     setStatus('請選擇正確的姓名與 PTCG ID。');
   }
   async function loadSelection(value, mode = queryMode, resolvedId = '') {
-    if (queryBusy) return;
+    if (queryBusy || !allowScoutNavigation()) return;
     const raw = String(value || '').trim();
     const byName = mode === 'name';
     const byPlayer = mode === 'player' || byName;
@@ -575,7 +600,7 @@
       await refreshStats(parsed.tid);
       if (requestRevision !== scoutRevision) return;
       if (data.match && !$('pairingScoutUnknownToggle')?.checked) {
-        setStatus('查詢完成。認得玩家就直接選牌組，不認得就勾「不知道哪位是哪副牌」。', 'success');
+        setStatus('查詢完成。認得玩家就輸入或選擇牌組，不認得就勾「不知道哪位是哪副牌」。', 'success');
       } else if (!data.match) {
         setStatus(data.available ? '這一輪已公布，但找不到指定配對。' : '這一輪尚未公布。');
       }
@@ -594,7 +619,7 @@
   }
 
   function navigateTable(offset) {
-    if (queryBusy) return;
+    if (queryBusy || !allowScoutNavigation()) return;
     const table = queryMode === 'table' ? Number($('pairingScoutTable')?.value) : currentContext?.table;
     if (!Number.isSafeInteger(table) || table < 1) return;
     const next = Math.max(1, table + offset);
@@ -645,7 +670,7 @@
     if (section.dataset.scoutBound === '1') return;
     section.dataset.scoutBound = '1';
     document.querySelectorAll('[data-pairing-scout-mode]').forEach(button => {
-      button.addEventListener('click', () => setQueryMode(button.dataset.pairingScoutMode));
+      button.addEventListener('click', () => {if(allowScoutNavigation())setQueryMode(button.dataset.pairingScoutMode);});
     });
     $('pairingScoutLoad')?.addEventListener('click', () => loadSelection($('pairingScoutTable')?.value));
     $('pairingScoutResult')?.addEventListener('click', event => {
@@ -675,10 +700,10 @@
 
   function editingScoutDeck(){
     const active=document.activeElement;
-    return Boolean(active?.closest?.('#pairingScoutResult .pairing-deck-search, #pairingScoutResult select'));
+    return Boolean(active?.closest?.('#pairingScoutResult .pairing-deck-search, #pairingScoutResult select, #pairingScoutResult .pairing-scout-deck-input, #pairingScoutResult [data-scout-save], #pairingScoutPairSave'));
   }
   async function syncSharedScouting(){
-    if(!pairingAuthorized||!currentUserId()||saving||queryBusy)return;
+    if(!pairingAuthorized||!currentUserId()||saving||queryBusy||pendingScoutDeck())return;
     await loadCatalog();
     const context=currentContext;
     if(context&&isCurrentScout(context.data)){
@@ -689,7 +714,7 @@
     if(lastMainDetail)await decorateMainPairing(lastMainDetail);
   }
   function scheduleSharedSync(){
-    clearTimeout(realtimeTimer);realtimeTimer=setTimeout(()=>{if(saving||queryBusy||editingScoutDeck()){scheduleSharedSync();return;}void syncSharedScouting().catch(error=>console.warn('共用牌組同步失敗',error));},300);
+    clearTimeout(realtimeTimer);realtimeTimer=setTimeout(()=>{if(saving||queryBusy||editingScoutDeck()||pendingScoutDeck()){scheduleSharedSync();return;}void syncSharedScouting().catch(error=>console.warn('共用牌組同步失敗',error));},300);
   }
   function bindSharedRealtime(){
     const uid=pairingAuthorized?currentUserId():'';
@@ -717,7 +742,7 @@
     if (!pairingAuthorized || !pairingSession?.user?.id) return;
     try {
       await loadCatalog();
-      if (editingScoutDeck()) scheduleSharedSync();
+      if (editingScoutDeck()||pendingScoutDeck()) scheduleSharedSync();
       else if (currentContext) await renderScoutMatch(currentContext.data, currentContext.table, currentContext.target);
     } catch (error) {
       setStatus(`牌組清單讀取失敗：${error?.message || error}`, 'error');

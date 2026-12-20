@@ -27,3 +27,5 @@
 .deck-settings-row-editing input{width:100%;min-width:0;box-sizing:border-box;padding:8px;font-size:14px}
 
 .deck-settings-row button[data-deck-settings-rule]{background:#eaf2ff;color:#245fc7;font-size:12px;white-space:nowrap}@media(max-width:420px){.deck-settings-row-actions{gap:4px}.deck-settings-row-actions button{padding:7px 5px;font-size:12px}}
+
+.deck-settings-merge-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1/-1;width:100%}.deck-settings-merge-row select{min-width:0;flex:1 1 160px;max-width:100%;min-height:40px;border:1px solid #ccd7e5;border-radius:8px;padding:6px}.deck-settings-row-actions{flex-wrap:wrap}.deck-settings-row-editing{flex-wrap:wrap}
