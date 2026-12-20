@@ -350,7 +350,11 @@
       render();
     });
     input.addEventListener('input', render);
+    let composing = false;
+    input.addEventListener('compositionstart', () => { composing = true; });
+    input.addEventListener('compositionend', () => { composing = false; render(); });
     input.addEventListener('keydown', event => {
+      if (composing || event.isComposing || event.keyCode === 229) return;
       if (event.key === 'Escape') {
         results.hidden = true;
         input.value = select.value || '';

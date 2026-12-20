@@ -322,6 +322,11 @@
       pairObservationRows(data.tid)
     ]);
     if (!isCurrentScout(data)) return;
+    // Focus can change while the three lookups above are in flight.
+    if (editingScoutDeck() || saving) {
+      scheduleSharedSync();
+      return;
+    }
     const savedAtTable = allPairs.find(row =>
       Number(row.round_no) === Number(data.round) &&
       String(row.table_no) === String(match.table || table)
@@ -668,6 +673,10 @@
     setBusy(false);
   }
 
+  function editingScoutDeck(){
+    const active=document.activeElement;
+    return Boolean(active?.closest?.('#pairingScoutResult .pairing-deck-search, #pairingScoutResult select'));
+  }
   async function syncSharedScouting(){
     if(!pairingAuthorized||!currentUserId()||saving||queryBusy)return;
     await loadCatalog();
@@ -680,7 +689,7 @@
     if(lastMainDetail)await decorateMainPairing(lastMainDetail);
   }
   function scheduleSharedSync(){
-    clearTimeout(realtimeTimer);realtimeTimer=setTimeout(()=>{if(saving||queryBusy||document.activeElement?.closest?.('#pairingScoutResult select')){scheduleSharedSync();return;}void syncSharedScouting().catch(error=>console.warn('共用牌組同步失敗',error));},300);
+    clearTimeout(realtimeTimer);realtimeTimer=setTimeout(()=>{if(saving||queryBusy||editingScoutDeck()){scheduleSharedSync();return;}void syncSharedScouting().catch(error=>console.warn('共用牌組同步失敗',error));},300);
   }
   function bindSharedRealtime(){
     const uid=pairingAuthorized?currentUserId():'';
@@ -708,7 +717,8 @@
     if (!pairingAuthorized || !pairingSession?.user?.id) return;
     try {
       await loadCatalog();
-      if (currentContext) await renderScoutMatch(currentContext.data, currentContext.table, currentContext.target);
+      if (editingScoutDeck()) scheduleSharedSync();
+      else if (currentContext) await renderScoutMatch(currentContext.data, currentContext.table, currentContext.target);
     } catch (error) {
       setStatus(`牌組清單讀取失敗：${error?.message || error}`, 'error');
     }
