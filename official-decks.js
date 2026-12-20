@@ -170,7 +170,7 @@ function deckButton(r,onOpen){
  return button;
 }
 const manualTable='ranking_community_decks';
-const manualFields='tid,player_id,event_date,title,deck_name,code,source,link,shared';
+const manualFields='tid,player_id,event_date,title,deck_name,code,source,shared';
 const deckSrc=r=>r.picture||(validCode(r.code)?'https://asia.pokemon-card.com/tw/deck-img/'+r.code+'.png':'');
 async function manualPicture(c,r){
  if(r.code)return deckSrc(r);
@@ -182,7 +182,7 @@ function manualView(c,r){
  const img=b.querySelector('img'),fail=()=>b.querySelector('[role=status]').textContent='圖片讀取失敗';
  img.onclick=()=>img.style.width=img.style.width==='100%'?'180%':'100%';
  img.onerror=fail;manualPicture(c,r).then(src=>{if(d.isConnected)img.src=src;}).catch(fail);
- if(/^https:\/\//i.test(r.link||'')){const a=document.createElement('a');a.href=r.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='查看原文';b.append(a);}
+
 }
 async function photo(file){
  if(file.size>15000000)throw Error('請選擇 15 MB 以下的圖片');
@@ -204,30 +204,37 @@ function manualEdit(c,root,tid,id,old,player){
  '<label>台灣官方牌組代碼<input name="code" placeholder="XXXXXX-XXXXXX-XXXXXX"></label>'+
  '<label>或上傳卡表圖片<input name="photo" type="file" accept="image/*"></label>'+
  '<img hidden style="max-width:100%" alt="卡表預覽">'+
- '<label>來源<input name="source" required maxlength="100"></label><label>原文網址（選填）<input type="url" name="link" placeholder="https://"></label>'+
- '<label><input type="checkbox" name="shared"> 分享給授權者（含來源與網址）</label>'+
+ '<label>來源<input name="source" required maxlength="100"></label>'+
+ '<label style="display:flex!important;align-items:center;gap:9px;justify-content:flex-start;cursor:pointer"><input type="checkbox" name="shared" style="width:19px!important;height:19px!important;flex:0 0 19px;margin:0;padding:0"> <span>分享給授權者（含來源）</span></label>'+
  '<p role="status"></p><button class="primary-btn">儲存牌組</button></form>';
  const form=b.querySelector('form'),f=form.elements,msg=form.querySelector('p'),img=form.querySelector('img');
  for(const label of form.querySelectorAll('label:not(:last-of-type)'))label.style.cssText='display:grid;gap:5px;min-width:0';
  for(const x of form.querySelectorAll('input:not([type=checkbox])'))x.style.cssText='width:100%;min-width:0;padding:10px;border:1px solid #bacde0;border-radius:9px;font-size:16px';
  f.day.value=old?.event_date||parseDate(title);f.deck.value=old?.deck_name||'';f.code.value=old?.code||'';
- f.source.value=old?.source||'FB · GS ball Tank Team（金球戰車）';f.link.value=old?.link||'';f.shared.checked=!!old?.shared;
+ f.source.value=old?.source||'FB · GS ball Tank Team（金球戰車）';f.shared.checked=!!old?.shared;
  let picture=null,seq=0,ready=false;
  async function preview(){
-  const n=++seq;ready=false;img.hidden=true;msg.textContent='';
+  const n=++seq;ready=false;picture=null;img.hidden=true;msg.textContent='';
   try{
    const code=f.code.value.trim(),file=f.photo.files[0];
-   if(code&&!validCode(code))throw Error('請貼上完整的三段式台灣牌組代碼');
+   if(code&&!validCode(code)){msg.textContent='代碼格式應為 XXXXXX-XXXXXX-XXXXXX';return;}
    const src=code?deckSrc({code}):file?await photo(file):old&&!old.code?await manualPicture(c,old):'';
    if(!src||n!==seq)return;
    img.src=src;await img.decode();if(n!==seq)return;
    picture=code?null:src;ready=true;img.hidden=false;msg.textContent='請確認卡表與選手相符再儲存。';
-  }catch(e){if(n===seq)msg.textContent='無法預覽，請檢查代碼或圖片。';}
+  }catch(e){if(n===seq)msg.textContent=f.code.value.trim()?'圖片暫時無法預覽，仍可儲存代碼。':'圖片讀取失敗，請重新選擇圖片。';}
  }
  f.code.oninput=()=>{f.photo.value='';void preview();};f.photo.onchange=()=>{f.code.value='';void preview();};if(old)void preview();
  async function write(remove){
-  const row={tid,player_id:id,title,event_date:f.day.value,deck_name:f.deck.value.trim(),code:f.code.value.trim()||null,picture,shared:f.shared.checked,source:f.source.value.trim(),link:f.link.value.trim()};
-  if(!remove&&(!ready||!row.deck_name||!row.source||(row.link&&!/^https:\/\//i.test(row.link)))){msg.textContent='請確認圖片預覽、名稱、來源及 HTTPS 網址。';return;}
+  const row={tid,player_id:id,title,event_date:f.day.value,deck_name:f.deck.value.trim(),code:f.code.value.trim()||null,picture,shared:f.shared.checked,source:f.source.value.trim()};
+  if(!remove){
+   if(!row.deck_name){msg.textContent='請填寫牌組名稱。';return;}
+   if(!row.source){msg.textContent='請填寫來源。';return;}
+   if(row.code){
+    if(!validCode(row.code)){msg.textContent='代碼格式應為 XXXXXX-XXXXXX-XXXXXX';return;}
+    row.picture=null;
+   }else if(!ready||!picture){msg.textContent='請輸入牌組代碼，或上傳圖片並等候預覽完成。';return;}
+  }
   if(!admin()||form.dataset.busy)return;
   form.dataset.busy='1';msg.textContent='處理中…';
   try{
