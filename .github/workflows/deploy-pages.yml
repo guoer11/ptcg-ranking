@@ -114,6 +114,7 @@ jobs:
           node --check deck-settings-ui.js
           node tests/deck-rename.test.cjs
           node tests/deck-catalog-guest.test.cjs
+          node tests/deck-settings-search.test.cjs
           node tests/scout-free-name.test.cjs
           node --check deck-distribution.js
           node tests/deck-distribution.test.cjs
