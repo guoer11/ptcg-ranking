@@ -81,6 +81,17 @@
     if(!/^tw\d+$/.test(id)||!pairingAuthorized||pairingAccessRole!=="admin")return markup||"—";
     return '<button class="archive-deck-edit" type="button" data-archive-edit-player="'+escape(id)+'" aria-label="修改本場牌組">'+(markup||'<span class="archive-deck archive-deck-empty">尚未記錄牌組</span>')+'<small class="archive-deck-edit-label"><span aria-hidden="true">✎</span><span class="archive-deck-edit-text">'+(deckInfo(p)?.current?.deck?'修改':'補登')+'</span></small></button>';
   }
+  function archiveDeckSearchKey(value){return String(value||"").normalize("NFKC").trim().toLowerCase().replace(/\s+/g,"");}
+  function archiveDeckOptions(catalog,query=""){
+    const key=archiveDeckSearchKey(query),rows=catalog.filter(name=>!key||archiveDeckSearchKey(name).includes(key));
+    return {rows,html:'<option value="">'+(rows.length?'請選擇牌組':'沒有符合的牌組')+'</option>'+rows.map(name=>'<option value="'+escape(name)+'">'+escape(name)+'</option>').join("")};
+  }
+  function applyArchiveDeckSearch(catalog,search,select,count){
+    const previous=select.value,{rows,html}=archiveDeckOptions(catalog,search.value);
+    select.innerHTML=html;
+    select.value=rows.includes(previous)?previous:"";
+    count.textContent=rows.length?'找到 '+rows.length+' / '+catalog.length+' 個牌組':'沒有符合的牌組，請調整關鍵字。';
+  }
   let editor=null;
   function closeDeckEditor(){if(editor){editor.close();editor.remove();editor=null;}}
   async function openDeckEditor(id){
@@ -89,10 +100,10 @@
     if(!p)return;
     closeDeckEditor();
     const dialog=document.createElement("dialog");editor=dialog;dialog.className="archive-deck-dialog";
-    dialog.innerHTML='<h3>修改本場牌組</h3><p>'+escape(realName(p)||p.name||id)+' · '+escape(id)+'</p><p class="archive-deck-editor-event">'+escape(view.event?.title||tid)+'</p><p data-editor-message role="status">正在讀取牌組清單…</p><div data-editor-controls hidden><label>牌組名稱<select class="search-input" data-editor-select></select></label><div class="archive-deck-dialog-actions"><button class="secondary-btn" type="button" data-editor-clear>清除本場牌組</button><button class="primary-btn" type="button" data-editor-save>儲存</button></div></div><button class="secondary-btn" type="button" data-editor-close>取消</button>';
+    dialog.innerHTML='<h3>修改本場牌組</h3><p>'+escape(realName(p)||p.name||id)+' · '+escape(id)+'</p><p class="archive-deck-editor-event">'+escape(view.event?.title||tid)+'</p><p data-editor-message role="status">正在讀取牌組清單…</p><div data-editor-controls hidden><label>搜尋牌組<input type="search" class="search-input" data-editor-search placeholder="輸入關鍵字，例如：多龍" autocomplete="off"></label><small class="archive-deck-search-count" data-editor-count role="status" aria-live="polite"></small><label>牌組名稱<select class="search-input" data-editor-select></select></label><div class="archive-deck-dialog-actions"><button class="secondary-btn" type="button" data-editor-clear>清除本場牌組</button><button class="primary-btn" type="button" data-editor-save>儲存</button></div></div><button class="secondary-btn" type="button" data-editor-close>取消</button>';
     document.body.append(dialog);dialog.showModal();
-    const msg=dialog.querySelector("[data-editor-message]"),select=dialog.querySelector("[data-editor-select]"),controls=dialog.querySelector("[data-editor-controls]"),save=dialog.querySelector("[data-editor-save]"),clear=dialog.querySelector("[data-editor-clear]"),cancel=dialog.querySelector("[data-editor-close]");
-    let busy=false,revision="",pairCount=0;
+    const msg=dialog.querySelector("[data-editor-message]"),select=dialog.querySelector("[data-editor-select]"),controls=dialog.querySelector("[data-editor-controls]"),search=dialog.querySelector("[data-editor-search]"),count=dialog.querySelector("[data-editor-count]"),save=dialog.querySelector("[data-editor-save]"),clear=dialog.querySelector("[data-editor-clear]"),cancel=dialog.querySelector("[data-editor-close]");
+    let busy=false,revision="",pairCount=0,hasCurrentDeck=false;
     const valid=()=>pairingAccessRole==="admin"&&editor===dialog&&token()&&accountId()===uid&&activeTid===tid;
     cancel.onclick=()=>{if(!busy)closeDeckEditor();};
     dialog.addEventListener("cancel",e=>{e.preventDefault();if(!busy)closeDeckEditor();});
@@ -101,7 +112,7 @@
       if(!valid()||busy)return;
       if(action==="save"&&!select.value){msg.textContent="請選擇牌組名稱。";return;}
       if(action==="clear"&&!confirm("確定清除這位玩家在本場的牌組？"+(pairCount?"另有 "+pairCount+" 桌相關雙牌組推估紀錄也會清除；其他玩家已確認的牌組不變。":"")+"（歷史異動仍保留）"))return;
-      busy=true;save.disabled=clear.disabled=cancel.disabled=select.disabled=true;msg.textContent="正在儲存…";
+      busy=true;save.disabled=clear.disabled=cancel.disabled=select.disabled=search.disabled=true;msg.textContent="正在儲存…";
       try{
         await rpc(action,action==="save"?select.value:null);
         archiveCache.clear();
@@ -111,14 +122,18 @@
         await choose(tid,true);
         if(accountId()===uid&&activeTid===tid)message(action==="clear"?"已清除本場牌組。":"已儲存本場牌組，統計與共用紀錄已更新。");
       }catch(e){if(valid())msg.textContent="操作失敗："+String(e.message||e);}
-      finally{busy=false;save.disabled=clear.disabled=cancel.disabled=select.disabled=false;}
+      finally{busy=false;save.disabled=cancel.disabled=select.disabled=search.disabled=false;clear.disabled=!hasCurrentDeck&&!pairCount;}
     }
     try{
       const data=await rpc("read");if(!valid())return;
       revision=data.revision;pairCount=Number(data.pair_count||0);
       const catalog=[...new Set(data.catalog||[])];
-      select.innerHTML='<option value="">請選擇牌組</option>'+catalog.map(name=>'<option value="'+escape(name)+'">'+escape(name)+'</option>').join("");
+      hasCurrentDeck=Boolean(data.deck);
+      applyArchiveDeckSearch(catalog,search,select,count);
       if(catalog.includes(data.deck))select.value=data.deck;
+      const filter=()=>{if(valid()&&!busy)applyArchiveDeckSearch(catalog,search,select,count);};
+      search.addEventListener("input",filter);
+      search.addEventListener("compositionend",filter);
       msg.textContent=data.conflict?"目前有牌組衝突："+(data.alternatives||[]).join("／")+"，儲存將採用你選擇的牌組。":data.deck?"目前牌組："+data.deck:"尚未確認本場牌組。";
       controls.hidden=false;clear.disabled=!data.deck&&!pairCount;save.onclick=()=>submit("save");clear.onclick=()=>submit("clear");
     }catch(e){if(valid())msg.textContent="讀取失敗："+String(e.message||e);}

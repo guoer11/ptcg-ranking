@@ -30,3 +30,17 @@ assert.match(sql,/on conflict\(user_id,tid,player_id\) do update/);
 assert.match(sql,/delete from public\.pairing_deck_pair_observations/);
 assert.match(sql,/private\.pairing_scout_audit/);
 console.log('PASS: archive editing controls, scoped correction, revision protection, cache invalidation and admin-only operation');
+
+new vm.Script(source);
+const search={value:'火'},select={value:'火焰雞多龍',innerHTML:''},count={textContent:''},catalog=['火焰雞多龍','多龍火雞','胡地','猛雷鼓BOX'];
+ctx.applyArchiveDeckSearch(catalog,search,select,count);
+assert.match(select.innerHTML,/火焰雞多龍/);assert.match(select.innerHTML,/多龍火雞/);assert.doesNotMatch(select.innerHTML,/胡地/);
+assert.equal(select.value,'火焰雞多龍');assert.match(count.textContent,/2 \/ 4/);
+search.value='胡地';ctx.applyArchiveDeckSearch(catalog,search,select,count);assert.equal(select.value,'');assert.match(select.innerHTML,/胡地/);
+search.value='不存在';ctx.applyArchiveDeckSearch(catalog,search,select,count);assert.match(select.innerHTML,/沒有符合/);
+search.value='ｂｏｘ';ctx.applyArchiveDeckSearch(catalog,search,select,count);assert.match(select.innerHTML,/猛雷鼓BOX/);
+search.value='';ctx.applyArchiveDeckSearch(catalog,search,select,count);assert.match(count.textContent,/4 \/ 4/);
+assert.match(source,/search\.addEventListener\("input",filter\)/);
+assert.match(source,/search\.addEventListener\("compositionend",filter\)/);
+assert.match(fs.readFileSync('history.html','utf8'),/pairing-match-archive-3\.9\.0-r5\.js/);
+console.log('PASS: archive deck search, selection preservation, unmatched options, full-width and IME filtering');
