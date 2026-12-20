@@ -176,12 +176,41 @@ async function manualPicture(c,r){
  if(r.code)return deckSrc(r);
  return check(await c.from(manualTable).select('picture').eq('tid',r.tid).eq('player_id',r.player_id).single()).picture;
 }
+async function recipeGrid(c,code,img,valid){
+ if(!validCode(code)||!valid())return false;
+ img.hidden=true;
+ const grid=document.createElement('span');
+ grid.className='community-grid';
+ grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(72px,100%),1fr));gap:4px;width:100%;padding:6px;background:#eef4fa;box-sizing:border-box';
+ grid.textContent='正在讀取官網卡表…';img.after(grid);
+ try{
+  for(const wait of [0,900,1600,3000,5000,4000]){
+   if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+   if(!valid()||!grid.isConnected)return false;
+   const rows=check(await c.rpc('community_recipe_cards',{p_code:code}));
+   if(!valid()||!grid.isConnected)return false;
+   if(!rows)continue;
+   if(rows.reduce((n,r)=>n+r[1],0)!==60)break;
+   grid.replaceChildren();
+   for(const [file,count] of rows){
+    const item=document.createElement('span'),pic=new Image(),qty=document.createElement('b');
+    item.style.cssText='position:relative;display:block;min-width:0';
+    pic.style.cssText='display:block;width:100%;max-width:100%;height:auto;margin:0;aspect-ratio:5/7;object-fit:contain';
+    pic.referrerPolicy='no-referrer';pic.alt=file.split('.')[0];pic.src='https://asia.pokemon-card.com/tw/card-img/'+encodeURIComponent(file);
+    qty.textContent='×'+count;qty.style.cssText='position:absolute;bottom:2px;right:2px;border-radius:12px;padding:2px 6px;background:#102943;color:white;font:bold 14px sans-serif';
+    item.append(pic,qty);grid.append(item);
+   }
+   return true;
+  }
+ }catch(e){}
+ grid.remove();return false;
+}
 function manualView(c,r){
  const d=newDialog('社群牌組 · '+r.deck_name),b=d.querySelector('.official-deck-dialog-body');
  b.innerHTML='<p>'+esc(r.title)+' · '+esc(r.player_id)+'</p><p>'+esc(r.source)+' '+esc(r.code||'')+'</p><img style="width:100%;cursor:zoom-in" alt="社群卡表"><p role="status"></p>';
  const img=b.querySelector('img'),fail=()=>b.querySelector('[role=status]').textContent='圖片讀取失敗';
  img.onclick=()=>img.style.width=img.style.width==='100%'?'180%':'100%';
- img.onerror=fail;manualPicture(c,r).then(src=>{if(d.isConnected)img.src=src;}).catch(fail);
+ img.referrerPolicy='no-referrer';img.onerror=async()=>{if(!await recipeGrid(c,r.code,img,()=>dialog===d))fail();};manualPicture(c,r).then(src=>{if(d.isConnected)img.src=src;}).catch(fail);
 
 }
 async function photo(file){
@@ -214,13 +243,19 @@ function manualEdit(c,root,tid,id,old,player){
  f.source.value=old?.source||'FB · GS ball Tank Team（金球戰車）';f.shared.checked=!!old?.shared;
  let picture=null,seq=0,ready=false;
  async function preview(){
-  const n=++seq;ready=false;picture=null;img.hidden=true;msg.textContent='';
+  const n=++seq;ready=false;picture=null;form.querySelector('.community-grid')?.remove();img.hidden=true;msg.textContent='';
   try{
    const code=f.code.value.trim(),file=f.photo.files[0];
    if(code&&!validCode(code)){msg.textContent='代碼格式應為 XXXXXX-XXXXXX-XXXXXX';return;}
    const src=code?deckSrc({code}):file?await photo(file):old&&!old.code?await manualPicture(c,old):'';
    if(!src||n!==seq)return;
-   img.src=src;await img.decode();if(n!==seq)return;
+   img.referrerPolicy='no-referrer';img.src=src;
+   try{await img.decode();}catch(e){
+    if(code&&await recipeGrid(c,code,img,()=>n===seq&&dialog===d)){
+     msg.textContent='已從官方牌表取得 60 張卡，請確認後儲存。';return;
+    }
+    throw e;
+   }if(n!==seq)return;
    picture=code?null:src;ready=true;img.hidden=false;msg.textContent='請確認卡表與選手相符再儲存。';
   }catch(e){if(n===seq)msg.textContent=f.code.value.trim()?'圖片暫時無法預覽，仍可儲存代碼。':'圖片讀取失敗，請重新選擇圖片。';}
  }
@@ -298,7 +333,7 @@ async function showHistory(host,id,tid,title){
    panel.innerHTML='<strong>歷史牌組 · 社群補登</strong><b>'+esc(r.deck_name)+'</b><small>'+esc(r.event_date)+' · '+esc(r.source)+'</small>';
    const btn=deckButton({...r,captured_at:true},()=>manualView(c,r));btn.querySelector('strong').remove();panel.append(btn);
    const src=await manualPicture(c,r);if(!valid())return;
-   const pic=document.createElement('img');pic.alt='社群卡表';pic.src=src;pic.onerror=()=>pic.remove();btn.prepend(pic);return;
+   const pic=document.createElement('img');pic.alt='社群卡表';pic.referrerPolicy='no-referrer';pic.onerror=()=>void recipeGrid(c,r.code,pic,valid);btn.prepend(pic);pic.src=src;return;
   }
   panel.innerHTML='<strong>歷史官方牌組</strong><b>'+esc(name(r))+'</b><small>'+esc(dateLabel(r))+'</small>';
   const button=deckButton(r,()=>openDeck(r,c,user,admin()));button.querySelector('strong')?.remove();panel.append(button);
