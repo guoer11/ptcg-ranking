@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "events": {
     "66987": {
       "event_id": "66987",
@@ -200,6 +200,73 @@
           "player_id": "tw46877625",
           "final_rank": 5,
           "preliminary_rank": 6
+        }
+      ]
+    },
+    "69892": {
+      "event_id": "69892",
+      "date": "2026-12-19",
+      "league": "Ultra",
+      "group": "Senior",
+      "source_type": "owner_entered_knockout",
+      "source_url": "https://tcg.sfc-jpn.jp/tourround.asp?tid=2458693&kno=7&Page=1&Sort=Number&Order=&znt=1",
+      "verification": "Authorized owner-entered final Top 8 placements; validated against the archived official preliminary Top 8. Pokémon Asia official results take priority.",
+      "results": [
+        {
+          "finish": "冠軍",
+          "points": 100,
+          "player_id": "tw66764215",
+          "final_rank": 1,
+          "preliminary_rank": 4
+        },
+        {
+          "finish": "亞軍",
+          "points": 75,
+          "player_id": "tw04996089",
+          "final_rank": 2,
+          "preliminary_rank": 6
+        },
+        {
+          "finish": "四強",
+          "points": 50,
+          "player_id": "tw08069127",
+          "final_rank": 3,
+          "preliminary_rank": 2
+        },
+        {
+          "finish": "四強",
+          "points": 50,
+          "player_id": "tw75131206",
+          "final_rank": 3,
+          "preliminary_rank": 8
+        },
+        {
+          "finish": "八強",
+          "points": 25,
+          "player_id": "tw54152249",
+          "final_rank": 5,
+          "preliminary_rank": 1
+        },
+        {
+          "finish": "八強",
+          "points": 25,
+          "player_id": "tw45957987",
+          "final_rank": 5,
+          "preliminary_rank": 3
+        },
+        {
+          "finish": "八強",
+          "points": 25,
+          "player_id": "tw32262790",
+          "final_rank": 5,
+          "preliminary_rank": 5
+        },
+        {
+          "finish": "八強",
+          "points": 25,
+          "player_id": "tw31006483",
+          "final_rank": 5,
+          "preliminary_rank": 7
         }
       ]
     }
