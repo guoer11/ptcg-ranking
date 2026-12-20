@@ -14,7 +14,7 @@ const read=p=>fs.readFileSync(p,'utf8');
  const png=new Uint8Array(32);png.set([137,80,78,71,13,10,26,10]);assert(isPng(png));assert(!isPng(new Uint8Array(32)));
  const handlers={},doc={getElementById:()=>({}),addEventListener:(n,f)=>handlers[n]=f,querySelectorAll:()=>[]};
  const calls=[];let events=[{event_id:'111',player_id:'tw22222222',code,event_date:'2026-10-03',deck_name:'N的索羅亞克',captured_at:'2026-10-03',image_path:code+'.png'}];
- const client={from(table){calls.push(table);const q={select(){return q},eq(){return q},order(){return q},range(){return Promise.resolve({data:events,error:null})},maybeSingle(){return Promise.resolve({data:{event_id:'111',official_deck_events:{event_date:'2026-11-21'}},error:null})}};return q;}};
+ const client={from(table){calls.push(table);if(table==="ranking_community_decks")return {select:()=>({eq:()=>({data:[],error:null})})};const q={select(){return q},eq(){return q},order(){return q},range(){return Promise.resolve({data:events,error:null})},maybeSingle(){return Promise.resolve({data:{event_id:'111',official_deck_events:{event_date:'2026-11-21'}},error:null})}};return q;}};
  const ctx={window:{},document:doc,pairingClient:client,pairingAuthorized:true,pairingAccessRole:'guest',pairingSession:{user:{id:'guest'}},console,URL,Date};
  doc.createElement=()=>({innerHTML:'',onclick:null});
  vm.runInNewContext(read('official-decks.js'),ctx);
@@ -31,7 +31,7 @@ const read=p=>fs.readFileSync(p,'utf8');
  assert.match(read('official-decks.js'),/\.lt\('event_date',date\)/);
  assert.match(read('official-decks.js'),/official-deck-images/);
  assert.match(read('deck-settings-ui.js'),/data-deck-settings-rule/);
- for(const p of ['index.html','pairing.html','history.html','tournaments.html'])assert.match(read(p),/official-decks\.js\?v=3\.5\.2-r2/);
+ for(const p of ['index.html','pairing.html','history.html','tournaments.html'])assert.match(read(p),/official-decks\.js\?v=3\.8\.0/);
  const ui=read('official-decks.js'),sql=read('supabase/migrations/20261127012819_official_deck_simple_priority_v340.sql');
  // Synthetic full, padded, transparent and empty images. Keep all content plus margin.
  const cropCtx=vm.createContext({});
