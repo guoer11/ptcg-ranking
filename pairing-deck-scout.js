@@ -168,7 +168,7 @@
   }
   function deckOptions(){return '<option value="">清單 ▾</option>'+deckCatalog.map(item=>'<option value="'+esc(item.name)+'">'+esc(item.name)+'</option>').join('');}
   function scoutDeckField(selected,attrs,label){
-    return '<div class="pairing-scout-deck-field"><input type="text" maxlength="40" autocomplete="off" class="pairing-scout-deck-input search-input" '+attrs+' value="'+esc(selected)+'" data-saved-deck="'+esc(selected)+'" aria-label="'+esc(label)+'" placeholder="輸入牌組名稱"><select class="pairing-scout-deck-choice" aria-label="從牌組清單選擇">'+deckOptions()+'</select></div>';
+    return '<div class="pairing-scout-deck-field"><input type="text" maxlength="40" autocomplete="off" class="pairing-scout-deck-input search-input" list="pairingScoutDeckSuggestions" '+attrs+' value="'+esc(selected)+'" data-saved-deck="'+esc(selected)+'" aria-label="'+esc(label)+'" placeholder="輸入牌組名稱"><select class="pairing-scout-deck-choice" aria-label="從牌組清單選擇">'+deckOptions()+'</select></div>';
   }
   function pendingScoutDeck(){
     return Array.from(document.querySelectorAll('#pairingScoutResult .pairing-scout-deck-input')).some(input=>input.value.trim()!==input.dataset.savedDeck);
@@ -390,6 +390,7 @@
 
     box.className = 'pairing-scout-result is-found';
     box.innerHTML = `
+      <datalist id="pairingScoutDeckSuggestions">${deckCatalog.map(item=>'<option value="'+esc(item.name)+'"></option>').join('')}</datalist>
       <div class="pairing-scout-result-head"><strong>第 ${esc(match.table || table)} 桌</strong><span>Round ${esc(data.round || '—')} · TID ${esc(data.tid || '—')}</span></div>
       ${pairSaved?.conflict?`<div class="pairing-scout-message error">同桌牌組紀錄有衝突，暫不列入統計。${typeof pairingAccessRole!=='undefined'&&pairingAccessRole==='admin'?'<button type="button" class="secondary-btn" id="pairingResolvePair">選擇採用的登記</button>':''}</div>`:''}
       <label class="pairing-scout-unknown-toggle">

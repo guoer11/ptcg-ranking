@@ -12,6 +12,8 @@ vm.runInContext(s.slice(s.indexOf('  function scoutDeckName('),s.indexOf('  func
  await assert.rejects(ctx.ensureScoutCatalog('   ',()=>valid),/1 至 40/);
  valid=false;await assert.rejects(ctx.ensureScoutCatalog('不應新增',()=>valid),/已變更/);
  assert.match(ctx.scoutDeckField('舊紀錄','data-test="1"','玩家'),/value="舊紀錄"/);
+ assert.match(ctx.scoutDeckField('','data-test="1"','玩家'),/list="pairingScoutDeckSuggestions"/);
+ assert.match(s,/<datalist id="pairingScoutDeckSuggestions">/);
  assert.match(s,/await saveScout\(data.tid,data.round/);assert.match(s,/await savePairObservation\(data.tid,data.round/);
  assert.match(s,/pendingScoutDeck\(\)/);assert.match(d,/rpc\('merge_pairing_deck'/);
  assert.match(d,/if\(busy\|\|!admin\|\|!session\)return;/);
