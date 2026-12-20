@@ -64,6 +64,9 @@ async function latestRow(tid,title,id,c){
  if(!date)return {unknownDate:true,row:null};
  // Never use a same-day/future recipe as historical scouting.
  const rows=check(await c.from('official_deck_index').select(columns).eq('player_id',id).lt('event_date',date).order('event_date',{ascending:false}).order('event_id',{ascending:false}).limit(1))||[];
+ const {data:manual}=await c.from(manualTable).select(manualFields).eq('player_id',id).neq('tid',String(tid)).lt('event_date',date).order('event_date',{ascending:false}).limit(1);
+ const recent=manual?.[0];
+ if(recent&&(!rows[0]||recent.event_date>rows[0].event_date))return {row:recent};
  return {row:rows[0]||null};
 }
 async function imageUrl(row,c,user){
@@ -166,6 +169,78 @@ function deckButton(r,onOpen){
  button.onclick=onOpen;
  return button;
 }
+const manualTable='ranking_community_decks';
+const manualFields='tid,player_id,event_date,title,deck_name,code,source,link,shared';
+const deckSrc=r=>r.picture||(validCode(r.code)?'https://asia.pokemon-card.com/tw/deck-img/'+r.code+'.png':'');
+async function manualPicture(c,r){
+ if(r.code)return deckSrc(r);
+ return check(await c.from(manualTable).select('picture').eq('tid',r.tid).eq('player_id',r.player_id).single()).picture;
+}
+function manualView(c,r){
+ const d=newDialog('社群牌組 · '+r.deck_name),b=d.querySelector('.official-deck-dialog-body');
+ b.innerHTML='<p>'+esc(r.title)+' · '+esc(r.player_id)+'</p><p>'+esc(r.source)+' '+esc(r.code||'')+'</p><img style="width:100%;cursor:zoom-in" alt="社群卡表"><p role="status"></p>';
+ const img=b.querySelector('img'),fail=()=>b.querySelector('[role=status]').textContent='圖片讀取失敗';
+ img.onclick=()=>img.style.width=img.style.width==='100%'?'180%':'100%';
+ img.onerror=fail;manualPicture(c,r).then(src=>{if(d.isConnected)img.src=src;}).catch(fail);
+ if(/^https:\/\//i.test(r.link||'')){const a=document.createElement('a');a.href=r.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='查看原文';b.append(a);}
+}
+async function photo(file){
+ if(file.size>15000000)throw Error('請選擇 15 MB 以下的圖片');
+ const img=await createImageBitmap(file),canvas=document.createElement('canvas');
+ const scale=Math.min(1,2000/Math.max(img.width,img.height));
+ canvas.width=img.width*scale;canvas.height=img.height*scale;
+ canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);img.close();
+ const data=canvas.toDataURL('image/jpeg',0.86);
+ if(data.length>2000000)throw Error('圖片過大，請裁切卡表後重試');
+ return data;
+}
+function manualEdit(c,root,tid,id,old,player){
+ const title=old?.title||Array.from(document.getElementById('matchArchiveEvent')?.options||[]).find(x=>x.value===tid)?.textContent||'TID '+tid;
+ const d=newDialog(old?'管理社群牌組':'補登社群牌組'),b=d.querySelector('.official-deck-dialog-body');
+ b.innerHTML='<strong>'+esc(player)+' · '+esc(id)+'</strong><p>'+esc(title)+'</p>'+
+ '<form style="display:grid;gap:12px"><label>賽事日期<input name="day" type="date" required></label>'+
+ '<label>牌組名稱<input name="deck" required maxlength="100"></label>'+
+ '<a href="https://guoer11.github.io/ptcg-deck-analysis/" target="_blank" rel="noopener">開啟牌組分析站編輯牌組 ↗</a>'+
+ '<label>台灣官方牌組代碼<input name="code" placeholder="XXXXXX-XXXXXX-XXXXXX"></label>'+
+ '<label>或上傳卡表圖片<input name="photo" type="file" accept="image/*"></label>'+
+ '<img hidden style="max-width:100%" alt="卡表預覽">'+
+ '<label>來源<input name="source" required maxlength="100"></label><label>原文網址（選填）<input type="url" name="link" placeholder="https://"></label>'+
+ '<label><input type="checkbox" name="shared"> 分享給授權者（含來源與網址）</label>'+
+ '<p role="status"></p><button class="primary-btn">儲存牌組</button></form>';
+ const form=b.querySelector('form'),f=form.elements,msg=form.querySelector('p'),img=form.querySelector('img');
+ for(const label of form.querySelectorAll('label:not(:last-of-type)'))label.style.cssText='display:grid;gap:5px;min-width:0';
+ for(const x of form.querySelectorAll('input:not([type=checkbox])'))x.style.cssText='width:100%;min-width:0;padding:10px;border:1px solid #bacde0;border-radius:9px;font-size:16px';
+ f.day.value=old?.event_date||parseDate(title);f.deck.value=old?.deck_name||'';f.code.value=old?.code||'';
+ f.source.value=old?.source||'FB · GS ball Tank Team（金球戰車）';f.link.value=old?.link||'';f.shared.checked=!!old?.shared;
+ let picture=null,seq=0,ready=false;
+ async function preview(){
+  const n=++seq;ready=false;img.hidden=true;msg.textContent='';
+  try{
+   const code=f.code.value.trim(),file=f.photo.files[0];
+   if(code&&!validCode(code))throw Error('請貼上完整的三段式台灣牌組代碼');
+   const src=code?deckSrc({code}):file?await photo(file):old&&!old.code?await manualPicture(c,old):'';
+   if(!src||n!==seq)return;
+   img.src=src;await img.decode();if(n!==seq)return;
+   picture=code?null:src;ready=true;img.hidden=false;msg.textContent='請確認卡表與選手相符再儲存。';
+  }catch(e){if(n===seq)msg.textContent='無法預覽，請檢查代碼或圖片。';}
+ }
+ f.code.oninput=()=>{f.photo.value='';void preview();};f.photo.onchange=()=>{f.code.value='';void preview();};if(old)void preview();
+ async function write(remove){
+  const row={tid,player_id:id,title,event_date:f.day.value,deck_name:f.deck.value.trim(),code:f.code.value.trim()||null,picture,shared:f.shared.checked,source:f.source.value.trim(),link:f.link.value.trim()};
+  if(!remove&&(!ready||!row.deck_name||!row.source||(row.link&&!/^https:\/\//i.test(row.link)))){msg.textContent='請確認圖片預覽、名稱、來源及 HTTPS 網址。';return;}
+  if(!admin()||form.dataset.busy)return;
+  form.dataset.busy='1';msg.textContent='處理中…';
+  try{
+   const db=c.from(manualTable);
+   check(await (remove?db.delete().eq('tid',tid).eq('player_id',id):old?db.update(row).eq('tid',tid).eq('player_id',id):db.insert(row)).select('tid').single());
+   historyCache.clear();if(dialog===d)closeDialog();
+   if(root.isConnected&&document.getElementById('matchArchiveEvent')?.value===tid)void renderArchive(root,tid);
+  }catch(e){msg.textContent='操作失敗，請重新查詢後再試。';delete form.dataset.busy;}
+ }
+ form.onsubmit=e=>{e.preventDefault();void write(false);};
+ if(old){const del=document.createElement('button');del.className='secondary-btn';del.textContent='刪除補登';del.onclick=()=>{if(confirm('確定刪除這筆社群牌組？'))void write(true);};b.append(del);}
+}
+
 async function renderArchive(root,tid){return renderCells(root,'tid:'+tid,c=>archivedRows(tid,c));}
 async function renderEvent(root,eventId){return renderCells(root,'event:'+eventId,c=>eventRows(eventId,c));}
 async function renderCells(root,key,load){
@@ -177,12 +252,27 @@ async function renderCells(root,key,load){
  try{
   const result=await fetchCached(eventCache,user+':'+key,()=>load(c));
   if(!valid())return;
+  const tid=key.startsWith('tid:')?key.slice(4):'';
+  const manual=tid?await c.from(manualTable).select(manualFields).eq('tid',tid):{};
+  if(!valid())return;
+  const extras=new Map((manual.data||[]).map(r=>[r.player_id,r]));
+  if(tid){const th=root.querySelector('thead th:nth-child(4)');if(th)th.textContent='完整牌組';}
   const byId=new Map(result.rows.map(r=>[r.player_id,r]));
   for(const cell of cells){
    const r=byId.get(cell.dataset.officialPlayer);
    cell.replaceChildren();
+   const id=cell.dataset.officialPlayer,extra=extras.get(id);
    if(r)cell.append(deckButton(r,()=>openDeck(r,c,user,admin())));
+   else if(extra)cell.append(deckButton({...extra,deck_name:'社群 · '+extra.deck_name,captured_at:true},()=>manualView(c,extra)));
    else {cell.textContent='—';cell.title=result.mapped?'目前無已發現的官方牌組':'此封存賽事尚未確認官方活動對應';}
+   if(tid&&admin()&&validId(id)&&(!r||extra)){
+    const edit=document.createElement('button');edit.type='button';edit.className='secondary-btn';
+    edit.style.cssText='padding:6px;font-size:13px;margin-top:5px;white-space:normal';
+    edit.textContent=manual.error?'補登讀取失敗':extra?(r?(r.code===extra.code?'官方已收錄':'核對補登'):'管理補登'):'＋補登';
+    edit.disabled=!!manual.error;
+    const player=cell.closest('tr')?.cells[1]?.querySelector('strong')?.textContent||'';
+    edit.onclick=()=>manualEdit(c,root,tid,id,extra,player);cell.append(edit);
+   }
   }
  }catch(e){if(valid())cells.forEach(cell=>{cell.textContent='讀取失敗';cell.title=String(e.message||e);});}
 }
@@ -196,7 +286,13 @@ async function showHistory(host,id,tid,title){
   const data=await fetchCached(historyCache,user+':'+tid+':'+id+':'+title,()=>latestRow(tid,title,id,c));
   if(!valid())return;
   const r=data.row;
-  if(!r){panel.innerHTML='<strong>歷史官方牌組</strong><small>'+ (data.unknownDate?'賽事日期待確認':'尚無已封存的官方牌組紀錄')+'</small>';return;}
+  if(!r){panel.innerHTML='<strong>歷史官方牌組</strong><small>'+ (data.unknownDate?'賽事日期待確認':'尚無歷史牌組紀錄')+'</small>';return;}
+  if(r.tid){
+   panel.innerHTML='<strong>歷史牌組 · 社群補登</strong><b>'+esc(r.deck_name)+'</b><small>'+esc(r.event_date)+' · '+esc(r.source)+'</small>';
+   const btn=deckButton({...r,captured_at:true},()=>manualView(c,r));btn.querySelector('strong').remove();panel.append(btn);
+   const src=await manualPicture(c,r);if(!valid())return;
+   const pic=document.createElement('img');pic.alt='社群卡表';pic.src=src;pic.onerror=()=>pic.remove();btn.prepend(pic);return;
+  }
   panel.innerHTML='<strong>歷史官方牌組</strong><b>'+esc(name(r))+'</b><small>'+esc(dateLabel(r))+'</small>';
   const button=deckButton(r,()=>openDeck(r,c,user,admin()));button.querySelector('strong')?.remove();panel.append(button);
   if(r.preview_path){
