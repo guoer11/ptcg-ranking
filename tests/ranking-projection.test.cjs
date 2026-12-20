@@ -11,7 +11,7 @@ const knockout = JSON.parse(fs.readFileSync('data/knockout_results.json','utf8')
   let activePrelim=prelim, activeKnockout=knockout, activeTournaments=tournaments;
   const mockEvents = (t,id) => {
     const groups=new Set(t.events.map(e=>e.group));
-    if(groups.size>1)t={...t,events:t.events.filter(e=>e.group==='Junior')};
+    if(groups.has('Master')||(groups.has('Senior')&&groups.has('Junior')))t={...t,events:t.events.filter(e=>e.group==='Junior'||(e.group==='Open'&&e.league==='Great'))};
     const out = [];
     for (const e of t.events) {
       for (const result of e.results || []) {
@@ -42,7 +42,11 @@ const knockout = JSON.parse(fs.readFileSync('data/knockout_results.json','utf8')
   vm.runInNewContext(source,sandbox,{filename:'ranking-projection.js'});
   const math=win.PTCGProjectionMath;
   assert.equal(math.projectPlayer({points:100},[{points:100},{points:20,resultStatus:'estimated'}]).points,120);
-  assert.equal(math.projectPlayer({points:100},[{points:20,resultStatus:'estimated'}]).points,120);
+  assert.equal(math.projectPlayer({points:100},[{points:20,resultStatus:'estimated'}]).points,100);
+  assert.equal(math.projectPlayer({points:100},[{points:20,resultStatus:'estimated'}]).uncertainCap,true);
+  assert.equal(math.projectPlayer({points:207},[50,50,25,20,20,15,15,12].map(points=>({points})).concat({points:25,resultStatus:'estimated'})).points,220);
+  assert.equal(math.projectPlayer({points:174},[100,20,20,12,10,4,4,4].map(points=>({points})).concat({points:50,resultStatus:'estimated'})).points,220);
+  assert.equal(math.projectPlayer({points:103},[20,20,20,15,8,8,6,6].map(points=>({points})).concat({points:100,resultStatus:'estimated'})).points,197);
   const eight=Array(8).fill(0).map((_,i)=>({points:100-i*10}));
   assert.equal(math.projectPlayer({points:520},eight.concat({points:90,resultStatus:'estimated'})).points,580);
   assert.equal(math.projectPlayer({points:80},[{points:30},{points:25},{points:20},{points:15}]).points,90);
@@ -62,6 +66,8 @@ const knockout = JSON.parse(fs.readFileSync('data/knockout_results.json','utf8')
     assert.equal(row.officialRank,official.rank);
     assert.equal(row.officialPoints,Number(official.points));
     assert(row.points>=row.officialPoints,'official score must never decrease');
+    const expectedBest=win.calculatedTop8(mockEvents(tournaments,String(official.player_id).toLowerCase())).total;
+    assert.equal(row.points,Math.max(Number(official.points),expectedBest),'ranking must use detail Best 8: '+official.player_id);
   }
   const officialIds=new Set(ranking.groups.Junior.map(row=>String(row.player_id).toLowerCase()));
   const candidateIds=new Set();
@@ -103,11 +109,12 @@ const knockout = JSON.parse(fs.readFileSync('data/knockout_results.json','utf8')
   assert(!fixtureById.has('tw90000004'),'unranked zero-point player excluded');
   assert.equal(fixtureById.get('tw90000005').points,25);
   assert.equal(JSON.stringify(fixtureOfficial),fixtureBefore);
-  activeTournaments={season:'2026-27',events:[{event_id:'s',group:'Senior',results:[]},{event_id:'j',group:'Junior',results:[]}]};
+  activeTournaments={season:'2026-27',events:[{event_id:'s',group:'Senior',results:[]},{event_id:'j',group:'Junior',results:[]},{event_id:'open',group:'Open',league:'Great',results:[{player_id:'tw90000001',points:12},{player_id:'tw90000003',points:20}]},{event_id:'old',group:'Open',league:'Great',season:'2025-26',results:[{player_id:'tw90000001',points:99}]}]};
   activePrelim={events:{s:{group:'Senior',standings:[{player_id:'tw90000001',points:20}]},j:{group:'Junior',standings:[{player_id:'tw90000001',points:100},{player_id:'tw90000002',points:25}]}}};
   activeKnockout={events:{}};
   const seniorRows=await win.buildProjectedRankingRows([],'Senior');
-  assert.equal(seniorRows.length,1);assert.equal(seniorRows[0].points,20);
+  assert.equal(seniorRows.length,1);assert.equal(seniorRows[0].points,32);
+  assert(!seniorRows.some(row=>row.player_id==='tw90000003'),'Open-only player must not be assigned to an unknown division');
   await assert.rejects(win.buildProjectedRankingRows([],'Master'),/Unsupported/);
   console.log('PASS: official immutable, score estimates, tie rank, Best 8, new scored players, group isolation');
 })().catch(err=>{console.error(err);process.exitCode=1;});

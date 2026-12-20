@@ -14,9 +14,8 @@
     return rows;
   }
 
-  // If our published official event records fully reconcile to the official ranking,
-  // calculate the full Best 8 replacement; otherwise keep the official score as
-  // baseline and label the increment provisional (it can overestimate a full Best 8).
+  // Share the player's detailed Best 8 calculation. Never append new LP to an
+  // aggregate official score when the individual official results are incomplete.
   function projectPlayer(official, knownEvents) {
     const officialPoints = Number.isFinite(Number(official?.points)) ? Number(official.points) : 0;
     const published = knownEvents.filter(row => row.resultStatus == null
@@ -26,18 +25,12 @@
       && typeof row.points === 'number' && row.points > 0);
     const officialKnownTop8 = window.calculatedTop8(published).total;
     const combinedKnownTop8 = window.calculatedTop8(published.concat(newEvents)).total;
-    let total = officialPoints, uncertainCap = false;
-    if (officialKnownTop8 >= officialPoints && (published.length || newEvents.length)) {
-      // Some individual official event scores were published before the overall ranking.
-      total = Math.max(officialPoints, combinedKnownTop8);
-      uncertainCap = officialKnownTop8 > officialPoints;
-    } else if (newEvents.length) {
-      total = officialPoints + newEvents.reduce((sum,row)=>sum + row.points,0);
-      uncertainCap = true;
-    }
-    // Unranked players are included only once a positive, identified result exists.
-    return {points:Math.max(officialPoints,total), officialPoints,
-      gained:Math.max(0,total-officialPoints), uncertainCap,
+    // If records are incomplete, keep the official score as a conservative floor,
+    // not a sum of an unknown Best 8 plus new results. Mark it as provisional.
+    const total=Math.max(officialPoints,combinedKnownTop8);
+    return {points:total,officialPoints,
+      gained:Math.max(0,total-officialPoints),
+      uncertainCap:officialKnownTop8!==officialPoints,
       countedEvents:newEvents.length};
   }
 
@@ -57,6 +50,11 @@
     const allEvents = tournaments.events.filter(event =>
       event.group === group
       && (!newSeason || !event.season || String(event.season) === newSeason));
+    // Great Ball League is Open: its LP belongs to the same player across
+    // age divisions. Include it in scoring, not in group membership discovery.
+    const scoringEvents=tournaments.events.filter(event=>
+      (event.group===group || (event.group==='Open'&&event.league==='Great'))
+      && (!newSeason || !event.season || String(event.season)===newSeason));
     const eventById = new Map(allEvents.map(event=>[String(event.event_id),event]));
     for (const event of allEvents) {
       for (const row of (event.results || [])) {
@@ -76,7 +74,7 @@
     for (const id of candidates) {
       if (!/^tw\d{6,12}$/.test(id)) continue;
       const official = existing.get(id);
-      const events = window.calculatedEventsForPlayer({...tournaments,events:allEvents},id);
+      const events = window.calculatedEventsForPlayer({...tournaments,events:scoringEvents},id);
       const estimate = projectPlayer(official,events);
       if (!official && estimate.points <= 0) continue;
       const name = official?.name || identityFor(id)?.real_name || id;
