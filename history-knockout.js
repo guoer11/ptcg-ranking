@@ -29,6 +29,11 @@
     el.textContent=message;
     el.dataset.error=failed?'1':'0';
   }
+  function ultraTop8Group(title){
+    if(!/(UBL|高級球|Ultra)/i.test(title)||/(大師組|Master)/i.test(title))return '';
+    const junior=/(孩童|Junior)/i.test(title),senior=/(少年|Senior)/i.test(title);
+    return junior===senior?'':junior?'Junior':'Senior';
+  }
   function getTop(archive){
     const rows=archive?.final?.standings;
     if(!Array.isArray(rows)||rows.length<9)return null;
@@ -220,7 +225,8 @@
     if(!panel)return;
     const top=getTop(archive);
     const title=String(archive?.event?.title||'');
-    if(!top||!/(UBL|高級球)/i.test(title)||!/(孩童|Junior)/i.test(title)
+    const group=ultraTop8Group(title);
+    if(!top||!group
         ||!archive?.event?.final_seen_at){if(isLive())showLiveEmpty('等待預賽最終排名');else{panel.hidden=true;current=null;eventId='';}return;}
     // Do not overwrite the owner's unsaved selections when changing only the
     // viewed Round of the same archived event.
@@ -246,10 +252,10 @@
       if(request!==generation)return;
       knockoutCache=oldKnockout;tournamentsCache=tournaments;
       const source=(sources.sources||[]).find(x=>String(x.tid)===String(tid)
-        &&x.league==='Ultra'&&x.group==='Junior');
+        &&x.league==='Ultra'&&x.group===group);
       
       const match=(tournaments.events||[]).find(e=>String(e.event_id)===String(source?.event_id||'')
-        &&e.league==='Ultra'&&e.group==='Junior');
+        &&e.league==='Ultra'&&e.group===group);
       eventId=match?String(source.event_id):'';
       const configured=archive.knockout?.podium?.results
         ||oldKnockout.events?.[eventId]?.results||[];

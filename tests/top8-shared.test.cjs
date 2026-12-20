@@ -31,7 +31,7 @@ assert.match(src,/const member=await requireMember\(req\)/);
 assert.match(read('supabase/functions/ptcg-github-trigger/index.ts'),/Top 8 conflict or incomplete bracket/);
 for(const p of ['pairing.html','history.html']){
  assert.match(read(p),/id="historyKnockoutPanel"/);
- assert.match(read(p),/history-knockout\.js\?v=3\.0\.0-top8/);
+ assert.match(read(p),/history-knockout\.js\?v=3\.10\.0-top8/);
 }
 assert.doesNotMatch(read('pairing.html'),/id="historyKnockoutLegacy"/);
 const ui=read('history-knockout.js');

@@ -10,16 +10,18 @@ const knockout = JSON.parse(fs.readFileSync('data/knockout_results.json','utf8')
 (async () => {
   let activePrelim=prelim, activeKnockout=knockout, activeTournaments=tournaments;
   const mockEvents = (t,id) => {
+    const groups=new Set(t.events.map(e=>e.group));
+    if(groups.size>1)t={...t,events:t.events.filter(e=>e.group==='Junior')};
     const out = [];
-    for (const e of t.events.filter(e=>e.group === 'Junior')) {
+    for (const e of t.events) {
       for (const result of e.results || []) {
         if (String(result.player_id).toLowerCase() === id && result.points>0)
           out.push({points:result.points, resultStatus:undefined});
       }
     }
     for (const [eventId,p] of Object.entries(activePrelim.events)) {
-      const event=t.events.find(e=>String(e.event_id)===eventId && e.group==='Junior');
-      if (!event || event.results?.length || p.group!=='Junior') continue;
+      const event=t.events.find(e=>String(e.event_id)===eventId);
+      if (!event || event.results?.length || p.group!==event.group) continue;
       const player = p.standings.find(x=>x.player_id===id);
       const bracket = activeKnockout.events[eventId]?.results.find(x=>x.player_id===id);
       if (bracket) out.push({points:bracket.points,resultStatus:'knockout-estimated'});
@@ -101,5 +103,11 @@ const knockout = JSON.parse(fs.readFileSync('data/knockout_results.json','utf8')
   assert(!fixtureById.has('tw90000004'),'unranked zero-point player excluded');
   assert.equal(fixtureById.get('tw90000005').points,25);
   assert.equal(JSON.stringify(fixtureOfficial),fixtureBefore);
-  console.log('PASS: official immutable, score estimates, tie rank, Best 8, new scored players');
+  activeTournaments={season:'2026-27',events:[{event_id:'s',group:'Senior',results:[]},{event_id:'j',group:'Junior',results:[]}]};
+  activePrelim={events:{s:{group:'Senior',standings:[{player_id:'tw90000001',points:20}]},j:{group:'Junior',standings:[{player_id:'tw90000001',points:100},{player_id:'tw90000002',points:25}]}}};
+  activeKnockout={events:{}};
+  const seniorRows=await win.buildProjectedRankingRows([],'Senior');
+  assert.equal(seniorRows.length,1);assert.equal(seniorRows[0].points,20);
+  await assert.rejects(win.buildProjectedRankingRows([],'Master'),/Unsupported/);
+  console.log('PASS: official immutable, score estimates, tie rank, Best 8, new scored players, group isolation');
 })().catch(err=>{console.error(err);process.exitCode=1;});

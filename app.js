@@ -25,7 +25,7 @@ let projectedRankingRows = null;
 let projectionRequestId = 0;
 
 function isProjectedView() {
-  return activeGroup === 'Junior' && rankingView === 'trial';
+  return ['Junior','Senior'].includes(activeGroup) && rankingView === 'trial';
 }
 
 function displayedRankingRows() {
@@ -36,7 +36,7 @@ function displayedRankingRows() {
 function updateRankingModeButtons() {
   const mode = document.getElementById('rankingModeSwitch');
   if (!mode) return;
-  mode.hidden = activeGroup !== 'Junior';
+  mode.hidden = !['Junior','Senior'].includes(activeGroup);
   for (const button of mode.querySelectorAll('[data-ranking-mode]')) {
     const active = button.dataset.rankingMode === rankingView;
     button.setAttribute('aria-pressed', String(active));
@@ -54,8 +54,9 @@ async function refreshProjectedRanking() {
     if (typeof window.buildProjectedRankingRows !== 'function') {
       throw new Error('試算模組尚未載入');
     }
-    const rows = await window.buildProjectedRankingRows(rankingData.groups.Junior || []);
-    if (requestId !== projectionRequestId || !isProjectedView()) return;
+    const group=activeGroup;
+    const rows = await window.buildProjectedRankingRows(rankingData.groups[group] || [],group);
+    if (requestId !== projectionRequestId || group!==activeGroup || !isProjectedView()) return;
     projectedRankingRows = rows;
     renderRanking();
   } catch (error) {
@@ -703,9 +704,12 @@ document.querySelectorAll('.tab').forEach(button => {
     document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
     button.classList.add('active');
     activeGroup = button.dataset.group;
+    ++projectionRequestId;
+    projectedRankingRows=null;
     updateRankingModeButtons();
     updateSummary();
-    renderRanking();
+    if(isProjectedView())void refreshProjectedRanking();
+    else renderRanking();
   });
 });
 

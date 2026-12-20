@@ -1,4 +1,4 @@
-/* v2.5.0: optional projected Junior ranking; never modifies official ranking.json. */
+/* v2.5.0: optional projected Junior/Senior ranking; never modifies official ranking.json. */
 (() => {
   'use strict';
   function rankPlayers(entries) {
@@ -41,7 +41,8 @@
       countedEvents:newEvents.length};
   }
 
-  async function buildProjectedRankingRows(officialRows) {
+  async function buildProjectedRankingRows(officialRows,group='Junior') {
+    if (!['Junior','Senior'].includes(group)) throw new Error('Unsupported projection group');
     if (!Array.isArray(officialRows)) throw new Error('官方排行榜資料異常');
     if (typeof window.loadPreliminaryForRanking !== 'function') {
       throw new Error('官方賽事試算尚未初始化');
@@ -54,7 +55,7 @@
     const candidates = new Set(existing.keys());
     const newSeason = String(tournaments.season || '');
     const allEvents = tournaments.events.filter(event =>
-      event.group === 'Junior'
+      event.group === group
       && (!newSeason || !event.season || String(event.season) === newSeason));
     const eventById = new Map(allEvents.map(event=>[String(event.event_id),event]));
     for (const event of allEvents) {
@@ -66,7 +67,7 @@
     }
     for (const [eventId,source] of Object.entries(preliminary.events)) {
       if (!eventById.has(eventId)) continue;
-      if (source.group !== 'Junior' || !Array.isArray(source.standings)) continue;
+      if (source.group !== group || !Array.isArray(source.standings)) continue;
       for (const row of source.standings) {
         if (/^tw\d{6,12}$/i.test(String(row.player_id))) candidates.add(row.player_id.toLowerCase());
       }
@@ -75,7 +76,7 @@
     for (const id of candidates) {
       if (!/^tw\d{6,12}$/.test(id)) continue;
       const official = existing.get(id);
-      const events = window.calculatedEventsForPlayer(tournaments,id);
+      const events = window.calculatedEventsForPlayer({...tournaments,events:allEvents},id);
       const estimate = projectPlayer(official,events);
       if (!official && estimate.points <= 0) continue;
       const name = official?.name || identityFor(id)?.real_name || id;
