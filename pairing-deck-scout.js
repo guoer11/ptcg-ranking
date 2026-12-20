@@ -166,7 +166,22 @@
     if(!item)throw new Error('新牌組尚未加入清單，請再試一次。');
     return item.name;
   }
-  function deckOptions(){return '<option value="">清單 ▾</option>'+deckCatalog.map(item=>'<option value="'+esc(item.name)+'">'+esc(item.name)+'</option>').join('');}
+  function scoutSearchKey(value){return String(value||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,'');}
+  function filteredScoutDecks(query=''){
+    const key=scoutSearchKey(query);
+    return deckCatalog.filter(item=>!key||scoutSearchKey(item.name).includes(key));
+  }
+  function deckOptions(query=''){
+    const rows=filteredScoutDecks(query);
+    const title=!scoutSearchKey(query)?'清單 ▾':rows.length?'清單 '+rows.length:'無符合';
+    return '<option value="">'+title+'</option>'+rows.map(item=>'<option value="'+esc(item.name)+'">'+esc(item.name)+'</option>').join('');
+  }
+  function filterScoutChoice(input,choice){
+    if(!choice)return;
+    const query=input.value,rows=filteredScoutDecks(query);
+    choice.innerHTML=deckOptions(query);choice.value='';
+    choice.setAttribute('aria-label',scoutSearchKey(query)?'牌組清單：'+rows.length+' 個符合項目':'從牌組清單選擇');
+  }
   function scoutDeckField(selected,attrs,label){
     return '<div class="pairing-scout-deck-field"><input type="text" maxlength="40" autocomplete="off" class="pairing-scout-deck-input search-input" list="pairingScoutDeckSuggestions" '+attrs+' value="'+esc(selected)+'" data-saved-deck="'+esc(selected)+'" aria-label="'+esc(label)+'" placeholder="輸入牌組名稱"><select class="pairing-scout-deck-choice" aria-label="從牌組清單選擇">'+deckOptions()+'</select></div>';
   }
@@ -180,7 +195,10 @@
   function bindScoutField(input,onSave,onChoice=onSave){
     if(!input)return;
     const choice=input.parentElement.querySelector('select');
-    choice?.addEventListener('change',()=>{if(!choice.value)return;input.value=choice.value;choice.value='';void onChoice();});
+    const filter=()=>filterScoutChoice(input,choice);
+    input.addEventListener('input',filter);
+    input.addEventListener('compositionend',filter);
+    choice?.addEventListener('change',()=>{if(!choice.value)return;input.value=choice.value;filter();void onChoice();});
     input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229){event.preventDefault();void onSave();}});
   }
 
