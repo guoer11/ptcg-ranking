@@ -22,6 +22,14 @@
       "league": "Ultra",
       "group": "Junior",
       "ranking_type": "preliminary"
+    },
+    {
+      "event_id": "69892",
+      "tid": "2458693",
+      "league": "Ultra",
+      "group": "Senior",
+      "ranking_type": "preliminary",
+      "confirmed_last_round": 7
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T15:35:28+08:00",
+  "updated_at": "2026-12-20T20:56:24+08:00",
   "events": {
     "66987": {
       "event_id": "66987",
@@ -1005,6 +1005,654 @@
         {
           "player_id": "tw58053348",
           "rank": 77,
+          "points": 0,
+          "status": "estimated"
+        }
+      ]
+    },
+    "69892": {
+      "event_id": "69892",
+      "tid": "2458693",
+      "league": "Ultra",
+      "group": "Senior",
+      "date": "2026-12-19",
+      "ranking_type": "preliminary",
+      "participants": 106,
+      "source_url": "https://tcg.sfc-jpn.jp/tourround.asp?tid=2458693&kno=7&Page=1&Sort=Number&Order=&znt=1",
+      "standings": [
+        {
+          "player_id": "tw54152249",
+          "rank": 1,
+          "points": null,
+          "status": "pending-final"
+        },
+        {
+          "player_id": "tw08069127",
+          "rank": 2,
+          "points": null,
+          "status": "pending-final"
+        },
+        {
+          "player_id": "tw45957987",
+          "rank": 3,
+          "points": null,
+          "status": "pending-final"
+        },
+        {
+          "player_id": "tw66764215",
+          "rank": 4,
+          "points": null,
+          "status": "pending-final"
+        },
+        {
+          "player_id": "tw32262790",
+          "rank": 5,
+          "points": null,
+          "status": "pending-final"
+        },
+        {
+          "player_id": "tw04996089",
+          "rank": 6,
+          "points": null,
+          "status": "pending-final"
+        },
+        {
+          "player_id": "tw31006483",
+          "rank": 7,
+          "points": null,
+          "status": "pending-final"
+        },
+        {
+          "player_id": "tw75131206",
+          "rank": 8,
+          "points": null,
+          "status": "pending-final"
+        },
+        {
+          "player_id": "tw74070399",
+          "rank": 9,
+          "points": 20,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw94001188",
+          "rank": 10,
+          "points": 20,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw09225755",
+          "rank": 11,
+          "points": 20,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw24120338",
+          "rank": 12,
+          "points": 20,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw82187253",
+          "rank": 13,
+          "points": 20,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw75574191",
+          "rank": 14,
+          "points": 20,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw63803647",
+          "rank": 15,
+          "points": 20,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw71446090",
+          "rank": 16,
+          "points": 20,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw78670690",
+          "rank": 17,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw26186753",
+          "rank": 18,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw91113369",
+          "rank": 19,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw69404327",
+          "rank": 20,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw48910239",
+          "rank": 21,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw54462001",
+          "rank": 22,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw77919530",
+          "rank": 23,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw40017812",
+          "rank": 24,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw48530621",
+          "rank": 25,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw70889763",
+          "rank": 26,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw80275315",
+          "rank": 27,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw87203702",
+          "rank": 28,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw99589299",
+          "rank": 29,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw50023354",
+          "rank": 30,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw27088222",
+          "rank": 31,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw81124094",
+          "rank": 32,
+          "points": 15,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw65972314",
+          "rank": 33,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw18142838",
+          "rank": 34,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw06637395",
+          "rank": 35,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw66007671",
+          "rank": 36,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw04530685",
+          "rank": 37,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw67216298",
+          "rank": 38,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw42163963",
+          "rank": 39,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw08952821",
+          "rank": 40,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw91677599",
+          "rank": 41,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw12360786",
+          "rank": 42,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw91466649",
+          "rank": 43,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw54665545",
+          "rank": 44,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw96234784",
+          "rank": 45,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw71084142",
+          "rank": 46,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw38952785",
+          "rank": 47,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw20495370",
+          "rank": 48,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw36271539",
+          "rank": 49,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw09082546",
+          "rank": 50,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw71436352",
+          "rank": 51,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw36617899",
+          "rank": 52,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw56330905",
+          "rank": 53,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw49924330",
+          "rank": 54,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw25540877",
+          "rank": 55,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw81419386",
+          "rank": 56,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw54526787",
+          "rank": 57,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw55391620",
+          "rank": 58,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw62205605",
+          "rank": 59,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw04232774",
+          "rank": 60,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw89973725",
+          "rank": 61,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw17005050",
+          "rank": 62,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw98510615",
+          "rank": 63,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw44293844",
+          "rank": 64,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw61155211",
+          "rank": 65,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw15567133",
+          "rank": 66,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw81357440",
+          "rank": 67,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw09068225",
+          "rank": 68,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw95718259",
+          "rank": 69,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw97139567",
+          "rank": 70,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw71024012",
+          "rank": 71,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw17190726",
+          "rank": 72,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw92318109",
+          "rank": 73,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw53413653",
+          "rank": 74,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw45192251",
+          "rank": 75,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw65988397",
+          "rank": 76,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw58040892",
+          "rank": 77,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw13785127",
+          "rank": 78,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw11924993",
+          "rank": 79,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw87312651",
+          "rank": 80,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw33233319",
+          "rank": 81,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw32908561",
+          "rank": 82,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw42668876",
+          "rank": 83,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw36012042",
+          "rank": 84,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw40670915",
+          "rank": 85,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw96994085",
+          "rank": 86,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw37435098",
+          "rank": 87,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw82801777",
+          "rank": 88,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw06209288",
+          "rank": 89,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw82259698",
+          "rank": 90,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw98358576",
+          "rank": 91,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw67828043",
+          "rank": 92,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw18336767",
+          "rank": 93,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw52212483",
+          "rank": 94,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw18738511",
+          "rank": 95,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw84778743",
+          "rank": 96,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw54264773",
+          "rank": 97,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw82272345",
+          "rank": 98,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw66326451",
+          "rank": 99,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw75265013",
+          "rank": 100,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw13137249",
+          "rank": 101,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw42891021",
+          "rank": 102,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw95235085",
+          "rank": 103,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw30149588",
+          "rank": 104,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw33969659",
+          "rank": 105,
+          "points": 0,
+          "status": "estimated"
+        },
+        {
+          "player_id": "tw67503517",
+          "rank": 106,
           "points": 0,
           "status": "estimated"
         }
