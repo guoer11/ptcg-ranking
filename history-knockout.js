@@ -348,7 +348,11 @@
       const data=await response.json();
       if(!pairingAuthorized||pairingSession?.user?.id!==user||(isLive()?selectedLiveTid()!==tid:String(current?.event?.tid)!==tid))return;
       if(!response.ok||!data.ok)throw Error(data.error||'讀取 TOP8 失敗');
-      if(data.archive&&String(data.tid)===tid)await render(data.archive,tid);
+      if(data.archive&&String(data.tid)===tid){
+        if(isLive() && data.archive.event?.final_seen_at && typeof showPairingRanks==='function')
+          showPairingRanks(tid,data.archive.final?.standings);
+        await render(data.archive,tid);
+      }
       else if(isLive())showLiveEmpty('等待預賽最終排名');
     }catch(error){if(isLive()&&selectedLiveTid()===tid&&!current)showLiveEmpty('等待預賽最終排名（暫時無法讀取）');console.warn('TOP8 同步',error);}
     finally{liveBusy=false;}

@@ -306,6 +306,7 @@ async function lookupRealNames(ids) {
 async function renderPairing(data) {
   const box = resultBox();
   if (!box) return;
+  delete box.dataset.rankTid;
   box.hidden=false;clearMultiResults();
   lastPairing = data;
 
@@ -374,6 +375,7 @@ async function renderPairing(data) {
 async function renderFinalRank(ranking, notification = null) {
   const box = resultBox();
   if (!box) return;
+  delete box.dataset.rankTid;
   box.hidden=false;clearMultiResults();
   const standing = ranking?.standing_match;
   const isInterim = Boolean(ranking?.is_interim);
@@ -421,6 +423,11 @@ async function lookupCurrentPairing() {
   savePairingWatchForm();
   const data = await fetchPairing(parsed.url, playerId);
   await renderPairing(data);
+  const box = resultBox();
+  if (box) {
+    box.dataset.rankTid = String(parsed.tid);
+    box.dataset.rankPlayer = normalizePlayerId(playerId);
+  }
   return { data, parsed, playerId };
 }
 
@@ -446,7 +453,54 @@ async function authorizedWatchRequest(action, extra = {}) {
   return data;
 }
 
+function showPairingRanks(tid, rows) {
+  if (!tid || !Array.isArray(rows)) return;
+  const ranks = new Map(rows.filter(r=>r && /^[1-9]\d*$/.test(String(r.rank)))
+    .map(r=>[normalizePlayerId(r.id),r.rank]));
+  for (const card of document.querySelectorAll('[data-rank-tid]')) {
+    if (card.dataset.rankTid !== String(tid) || !card.dataset.rankPlayer) continue;
+    const rank = ranks.get(card.dataset.rankPlayer);
+    const heading = card.querySelector('.pairing-multi-heading,.pairing-result-title');
+    if (!rank || !heading) continue;
+    let label = card.querySelector('.pairing-standing-label');
+    if (!label) {
+      label = document.createElement('div');
+      label.className = 'pairing-standing-label';
+      label.setAttribute('role','status');
+      heading.after(label);
+    }
+    const text = '預賽第 ' + rank + ' 名';
+    if (label.textContent !== text) label.textContent = text;
+  }
+}
+function showWatchRanks(watch) {
+  if (!watch?.tid) return;
+  const rows = Object.entries(watch.multi_state?.finals || {}).map(([id,r])=>({id,rank:r?.rank}));
+  if (watch.final_result?.rank) rows.push({id:watch.player_id,rank:watch.final_result.rank});
+  showPairingRanks(watch.tid,rows);
+}
+let checkingRanks = false;
+async function checkTrackedRanks() {
+  const watch = activePairingWatch;
+  const user = pairingSession?.user?.id;
+  if (checkingRanks || document.hidden || !pairingAuthorized || !user || !watch?.active ||
+      watch.user_id !== user || !document.querySelector('[data-rank-tid]')) return;
+  checkingRanks = true;
+  try {
+    const {watch:latest} = await authorizedWatchRequest('status');
+    if (!pairingAuthorized || user !== pairingSession?.user?.id || activePairingWatch !== watch ||
+        !latest || latest.id !== watch.id || latest.tid !== watch.tid || latest.user_id !== user) return;
+    showWatchRanks(latest);
+    if (latest.final_notified && !latest.active) {
+      activePairingWatch = latest;
+      renderWatchStatus(latest);
+    }
+  } catch (error) { console.warn('追蹤名次更新失敗',error); }
+  finally { checkingRanks = false; }
+}
+
 function renderWatchStatus(watch) {
+  showWatchRanks(watch);
   const status = watchStatus();
   const copy = watchCopy();
   if (!status || !copy) return;
@@ -744,7 +798,7 @@ function renderMultiCards(batch,cards,mode='round'){
       :provisional?cell('暫定排名','第 '+provisional.rank+' 名')
       :c.waiting||mode!=='round'?cell('狀態',mode==='round'?'本輪尚未找到配對':'尚未取得排名')
       :cell('桌號',c.table)+cell('TtlScore',c.ttl_score||'—')+cell('對手',c.opponent,opponentId)+cell(deckLabel,c.deck||c.possible_deck||c.previous_deck||'尚未記錄');
-    return '<article class="pairing-multi-card"><div class="pairing-multi-heading"><div class="pairing-multi-player-label"'+badgeAttrs(c.player_id,'player')+'><strong>'+escPairing(c.player)+'</strong></div><span class="pairing-round-badge">'+escPairing(status)+'</span></div><div class="pairing-multi-grid">'+content+'</div></article>';
+    return '<article class="pairing-multi-card" data-rank-tid="'+escPairing(mode==='final'?'':batch?.tid||'')+'" data-rank-player="'+escPairing(normalizePlayerId(c.player_id))+'"><div class="pairing-multi-heading"><div class="pairing-multi-player-label"'+badgeAttrs(c.player_id,'player')+'><strong>'+escPairing(c.player)+'</strong></div><span class="pairing-round-badge">'+escPairing(status)+'</span></div><div class="pairing-multi-grid">'+content+'</div></article>';
   }).join('');
   window.PTCGPlayerBadges?.refresh();
   if(mode==='round')document.dispatchEvent(new CustomEvent('pairing:multi-official-decks',{detail:{batch}}));
@@ -763,7 +817,8 @@ async function handleMultiWatch(){
     const viewingRanking=new URL(parsed.url).searchParams.get('znt')==='1';
     if(finished){
       renderMultiCards(viewingRanking?rank.batch:lookup.batch,viewingRanking?rank.cards:lookup.cards,viewingRanking?'final':'round');
-      const existing=(await authorizedWatchRequest('status')).watch;
+      if(!viewingRanking) showPairingRanks(parsed.tid,rank.cards.filter(c=>c.final).map(c=>({id:c.player_id,rank:c.rank})));
+    const existing=(await authorizedWatchRequest('status')).watch;
       if(existing?.active){renderWatchStatus(existing);}
       else{
         if(lookupButton())lookupButton().textContent='查詢這一輪';
@@ -798,6 +853,8 @@ async function handleMultiNotificationTest(final=false){
 }
 
 function initPairingPage() {
+  window.setInterval(checkTrackedRanks,15000);
+  document.addEventListener('visibilitychange',checkTrackedRanks);
   document.getElementById('pairingAddPlayer')?.addEventListener('click',()=>addTrackingPlayer());
   [sourceInput(), playerInput(), roundInput()].filter(Boolean).forEach(input => {
     const saveEdit = () => {
