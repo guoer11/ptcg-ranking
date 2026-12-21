@@ -17,6 +17,16 @@ PUBLIC_SRI = {
 # Exact public browser-storage names, verified at their declaration and
 # localStorage/sessionStorage call sites. These are not stored credentials.
 # Scope to rule, file, variable, and complete literal; never exclude a prefix.
+# Encrypted identity artifacts contain a public RSA-OAEP ciphertext that wraps
+# a per-file AES-256-GCM data key. It is not the private decryption key.
+# Keep this exception limited to the exact files and exact JSON field.
+ENCRYPTED_IDENTITY_FILES = {
+    "data/player_identity.enc.json",
+    "data/player_identity_20261114_additions.enc.json",
+    "data/player_identity_20261207_corrections.enc.json",
+    "data/player_identity_overrides.enc.json",
+}
+
 PUBLIC_STORAGE_IDENTIFIERS = {
     ("family-notify.js", "FAMILY_PREF_KEY", "ptcgFamilyDevicePreferencesV250"),
     ("baseball-online.html", "walletKey", "cpblChallenge312"),
@@ -55,6 +65,10 @@ def classify(item):
             pass
     if secret.removeprefix("sha384-") in PUBLIC_SRI and re.search(r"(?:integrity|SRI|sha384-)", match, re.I):
         return "public_sri_digest"
+    if item.get("RuleID") == "generic-api-key" and item.get("File") in ENCRYPTED_IDENTITY_FILES:
+        wrapped_match = re.fullmatch(r'"wrapped_key"\\s*:\\s*"([^"]+)"\\s*,?', match.strip())
+        if wrapped_match and wrapped_match.group(1) == secret and re.fullmatch(r"[A-Za-z0-9+/]{512}", secret):
+            return "encrypted_identity_wrapped_key"
     if item.get("RuleID") == "generic-api-key":
         for file_name, variable, value in PUBLIC_STORAGE_IDENTIFIERS:
             if item.get("File") == file_name and secret == value:
