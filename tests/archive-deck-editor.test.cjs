@@ -42,5 +42,24 @@ search.value='ｂｏｘ';ctx.applyArchiveDeckSearch(catalog,search,select,count)
 search.value='';ctx.applyArchiveDeckSearch(catalog,search,select,count);assert.match(count.textContent,/4 \/ 4/);
 assert.match(source,/search\.addEventListener\("input",filter\)/);
 assert.match(source,/search\.addEventListener\("compositionend",filter\)/);
-assert.match(fs.readFileSync('history.html','utf8'),/pairing-match-archive-3\.9\.0-r5\.js/);
+assert.match(fs.readFileSync('history.html','utf8'),/pairing-match-archive-3\.10\.3\.js/);
 console.log('PASS: archive deck search, selection preservation, unmatched options, full-width and IME filtering');
+
+assert.equal(ctx.archiveDeckSaveName(catalog,'水牛螃蟹袋獸',''),'水牛螃蟹袋獸');
+assert.equal(ctx.archiveDeckSaveName(catalog,'胡地',''),'胡地');
+assert.equal(ctx.archiveDeckSaveName(catalog,'猛雷鼓box',''),'猛雷鼓BOX');
+assert.equal(ctx.archiveDeckSaveName(catalog,'火','多龍火雞'),'多龍火雞');
+assert.throws(()=>ctx.archiveDeckSaveName(catalog,'火',''),/請從符合/);
+assert.throws(()=>ctx.archiveDeckSaveName(catalog,' ','') ,/1 至 40/);
+assert.throws(()=>ctx.archiveDeckSaveName(catalog,'新'.repeat(41),'') ,/1 至 40/);
+search.value='水牛螃蟹袋獸';ctx.applyArchiveDeckSearch(catalog,search,select,count);assert.match(count.textContent,/按「儲存」即可新增/);
+(async()=>{
+ const rows=[{name:'胡地',sort_order:0}];let writes=0,added=0,allowed=true,duplicate=false;
+ const client={from(table){assert.equal(table,'pairing_deck_catalog');return {select(){return this},eq(k,v){assert.equal(k,'user_id');assert.equal(v,'admin');return this},async order(){return {data:rows.slice(),error:null}},async insert(row){assert.equal(row.user_id,'admin');writes++;rows.push(row);return {error:duplicate?{code:'23505'}:null};}}}};
+ assert.equal(await ctx.ensureArchiveDeckCatalog(client,'admin','胡地',()=>allowed,()=>added++),'胡地');assert.equal(writes,0);
+ assert.equal(await ctx.ensureArchiveDeckCatalog(client,'admin','水牛螃蟹袋獸',()=>allowed,()=>added++),'水牛螃蟹袋獸');assert.equal(writes,1);assert.equal(added,1);
+ duplicate=true;assert.equal(await ctx.ensureArchiveDeckCatalog(client,'admin','同時新增',()=>allowed,()=>added++),'同時新增');assert.equal(added,1);
+ allowed=false;await assert.rejects(ctx.ensureArchiveDeckCatalog(client,'admin','不可新增',()=>allowed,()=>added++),/已變更/);assert.equal(writes,2);
+ assert.match(source,/await rpc\(action,name\)/);assert.match(source,/new CustomEvent\("deck-catalog-updated"\)/);
+ console.log('PASS: new name, exact selection, ambiguous search, length guard, canonical reuse, concurrent insert, stale scope protection');
+})().catch(e=>{console.error(e);process.exitCode=1});

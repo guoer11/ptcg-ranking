@@ -167,6 +167,8 @@ jobs:
           cp pairing-match-archive.css _site/pairing-match-archive-3.4.0-r1.css
           cp pairing-match-archive.js _site/pairing-match-archive-3.9.0-r5.js
           cp pairing-match-archive.css _site/pairing-match-archive-3.9.0-r5.css
+          cp pairing-match-archive.js _site/pairing-match-archive-3.10.3.js
+          cmp pairing-match-archive.js _site/pairing-match-archive-3.10.3.js
           cmp pairing-match-archive.js _site/pairing-match-archive-3.9.0-r5.js
           cmp pairing-match-archive.css _site/pairing-match-archive-3.9.0-r5.css
           cp pairing-match-archive.js _site/pairing-match-archive-3.3.0-r1.js
