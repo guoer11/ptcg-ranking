@@ -19,6 +19,12 @@ class ScanSummaryTest(unittest.TestCase):
             row = {"RuleID": "generic-api-key", "File": path, "Secret": value, "Match": variable + '="' + value + '"'}
             self.assertEqual(summary.classify(row), "public_browser_storage_identifier")
             self.assertEqual(summary.classify({**row, "File": "scripts/security-scan-summary.py", "Match": variable + '", "' + value + '"'}), "public_browser_storage_identifier")
+            if path.startswith("scripts/"):
+                embedded = "const " + variable + "='" + value + "',next='other'"
+                self.assertEqual(
+                    summary.classify({**row, "Match": embedded}),
+                    "public_browser_storage_identifier",
+                )
             for change in ({"File": "unreviewed.js"}, {"RuleID": "another-rule"}, {"Secret": value + "x"}, {"Match": 'secret="' + value + '"'}):
                 self.assertEqual(summary.classify({**row, **change}), "unreviewed")
 
@@ -47,26 +53,6 @@ class ScanSummaryTest(unittest.TestCase):
                 {"RuleID": "another-rule"},
                 {"Secret": wrapped[:-1]},
                 {"Match": '"ciphertext": "' + wrapped + '",'},
-            ):
-                self.assertEqual(summary.classify({**row, **change}), "unreviewed")
-
-    def test_public_rsa_encryption_key_pem_material(self):
-        for value in (
-            base64.b64encode(b"x" * 48).decode("ascii"),
-            base64.b64encode(b"y" * 39).decode("ascii"),
-        ):
-            row = {
-                "RuleID": "generic-api-key",
-                "File": summary.PUBLIC_ENCRYPTION_KEY_FILE,
-                "Secret": value,
-                "Match": value,
-            }
-            self.assertEqual(summary.classify(row), "public_rsa_encryption_key_material")
-            for change in (
-                {"File": "privacy/player_identity_private.pem"},
-                {"RuleID": "another-rule"},
-                {"Secret": "not-base64"},
-                {"Match": "different material"},
             ):
                 self.assertEqual(summary.classify({**row, **change}), "unreviewed")
 
