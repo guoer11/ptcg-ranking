@@ -66,8 +66,15 @@ def classify(item):
     if secret.removeprefix("sha384-") in PUBLIC_SRI and re.search(r"(?:integrity|SRI|sha384-)", match, re.I):
         return "public_sri_digest"
     if item.get("RuleID") == "generic-api-key" and item.get("File") in ENCRYPTED_IDENTITY_FILES:
-        wrapped_match = re.fullmatch(r'"wrapped_key"\s*:\s*"([^"]+)"\s*,?', match.strip())
-        if wrapped_match and wrapped_match.group(1) == secret and re.fullmatch(r"[A-Za-z0-9+/]{512}", secret):
+        # Gitleaks versions may report either the JSON assignment or only the
+        # captured value. In these fixed artifacts, the 512-char base64 field
+        # is the RSA-wrapped data key; ciphertext, nonce and digest have other shapes.
+        wrapped_assignment = re.search(
+            r'"?wrapped_key"?\s*:\s*"' + re.escape(secret) + r'"?',
+            match.strip(),
+        )
+        value_only = match.strip().strip("'\"") == secret
+        if (wrapped_assignment or value_only) and re.fullmatch(r"[A-Za-z0-9+/]{512}", secret):
             return "encrypted_identity_wrapped_key"
     if item.get("RuleID") == "generic-api-key":
         for file_name, variable, value in PUBLIC_STORAGE_IDENTIFIERS:
