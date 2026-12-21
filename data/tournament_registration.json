@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T12:09:16+08:00",
+  "updated_at": "2026-12-21T12:10:28+08:00",
   "source": "https://asia.pokemon-card.com/tw/event-search/list/",
   "events": {
     "66951": {
@@ -1051,6 +1051,221 @@
       "registration_start_at": "2026-10-19T00:00:00+08:00",
       "registration_end_at": "2026-12-07T12:00:00+08:00",
       "registration_period": "10.19.2026 - 12.07.2026 12:00"
+    },
+    "73262": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73263": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73531": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73532": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73173": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73224": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73318": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73374": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73416": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73572": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73807": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73176": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73264": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73475": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73715": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73808": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73809": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73174": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73226": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73261": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73376": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73378": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73440": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73790": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73222": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73225": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73375": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73810": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73427": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73714": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73789": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73175": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73178": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73223": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73228": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73377": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73177": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73196": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73227": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73319": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73764": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73811": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
+    },
+    "73812": {
+      "registration_start_at": "2026-10-19T00:00:00+08:00",
+      "registration_end_at": "2027-01-05T12:00:00+08:00",
+      "registration_period": "10.19.2026 - 01.05.2027 12:00"
     },
     "69899": {
       "registration_start_at": "2026-10-22T00:00:00+08:00",
