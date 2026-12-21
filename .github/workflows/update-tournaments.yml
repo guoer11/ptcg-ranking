@@ -13,6 +13,7 @@ on:
       - main
     paths:
       - "scrape_tournaments.py"
+      - "tests/test_tournament_recheck.py"
       - "audit_tournament_points.py"
       - "tests/test_audit_tournament_points.py"
       - "scrape_tournaments_safe.py"
@@ -29,7 +30,7 @@ permissions:
 
 concurrency:
   group: update-ptcg-tournaments
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update-tournaments:
@@ -51,7 +52,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Test tournament reconciliation
-        run: python -m unittest discover -s tests -p 'test_audit_tournament_points.py'
+        run: |
+          python -m unittest discover -s tests -p 'test_audit_tournament_points.py'
+          python -m unittest discover -s tests -p 'test_tournament_recheck.py'
 
       - name: Fetch official tournament information
         run: python scrape_tournaments_safe.py
@@ -74,14 +77,14 @@ jobs:
       - name: Commit tournament changes
         id: commit
         run: |
-          if [[ -z "$(git status --porcelain -- data/tournaments.json data/tournament_registration.json data/update_log_tournaments.json data/player_badges.json)" ]]; then
+          if [[ -z "$(git status --porcelain -- data/tournaments.json data/tournament_registration.json data/update_log_tournaments.json data/player_badges.json data/tournament_recheck_state.json)" ]]; then
             echo "No tournament changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/tournaments.json data/tournament_registration.json data/update_log_tournaments.json data/player_badges.json
+          git add data/tournaments.json data/tournament_registration.json data/update_log_tournaments.json data/player_badges.json data/tournament_recheck_state.json
           git commit -m "Update official tournament data"
           git pull --rebase origin main
           git push origin HEAD:main

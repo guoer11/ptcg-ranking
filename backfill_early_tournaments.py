@@ -50,6 +50,9 @@ def main() -> int:
 
     for event_id in BACKFILL_EVENT_IDS:
         old = events_by_id.get(event_id)
+        # 已收錄的賽事由主流程依回查等級負責；只補缺漏的活動。
+        if old is not None:
+            continue
         seed = {
             "event_id": event_id,
             "url": f"{BASE_URL}/tw/event-search/{event_id}/",

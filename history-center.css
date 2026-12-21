@@ -67,3 +67,8 @@
   .history-bracket-stage.is-mobile-active{display:flex}
   .history-bracket-matches{gap:10px}
 }
+
+.history-bracket-history[hidden]{display:none!important}
+.history-bracket-history{display:block;min-width:0;font-size:12px;line-height:1.4}
+.history-bracket-deck-link{display:inline-block;color:#225e9c;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;padding:2px 0}
+.history-bracket-deck-link:focus-visible{outline:2px solid #225e9c;outline-offset:2px}

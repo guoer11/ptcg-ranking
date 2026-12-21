@@ -133,7 +133,7 @@
       '<span class="history-bracket-player-line"><strong class="history-bracket-copytext">'+escape(player?player.name:'待確認')+'</strong>'+
       (player?.deck?'<span class="history-bracket-deck history-bracket-copytext" title="本場已記錄牌組（不代表逐輪確認）">'+escape(player.deck)+'</span>':'')+
       '</span>'+
-      (player?'<small class="history-bracket-copytext">'+escape(player.id)+'</small>':'')+
+      (player?'<small class="history-bracket-copytext">'+escape(player.id)+'</small><span class="history-bracket-history" data-top8-history-player="'+escape(player.id)+'" hidden></span>':'')+
       '</div>'+action+'</div>';
   }
   function bracketMatch(game){
@@ -165,6 +165,7 @@
         '</div></section>'
       ).join('')+'</div>'+
       (winner?'<div class="history-bracket-champion">🏆 冠軍：'+escape(winner.name)+'（預賽第'+winner.rank+'名）</div>':'');
+    window.PTCGOfficialDecks?.renderHistoryLinks?.(root,String(current.event.tid),String(current.event.title||''));
     const legacy=$('historyKnockoutLegacy');
     if(legacy)legacy.hidden=!isAdmin()||count>0||!!current?.knockout?.podium?.bracket||isLive()||!eventId;
     if(bracketConflict){
@@ -380,6 +381,7 @@
   for(const event of ['pairing:tracking-started','pairing:history-mode','pairing:tracking-stopped','pairing:current-event-changed'])document.addEventListener(event,()=>{if(isLive())void refreshLive();});
   document.addEventListener('pairing:current-event-ended',()=>showLiveEmpty('目前尚無複賽資料'));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshLive();});
+  document.addEventListener('official-deck:changed',()=>{const root=$('historyKnockoutBracket');if(root&&current)void window.PTCGOfficialDecks?.renderHistoryLinks?.(root,String(current.event.tid),String(current.event.title||''));});
   document.addEventListener('DOMContentLoaded',()=>{
     if(isLive()){
       showLiveEmpty('目前尚無複賽資料');

@@ -27,6 +27,7 @@ from bs4 import BeautifulSoup
 BASE_URL = "https://asia.pokemon-card.com"
 SEARCH_URL = f"{BASE_URL}/tw/event-search/search/"
 DATA_FILE = Path("data/tournaments.json")
+RECHECK_FILE = Path("data/tournament_recheck_state.json")
 TAIPEI = ZoneInfo("Asia/Taipei")
 SEASON = "2026-27"
 SEASON_START = "2026-09-01"
@@ -387,6 +388,57 @@ def load_existing() -> dict:
         return {"season": SEASON, "updated_at": None, "events": []}
 
 
+def priority_event_ids(payload: dict) -> set[str]:
+    """Recheck all known events of players with unequal official and computed LP."""
+    from audit_tournament_points import official_scores, scores, RANKING
+    try:
+        ranking = json.loads(RANKING.read_text(encoding="utf-8"))
+        if ranking.get("season") != SEASON or payload.get("season") != SEASON:
+            return set()
+        events = payload.get("events", [])
+        calculated = scores(events)
+        mismatched = {pid for pid, (_, pts) in official_scores(ranking).items()
+                      if calculated.get(pid, 0) != pts}
+        return {str(e["event_id"]) for e in events if e.get("event_id")
+                and any(str(r.get("player_id") or "").lower() in mismatched
+                        for r in e.get("results", []) + e.get("archived_results", []))}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"警告：積分差異清單無法取得：{exc}；本次完整回查")
+        return {str(e["event_id"]) for e in payload.get("events", []) if e.get("event_id")}
+
+
+def load_recheck_state() -> dict:
+    try:
+        data = json.loads(RECHECK_FILE.read_text(encoding="utf-8"))
+        if data.get("season") == SEASON and isinstance(data.get("success"), dict):
+            return data["success"]
+    except (OSError, ValueError, TypeError):
+        pass
+    return {}
+
+
+def needs_detail(old: dict | None, now: datetime, last_success: str | None,
+                 priority: bool = False, listed_now: bool = True) -> bool:
+    if (not old or priority or not old.get("results")
+            or old.get("results_status") not in (None, "", "published")
+            or old.get("official_status") not in (None, "", "active")
+            or old.get("official_missing_since") or old.get("results_missing_since")):
+        return True
+    try:
+        age = (now.date() - datetime.fromisoformat(old["date"]).date()).days
+        last = datetime.fromisoformat(last_success or "")
+        if last.tzinfo is None or last > now:
+            return True
+        last_date = last.astimezone(TAIPEI).date()
+    except (KeyError, TypeError, ValueError):
+        return True
+    if age <= 7:
+        return True
+    # A disappearing old listing is normal; never discard history based on it.
+    # A verified success is required every calendar day or rolling seven days.
+    return (now.date() - last_date).days >= (1 if age <= 60 else 7)
+
+
 def main() -> int:
     session = make_session()
     old_payload = load_existing()
@@ -403,6 +455,9 @@ def main() -> int:
                                         "league": "Great", "group": "Open"})
     discovered_ids = set(discovered)
     now_dt = datetime.now(TAIPEI)
+    success = load_recheck_state()
+    priority = priority_event_ids(old_payload)
+    queried = skipped = 0
 
     # 舊資料保留，避免官方搜尋頁短暫異常時整批消失；但記錄是否已從官方清單消失。
     for event_id, old in old_events.items():
@@ -419,8 +474,15 @@ def main() -> int:
     for index, (event_id, seed) in enumerate(sorted(discovered.items(), key=lambda pair: int(pair[0]))):
         old = old_events.get(event_id)
         listed_now = event_id in discovered_ids
+        if not needs_detail(old, now_dt, success.get(event_id), event_id in priority, listed_now):
+            events.append(dict(old))
+            skipped += 1
+            continue
+        queried += 1
         try:
             item = parse_event_detail(session, seed, old)
+            # Only successful, structurally valid responses satisfy the recheck interval.
+            success[event_id] = item["checked_at"]
             # 官方清單與詳情頁都恢復正常時，立即清除下架狀態。
             if listed_now:
                 item["official_status"] = "active"
@@ -506,6 +568,14 @@ def main() -> int:
         "schedule": ["00:01", "12:01", "17:01"],
         "events": events,
     }
+
+    # Keep successful check times separate from public tournament content.
+    retained = {str(e["event_id"]) for e in events}
+    RECHECK_FILE.parent.mkdir(parents=True, exist_ok=True)
+    RECHECK_FILE.write_text(json.dumps({"season": SEASON, "success": {
+        k: v for k, v in sorted(success.items()) if k in retained
+    }}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"分級回查：詳情 {queried} 場，沿用 {skipped} 場，積分異常優先 {len(priority)} 場。")
 
     # updated_at/checked_at 不應造成每次都 commit。先比較實質內容。
     def comparable(data: dict) -> dict:

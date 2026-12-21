@@ -15,6 +15,7 @@ const dateLabel=r=>{const date=String(r.event_date||'').slice(5).replace('-','/'
 const eventCache=new Map(),historyCache=new Map(),imageCache=new Map(),jobs=new WeakMap();
 let cacheUser='',dialog=null;
 function reset(){
+ document.querySelectorAll('[data-top8-history-player]').forEach(x=>{x.replaceChildren();x.hidden=true;});
  for(const url of imageCache.values())if(typeof url==='string')URL.revokeObjectURL(url);
  imageCache.clear();eventCache.clear();historyCache.clear();closeDialog();
  document.querySelectorAll('.official-deck-history').forEach(x=>x.remove());
@@ -207,7 +208,7 @@ async function recipeGrid(c,code,img,valid){
 }
 function manualView(c,r){
  const d=newDialog('社群牌組 · '+r.deck_name),b=d.querySelector('.official-deck-dialog-body');
- b.innerHTML='<p>'+esc(r.title)+' · '+esc(r.player_id)+'</p><p>'+esc(r.source)+' '+esc(r.code||'')+'</p><img style="width:100%;cursor:zoom-in" alt="社群卡表"><p role="status"></p>';
+ b.innerHTML='<p>'+esc(r.event_date)+' · '+esc(r.title)+' · '+esc(r.player_id)+'</p><p>'+esc(r.source)+' '+esc(r.code||'')+'</p><img style="width:100%;cursor:zoom-in" alt="社群卡表"><p role="status"></p>';
  const img=b.querySelector('img'),fail=()=>b.querySelector('[role=status]').textContent='圖片讀取失敗';
  img.onclick=()=>img.style.width=img.style.width==='100%'?'180%':'100%';
  img.referrerPolicy='no-referrer';img.onerror=async()=>{if(!await recipeGrid(c,r.code,img,()=>dialog===d))fail();};manualPicture(c,r).then(src=>{if(d.isConnected)img.src=src;}).catch(fail);
@@ -345,6 +346,48 @@ async function showHistory(host,id,tid,title){
   }
  }catch(e){if(valid())panel.innerHTML='<strong>歷史官方牌組</strong><small>暫時無法讀取</small>';}
 }
+// Metadata only: no thumbnail or full deck requests until the new tab opens.
+async function renderHistoryLinks(root,tid,title){
+ const user=ensureUser(),c=client();
+ if(!user||!c||!root||!/^\d+$/.test(String(tid||'')))return;
+ const nodes=[...(root.querySelectorAll?.('[data-top8-history-player]')||[])];
+ const groups=new Map();
+ for(const node of nodes){const id=node.dataset.top8HistoryPlayer;if(!validId(id))continue;
+  if(!groups.has(id))groups.set(id,[]);groups.get(id).push(node);}
+ await Promise.all([...groups].map(async ([id,hosts])=>{
+  try{
+   const {row:r}=await fetchCached(historyCache,user+':'+tid+':'+id+':'+title,()=>latestRow(tid,title,id,c));
+   if(uid()!==user)return;
+   for(const host of hosts){
+    if(!host.isConnected||!root.contains(host))continue;
+    host.replaceChildren();host.hidden=true;
+    if(!r||!/^\d{4}-\d{2}-\d{2}$/.test(String(r.event_date||'')))continue;
+    const a=document.createElement('a');a.className='history-bracket-deck-link';
+    a.href='top8-deck.html#'+new URLSearchParams({tid:String(tid),id,title:String(title||'')}).toString();
+    a.target='_blank';a.rel='noopener noreferrer';
+    a.textContent=String(r.event_date).slice(5).replace('-','/')+' '+(r.tid?'社群補登牌組':'歷史官方牌組')+' ↗';
+    a.title='賽事日期：'+r.event_date+'；並非本場已確認牌組';
+    host.append(a);host.hidden=false;
+   }
+  }catch(e){console.warn('TOP8 歷史牌組查詢失敗',e);}
+ }));
+}
+async function openTop8DeckPage(){
+ const status=document.getElementById('top8DeckStatus');if(!status)return;
+ const user=ensureUser(),c=client();if(!user||!c)return;
+ const params=new URLSearchParams(location.hash.slice(1)),tid=params.get('tid')||'',id=params.get('id')||'',title=params.get('title')||'';
+ if(!/^\d{1,16}$/.test(tid)||!validId(id)||title.length>500){status.textContent='牌組連結不完整。';return;}
+ status.textContent='正在確認歷史牌組…';
+ try{
+  const data=await fetchCached(historyCache,user+':'+tid+':'+id+':'+title,()=>latestRow(tid,title,id,c));
+  if(uid()!==user)return;
+  const r=data.row;
+  if(!r){status.textContent=data.unknownDate?'賽事日期待確認，無法安全判斷歷史牌組。':'沒有可查看的歷史牌組紀錄。';return;}
+  status.textContent=r.event_date+' '+(r.tid?'社群補登牌組':'歷史官方牌組')+' · '+id+'（非本場已確認牌組）';
+  const reopen=document.getElementById('top8DeckReopen');if(reopen)reopen.hidden=false;
+  if(r.tid)manualView(c,r);else await openDeck(r,c,user,false);
+ }catch(e){if(uid()===user)status.textContent='牌組讀取失敗，請重新整理後再試。';}
+}
 function newDialog(title){
  closeDialog();ensureCss();const d=document.createElement('dialog');dialog=d;d.className='official-deck-dialog';
  d.innerHTML='<header><h3>'+esc(title)+'</h3><button type="button" class="secondary-btn" data-close aria-label="關閉">✕</button></header><div class="official-deck-dialog-body"></div>';
@@ -438,5 +481,12 @@ document.addEventListener('pairing:multi-official-decks',e=>{
  root.querySelectorAll('[data-pairing-badge-role="opponent"]').forEach(el=>{const host=el.closest('.pairing-multi-card');if(host)void showHistory(host,el.dataset.pairingBadgeId,batch?.tid||batch?.results?.[0]?.tid,batch?.title||batch?.results?.[0]?.title);});
 });
 document.addEventListener('official-deck:changed',()=>{const root=document.getElementById('matchArchiveRows'),tid=document.getElementById('matchArchiveEvent')?.value;if(root&&tid)void renderArchive(root,tid);const modal=document.getElementById('tournamentModal'),eventId=modal?.dataset?.eventId;if(eventId&&modal.classList.contains('open'))void renderEvent(document.getElementById('tournamentModalBody'),eventId);});
-window.PTCGOfficialDecks={renderArchive,renderEvent,showHistory,openRules,parseDate,clear:reset,close:closeDialog};
+document.addEventListener('pairing:auth-ready',e=>{
+ if(e.detail?.allowed&&document.getElementById('top8DeckStatus'))void openTop8DeckPage();
+});
+document.addEventListener('DOMContentLoaded',()=>{
+ const reopen=document.getElementById('top8DeckReopen');
+ if(reopen)reopen.addEventListener('click',()=>void openTop8DeckPage());
+},{once:true});
+window.PTCGOfficialDecks={renderArchive,renderEvent,showHistory,renderHistoryLinks,openRules,parseDate,clear:reset,close:closeDialog};
 })();
