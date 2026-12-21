@@ -1,4 +1,5 @@
 """Exercise only synthetic reports and verified public storage names."""
+import base64
 import importlib.util
 import io
 import json
@@ -19,6 +20,30 @@ class ScanSummaryTest(unittest.TestCase):
             self.assertEqual(summary.classify(row), "public_browser_storage_identifier")
             self.assertEqual(summary.classify({**row, "File": "scripts/security-scan-summary.py", "Match": variable + '", "' + value + '"'}), "public_browser_storage_identifier")
             for change in ({"File": "unreviewed.js"}, {"RuleID": "another-rule"}, {"Secret": value + "x"}, {"Match": 'secret="' + value + '"'}):
+                self.assertEqual(summary.classify({**row, **change}), "unreviewed")
+
+    def test_encrypted_identity_wrapped_keys_are_not_credentials(self):
+        wrapped = base64.b64encode(b"x" * 384).decode("ascii")
+        self.assertEqual(len(wrapped), 512)
+        self.assertTrue(summary.ENCRYPTED_IDENTITY_FILES)
+        for path in summary.ENCRYPTED_IDENTITY_FILES:
+            row = {
+                "RuleID": "generic-api-key",
+                "File": path,
+                "Secret": wrapped,
+                "Match": '"wrapped_key": "' + wrapped + '",',
+            }
+            self.assertEqual(summary.classify(row), "encrypted_identity_wrapped_key")
+            self.assertEqual(
+                summary.classify({**row, "Match": '"wrapped_key": "' + wrapped + '"'}),
+                "encrypted_identity_wrapped_key",
+            )
+            for change in (
+                {"File": "data/other.json"},
+                {"RuleID": "another-rule"},
+                {"Secret": wrapped[:-1]},
+                {"Match": '"ciphertext": "' + wrapped + '",'},
+            ):
                 self.assertEqual(summary.classify({**row, **change}), "unreviewed")
 
     def test_unknown_still_fails_and_is_not_printed(self):
