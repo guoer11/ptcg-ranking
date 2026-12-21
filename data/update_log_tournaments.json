@@ -2,6 +2,29 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "tournaments-2026-12-21T12:41:32+08:00",
+      "type": "tournaments",
+      "title": "賽事資訊更新",
+      "updated_at": "2026-12-21T12:41:32+08:00",
+      "summary": "狀態變更 12 場",
+      "details": [
+        "狀態｜#66338｜2026-09-05｜諾亞方舟益智遊戲｜臺中市｜— → active",
+        "狀態｜#66339｜2026-09-05｜ALG-Academy Legacy Games｜臺北市｜— → active",
+        "狀態｜#66340｜2026-09-05｜卡多卡牌遊戲店｜南投縣｜— → active",
+        "狀態｜#66341｜2026-09-05｜漢謚玩具社｜高雄市｜— → active",
+        "狀態｜#66342｜2026-09-05｜鬥陣｜彰化縣｜— → active",
+        "狀態｜#66343｜2026-09-06｜Ririco - 集換式卡牌專賣｜臺中市｜— → active",
+        "狀態｜#66344｜2026-09-06｜貓腳印松江店｜臺北市｜— → active",
+        "狀態｜#66345｜2026-09-06｜貓腳印-苗栗店｜苗栗縣｜— → active",
+        "狀態｜#66346｜2026-09-06｜嗷嗚玩具社｜高雄市｜— → active",
+        "狀態｜#66347｜2026-09-06｜元氣滿屋｜新北市｜— → active",
+        "狀態｜#66348｜2026-09-06｜貓腳印淡水店｜新北市｜— → active",
+        "狀態｜#66349｜2026-09-06｜玩坊 桌遊店｜嘉義市｜— → active"
+      ],
+      "notified": false,
+      "trigger_source": "程式更新觸發"
+    },
+    {
       "id": "tournaments-2026-12-21T12:08:57+08:00",
       "type": "tournaments",
       "title": "賽事資訊更新",
@@ -58,16 +81,6 @@
       "type": "tournaments",
       "title": "賽事資訊更新",
       "updated_at": "2026-12-20T23:19:48+08:00",
-      "summary": "例行檢查完成；賽事可見內容無變動",
-      "details": [],
-      "notified": false,
-      "trigger_source": "GitHub 備援排程"
-    },
-    {
-      "id": "tournaments-2026-12-20T18:10:01+08:00",
-      "type": "tournaments",
-      "title": "賽事資訊更新",
-      "updated_at": "2026-12-20T18:10:01+08:00",
       "summary": "例行檢查完成；賽事可見內容無變動",
       "details": [],
       "notified": false,
