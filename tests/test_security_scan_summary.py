@@ -38,6 +38,10 @@ class ScanSummaryTest(unittest.TestCase):
                 summary.classify({**row, "Match": '"wrapped_key": "' + wrapped + '"'}),
                 "encrypted_identity_wrapped_key",
             )
+            self.assertEqual(
+                summary.classify({**row, "Match": wrapped}),
+                "encrypted_identity_wrapped_key",
+            )
             for change in (
                 {"File": "data/other.json"},
                 {"RuleID": "another-rule"},
