@@ -140,13 +140,13 @@ def main(path):
             encrypted_path_matches += 1
             if item.get("RuleID") == "generic-api-key":
                 encrypted_path_generic += 1
-            secret_value = str(item.get("Secret", "")).strip().strip("'\"")
+            secret_value = str(item.get("Secret", "")).strip().strip(chr(39) + chr(34))
             match_value = str(item.get("Match", "")).strip()
             if re.fullmatch(r"[A-Za-z0-9+/]{512}", secret_value):
                 encrypted_path_512_b64 += 1
             if "wrapped_key" in match_value:
                 encrypted_path_match_has_field += 1
-            if match_value.strip("'\"") == secret_value:
+            if match_value.strip(chr(39) + chr(34)) == secret_value:
                 encrypted_path_match_value_only += 1
         label = classify(item)
         category[label] += 1
