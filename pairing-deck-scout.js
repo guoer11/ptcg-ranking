@@ -171,19 +171,21 @@
     const key=scoutSearchKey(query);
     return deckCatalog.filter(item=>!key||scoutSearchKey(item.name).includes(key));
   }
-  function deckOptions(query=''){
-    const rows=filteredScoutDecks(query);
-    const title=!scoutSearchKey(query)?'清單 ▾':rows.length?'清單 '+rows.length:'無符合';
-    return '<option value="">'+title+'</option>'+rows.map(item=>'<option value="'+esc(item.name)+'">'+esc(item.name)+'</option>').join('');
-  }
-  function filterScoutChoice(input,choice){
-    if(!choice)return;
-    const query=input.value,rows=filteredScoutDecks(query);
-    choice.innerHTML=deckOptions(query);choice.value='';
-    choice.setAttribute('aria-label',scoutSearchKey(query)?'牌組清單：'+rows.length+' 個符合項目':'從牌組清單選擇');
-  }
+  let scoutFieldSeq=0;
   function scoutDeckField(selected,attrs,label){
-    return '<div class="pairing-scout-deck-field"><input type="text" maxlength="40" autocomplete="off" class="pairing-scout-deck-input search-input" list="pairingScoutDeckSuggestions" '+attrs+' value="'+esc(selected)+'" data-saved-deck="'+esc(selected)+'" aria-label="'+esc(label)+'" placeholder="輸入牌組名稱"><select class="pairing-scout-deck-choice" aria-label="從牌組清單選擇">'+deckOptions()+'</select></div>';
+    const id='scoutDeckChoices'+(++scoutFieldSeq);
+    return '<div class="pairing-scout-deck-field"><input type="text" maxlength="40" autocomplete="off" class="pairing-scout-deck-input search-input" '+attrs+' value="'+esc(selected)+'" data-saved-deck="'+esc(selected)+'" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="'+id+'" aria-label="'+esc(label)+'" placeholder="搜尋或輸入牌組名稱"><button type="button" class="pairing-scout-deck-toggle" aria-label="展開或收合牌組清單" aria-expanded="false" aria-controls="'+id+'">▾</button><div class="pairing-scout-deck-popup" hidden><div class="pairing-scout-deck-hint" role="status" aria-live="polite"></div><div id="'+id+'" class="pairing-scout-deck-options" role="listbox" aria-label="符合的牌組"></div></div></div>';
+  }
+  function closeScoutField(field){
+    const popup=field.querySelector('.pairing-scout-deck-popup');
+    if(!popup)return;
+    popup.hidden=true;
+    const input=field.querySelector('input'),toggle=field.querySelector('.pairing-scout-deck-toggle');
+    input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');
+    toggle.setAttribute('aria-expanded','false');
+  }
+  function closeScoutChoices(root=document,except=null){
+    root.querySelectorAll('.pairing-scout-deck-field').forEach(field=>{if(field!==except)closeScoutField(field);});
   }
   function pendingScoutDeck(){
     return Array.from(document.querySelectorAll('#pairingScoutResult .pairing-scout-deck-input')).some(input=>input.value.trim()!==input.dataset.savedDeck);
@@ -192,14 +194,60 @@
     if(saving){setStatus('正在儲存牌組，請稍後再切換。');return false;}
     return !pendingScoutDeck()||confirm('尚有未儲存的牌組名稱，確定離開這桌？');
   }
-  function bindScoutField(input,onSave,onChoice=onSave){
+  function bindScoutField(input,onSave){
     if(!input)return;
-    const choice=input.parentElement.querySelector('select');
-    const filter=()=>filterScoutChoice(input,choice);
-    input.addEventListener('input',filter);
-    input.addEventListener('compositionend',filter);
-    choice?.addEventListener('change',()=>{if(!choice.value)return;input.value=choice.value;filter();void onChoice();});
-    input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229){event.preventDefault();void onSave();}});
+    const field=input.parentElement,popup=field.querySelector('.pairing-scout-deck-popup'),
+      list=field.querySelector('.pairing-scout-deck-options'),hint=field.querySelector('.pairing-scout-deck-hint'),
+      toggle=field.querySelector('.pairing-scout-deck-toggle');
+    let rows=[],active=-1,composing=false;
+    const close=()=>{active=-1;closeScoutField(field);};
+    const mark=(index,scroll=false)=>{
+      active=index;
+      const options=Array.from(list.querySelectorAll('[role="option"]'));
+      options.forEach((option,i)=>option.setAttribute('aria-selected',String(i===active)));
+      if(active>=0&&options[active]){
+        input.setAttribute('aria-activedescendant',options[active].id);
+        if(scroll)options[active].scrollIntoView?.({block:'nearest'});
+      }else input.removeAttribute('aria-activedescendant');
+    };
+    const open=(all=false)=>{
+      if(input.disabled||saving)return;
+      closeScoutChoices(document,field);
+      rows=filteredScoutDecks(all?'':input.value);
+      list.innerHTML=rows.map((item,i)=>'<button type="button" tabindex="-1" role="option" aria-selected="false" id="'+esc(list.id)+'-'+i+'" data-scout-choice="'+i+'">'+esc(item.name)+'</button>').join('');
+      hint.textContent=rows.length?(all||!scoutSearchKey(input.value)?'共 '+rows.length+' 個牌組':'找到 '+rows.length+' 個牌組'):'沒有符合的牌組，按「儲存」即可新增名稱。';
+      popup.hidden=false;input.setAttribute('aria-expanded','true');toggle.setAttribute('aria-expanded','true');mark(-1);
+    };
+    const choose=index=>{
+      if(input.disabled||saving||!rows[index])return;
+      input.value=rows[index].name;close();
+    };
+    input.addEventListener('focus',()=>open());
+    input.addEventListener('click',()=>{if(popup.hidden)open();});
+    input.addEventListener('compositionstart',()=>{composing=true;});
+    input.addEventListener('input',event=>{if(!composing&&!event.isComposing)open();});
+    input.addEventListener('compositionend',()=>{composing=false;open();});
+    toggle.addEventListener('click',()=>{if(popup.hidden)open(true);else close();});
+    list.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.target.closest?.('[data-scout-choice]'))event.preventDefault();});
+    list.addEventListener('click',event=>{
+      const option=event.target.closest?.('[data-scout-choice]');
+      if(option&&list.contains(option))choose(Number(option.dataset.scoutChoice));
+    });
+    field.addEventListener('focusout',event=>{if(event.relatedTarget&&!field.contains(event.relatedTarget))close();});
+    input.addEventListener('keydown',event=>{
+      if(composing||event.isComposing||event.keyCode===229)return;
+      if(event.key==='Escape'){if(!popup.hidden){event.preventDefault();close();}return;}
+      if(event.key==='Tab'){close();return;}
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        event.preventDefault();if(popup.hidden)open();if(!rows.length)return;
+        mark(active<0?(event.key==='ArrowDown'?0:rows.length-1):(active+(event.key==='ArrowDown'?1:-1)+rows.length)%rows.length,true);return;
+      }
+      if(event.key==='Enter'){
+        event.preventDefault();
+        if(!popup.hidden&&active>=0){choose(active);return;}
+        close();void onSave();
+      }
+    });
   }
 
   function matchFromRows(data, playerId) {
@@ -408,7 +456,6 @@
 
     box.className = 'pairing-scout-result is-found';
     box.innerHTML = `
-      <datalist id="pairingScoutDeckSuggestions">${deckCatalog.map(item=>'<option value="'+esc(item.name)+'"></option>').join('')}</datalist>
       <div class="pairing-scout-result-head"><strong>第 ${esc(match.table || table)} 桌</strong><span>Round ${esc(data.round || '—')} · TID ${esc(data.tid || '—')}</span></div>
       ${pairSaved?.conflict?`<div class="pairing-scout-message error">同桌牌組紀錄有衝突，暫不列入統計。${typeof pairingAccessRole!=='undefined'&&pairingAccessRole==='admin'?'<button type="button" class="secondary-btn" id="pairingResolvePair">選擇採用的登記</button>':''}</div>`:''}
       <label class="pairing-scout-unknown-toggle">
@@ -438,6 +485,7 @@
     const exactMode = $('pairingScoutExactMode');
     const pairMode = $('pairingScoutPairMode');
     toggle?.addEventListener('change', () => {
+      closeScoutChoices(box);
       if (!isCurrentScout(data)) return setStatus('活動或輪次已變更，請先重新查詢。', 'error');
       if (exactMode) exactMode.hidden = toggle.checked;
       if (pairMode) pairMode.hidden = !toggle.checked;
@@ -470,7 +518,7 @@
       $('pairingResolvePair')?.replaceWith(panel);
     });
     function validSave(uid){return pairingAuthorized&&currentUserId()===uid&&isCurrentScout(data);}
-    function lockFields(root,locked){root.querySelectorAll('input,select,button').forEach(el=>{el.disabled=locked;});}
+    function lockFields(root,locked){if(locked)closeScoutChoices(root);root.querySelectorAll('input,select,button').forEach(el=>{el.disabled=locked;});}
     box.querySelectorAll('[data-scout-player]').forEach(input=>{
       const entry=input.closest('.pairing-scout-deck-entry');
       const save=async()=>{
@@ -513,8 +561,8 @@
       }catch(error){if(valid())setStatus('儲存失敗：'+(error?.message||error),'error');}
       finally{lockFields(pairMode,false);saving--;scheduleSharedSync();}
     }
-    bindScoutField($('pairingScoutPairDeckA'),saveUnknownPairIfReady,()=>{});
-    bindScoutField($('pairingScoutPairDeckB'),saveUnknownPairIfReady,()=>{});
+    bindScoutField($('pairingScoutPairDeckA'),saveUnknownPairIfReady);
+    bindScoutField($('pairingScoutPairDeckB'),saveUnknownPairIfReady);
     $('pairingScoutPairSave')?.addEventListener('click',saveUnknownPairIfReady);
     if(pairSaved)setStatus('已載入這桌的未辨識紀錄：'+pairSaved.deck_a+' vs '+pairSaved.deck_b,'success');
   }
@@ -719,11 +767,12 @@
 
   function editingScoutDeck(){
     const active=document.activeElement;
-    return Boolean(active?.closest?.('#pairingScoutResult .pairing-deck-search, #pairingScoutResult select, #pairingScoutResult .pairing-scout-deck-input, #pairingScoutResult [data-scout-save], #pairingScoutPairSave'));
+    return Boolean(active?.closest?.('#pairingScoutResult .pairing-scout-deck-field, #pairingScoutResult [data-scout-save], #pairingScoutPairSave')||document.querySelector?.('#pairingScoutResult .pairing-scout-deck-popup:not([hidden])'));
   }
   async function syncSharedScouting(){
-    if(!pairingAuthorized||!currentUserId()||saving||queryBusy||pendingScoutDeck())return;
+    if(!pairingAuthorized||!currentUserId()||saving||queryBusy||pendingScoutDeck()||editingScoutDeck())return;
     await loadCatalog();
+    if(saving||queryBusy||pendingScoutDeck()||editingScoutDeck()){scheduleSharedSync();return;}
     const context=currentContext;
     if(context&&isCurrentScout(context.data)){
       await renderScoutMatch(context.data,context.table,context.target);
@@ -755,6 +804,7 @@
     catch (error) { setStatus(`牌組清單讀取失敗：${error?.message || error}`, 'error'); }
   }
 
+  document.addEventListener('pointerdown',event=>{if(!event.target.closest?.('.pairing-scout-deck-field'))closeScoutChoices();});
   document.addEventListener('pairing:auth-ready', onAuthorized);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pairingAuthorized)scheduleSharedSync();});
   document.addEventListener('deck-catalog-updated', async () => {

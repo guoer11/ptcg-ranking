@@ -103,12 +103,20 @@
 
 .pairing-scout-name-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}.pairing-scout-name-options button{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;text-align:left;min-height:40px;overflow-wrap:anywhere}.pairing-scout-name-options small{font-size:11px;color:#64748b}
 
-/* v3.9.0 editable scouting fields retain a native list on iOS and desktop. */
+/* Unified editable deck search. The menu is anchored to the input, never a second selector. */
 .pairing-scout-deck-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0}
-.pairing-scout-deck-field{display:grid;grid-template-columns:minmax(0,1fr) 76px;align-items:center;gap:6px;min-width:0}
-.pairing-scout-deck-field .pairing-scout-deck-input,.pairing-scout-deck-field .pairing-scout-deck-choice{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #ccd7e5;border-radius:10px;background:#fff;color:var(--text);font-size:16px}
-.pairing-scout-deck-field .pairing-scout-deck-choice{font-size:12px;padding:5px}
-.pairing-scout-deck-entry button,.pairing-scout-pair-save{min-height:44px;white-space:nowrap}
+.pairing-scout-deck-field{position:relative;min-width:0;width:100%}
+.pairing-scout-deck-field .pairing-scout-deck-input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px 44px 8px 10px;border:1px solid #ccd7e5;border-radius:10px;background:#fff;color:var(--text);font-size:16px}
+.pairing-scout-deck-toggle{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:transparent;color:#38536e;font-size:18px;cursor:pointer;border-radius:10px}
+.pairing-scout-deck-popup{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;background:#fff;border:1px solid #cbd9ea;border-radius:10px;box-shadow:0 6px 18px #142b4326;overflow:hidden}
+.pairing-scout-deck-popup[hidden]{display:none!important}
+.pairing-scout-deck-hint{padding:8px 10px;font-size:12px;color:#52647a;line-height:1.4;background:#f5f8fc}
+.pairing-scout-deck-options{max-height:min(220px,35vh);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.pairing-scout-deck-options:empty{display:none}
+.pairing-scout-deck-options button{display:block;width:100%;min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:10px 12px;border:0;border-top:1px solid #edf1f6;border-radius:0;background:#fff;color:var(--text);font-size:15px;cursor:pointer}
+.pairing-scout-deck-options button[aria-selected="true"],.pairing-scout-deck-options button:hover{background:#eaf2ff;color:#245fc7}
+.pairing-scout-deck-field:focus-within{z-index:31}
+.pairing-scout-deck-entry>button,.pairing-scout-pair-save{min-height:44px;white-space:nowrap}
 .pairing-scout-pair-decks>div>span{display:block;margin-bottom:5px;color:var(--muted);font-size:12px;font-weight:800}
 .pairing-scout-pair-save{margin-top:10px;width:100%}
 @media(max-width:680px){.pairing-scout-player{grid-template-columns:minmax(0,1fr)}}
