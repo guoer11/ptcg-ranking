@@ -42,7 +42,7 @@ search.value='ｂｏｘ';ctx.applyArchiveDeckSearch(catalog,search,select,count)
 search.value='';ctx.applyArchiveDeckSearch(catalog,search,select,count);assert.match(count.textContent,/4 \/ 4/);
 assert.match(source,/search\.addEventListener\("input",filter\)/);
 assert.match(source,/search\.addEventListener\("compositionend",filter\)/);
-assert.match(fs.readFileSync('history.html','utf8'),/pairing-match-archive-3\.10\.3\.js/);
+assert.match(fs.readFileSync('history.html','utf8'),/pairing-match-archive-3\.10\.3-r1\.js/);
 console.log('PASS: archive deck search, selection preservation, unmatched options, full-width and IME filtering');
 
 assert.equal(ctx.archiveDeckSaveName(catalog,'水牛螃蟹袋獸',''),'水牛螃蟹袋獸');
