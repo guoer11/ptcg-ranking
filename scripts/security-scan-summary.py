@@ -6,6 +6,7 @@ the raw report. Do not treat unknown findings as false positives.
 import base64
 import collections
 import json
+import hashlib
 import re
 import sys
 
@@ -133,6 +134,7 @@ def main(path):
         raise ValueError("unexpected scanner report")
     category = collections.Counter()
     unresolved = collections.Counter()
+    unresolved_paths = collections.Counter()
     distinct = set()
     diagnostic = collections.defaultdict(set)
     encrypted_path_matches = 0
@@ -162,6 +164,9 @@ def main(path):
             if not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", rule):
                 rule = "other"
             unresolved[rule] += 1
+            file_path = str(item.get("File", "")).replace("\\", "/")
+            path_id = hashlib.sha256(file_path.encode("utf-8")).hexdigest()[:16]
+            unresolved_paths[path_id] += 1
             secret = str(item.get("Secret", ""))
             if secret:
                 distinct.add(secret)
@@ -173,6 +178,8 @@ def main(path):
     print("UNREVIEWED_DISTINCT_VALUES=" + str(len(distinct)))
     for rule, n in sorted(unresolved.items()):
         print("UNREVIEWED_RULE " + rule + "=" + str(n))
+    for path_id, n in sorted(unresolved_paths.items()):
+        print("UNREVIEWED_FILE_ID " + path_id + "=" + str(n))
     for label, values in sorted(diagnostic.items()):
         print("UNREVIEWED_SHAPE " + label + "=" + str(len(values)))
     print("ENCRYPTED_IDENTITY_PATH_MATCHES=" + str(encrypted_path_matches))
