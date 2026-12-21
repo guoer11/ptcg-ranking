@@ -31,7 +31,8 @@ assert.match(src,/const member=await requireMember\(req\)/);
 assert.match(read('supabase/functions/ptcg-github-trigger/index.ts'),/Top 8 conflict or incomplete bracket/);
 for(const p of ['pairing.html','history.html']){
  assert.match(read(p),/id="historyKnockoutPanel"/);
- assert.match(read(p),/history-knockout\.js\?v=3\.10\.0-top8/);
+ const release=read('site-version.js').match(/const SITE_VERSION = 'v([^']+)'/)[1];
+ assert(read(p).includes('history-knockout.js?v='+release),'TOP8 must use the current release asset');
 }
 assert.doesNotMatch(read('pairing.html'),/id="historyKnockoutLegacy"/);
 const ui=read('history-knockout.js');
