@@ -40,6 +40,26 @@ def official_scores(ranking):
             for group, players in ranking["groups"].items() for p in players
             if isinstance(p.get("points"), (int,float))}
 
+def masked_zero_ids(ranking):
+    """Masked, zero-point accounts are not actionable LP discrepancies.
+
+    This does not establish a ban or change any historic event result.
+    """
+    return {str(p["player_id"]).lower()
+            for players in ranking["groups"].values() for p in players
+            if isinstance(p.get("points"), (int, float)) and p["points"] == 0
+            and (name := str(p.get("name") or "").strip())
+            and all(ch in "*＊" for ch in name)}
+
+
+def actionable_diffs(tournaments, ranking):
+    actual = scores(tournaments["events"])
+    ignored = masked_zero_ids(ranking)
+    return [(g, pid, pts, actual.get(pid, 0))
+            for pid, (g, pts) in official_scores(ranking).items()
+            if pid not in ignored and actual.get(pid, 0) != pts]
+
+
 def reconcile(tournaments, ranking):
     if tournaments.get("season") != ranking.get("season"):
         return []
@@ -72,9 +92,11 @@ def reconcile(tournaments, ranking):
 def report(tournaments, ranking):
     if tournaments.get("season") != ranking.get("season"):
         raise ValueError("ranking and tournament seasons differ")
-    actual, official = scores(tournaments["events"]), official_scores(ranking)
-    diffs = [(g,pid,pts,actual.get(pid,0)) for pid,(g,pts) in official.items() if actual.get(pid,0)!=pts]
-    lines = [f"積分稽核：{len(official)-len(diffs)}/{len(official)} 相符；差異 {len(diffs)} 人",
+    official = official_scores(ranking)
+    ignored = masked_zero_ids(ranking) & official.keys()
+    count = len(official) - len(ignored)
+    diffs = actionable_diffs(tournaments, ranking)
+    lines = [f"積分稽核：{count-len(diffs)}/{count} 相符；差異 {len(diffs)} 人；全星號且官方 0 分排除 {len(ignored)} 人",
              f"排行榜：{ranking.get('updated_at')}；賽事：{tournaments.get('updated_at')}"]
     lines += [f"{g} | {pid} | 官方 {pts} | 計算 {calc} | 差異 {calc-pts:+}" for g,pid,pts,calc in diffs]
     return lines,diffs

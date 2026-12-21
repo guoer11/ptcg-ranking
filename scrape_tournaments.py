@@ -390,15 +390,13 @@ def load_existing() -> dict:
 
 def priority_event_ids(payload: dict) -> set[str]:
     """Recheck all known events of players with unequal official and computed LP."""
-    from audit_tournament_points import official_scores, scores, RANKING
+    from audit_tournament_points import actionable_diffs, RANKING
     try:
         ranking = json.loads(RANKING.read_text(encoding="utf-8"))
         if ranking.get("season") != SEASON or payload.get("season") != SEASON:
             return set()
         events = payload.get("events", [])
-        calculated = scores(events)
-        mismatched = {pid for pid, (_, pts) in official_scores(ranking).items()
-                      if calculated.get(pid, 0) != pts}
+        mismatched = {pid for _, pid, _, _ in actionable_diffs(payload, ranking)}
         return {str(e["event_id"]) for e in events if e.get("event_id")
                 and any(str(r.get("player_id") or "").lower() in mismatched
                         for r in e.get("results", []) + e.get("archived_results", []))}

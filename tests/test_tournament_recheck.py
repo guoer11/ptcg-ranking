@@ -28,3 +28,23 @@ class RecheckTests(unittest.TestCase):
         self.assertTrue(needs_detail(self.event(90),self.now,"invalid"))
     def test_missing_old_listing_does_not_force_permanent_rescan(self):
         self.assertFalse(needs_detail(self.event(90),self.now,self.last(),False,False))
+
+    def test_masked_zero_not_priority_but_other_player_still_is(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from scrape_tournaments import priority_event_ids, SEASON
+        events = [dict(self.event(90), event_id="1"),
+                  dict(self.event(90), event_id="2", results=[{"player_id":"tw2","points":10}])]
+        ranking = {"season":SEASON,"groups":{"Master":[
+            {"player_id":"tw1","name":"*****","points":0},
+            {"player_id":"tw2","name":"normal","points":0}]}}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"ranking.json"
+            path.write_text(json.dumps(ranking),encoding="utf-8")
+            with patch("audit_tournament_points.RANKING",path):
+                self.assertEqual(priority_event_ids({"season":SEASON,"events":events}),{"2"})
+                ranking["groups"]["Master"][0]["name"]="Restored"
+                path.write_text(json.dumps(ranking),encoding="utf-8")
+                self.assertEqual(priority_event_ids({"season":SEASON,"events":events}),{"1","2"})

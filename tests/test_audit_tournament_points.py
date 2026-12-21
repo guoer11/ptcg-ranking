@@ -35,3 +35,18 @@ class AuditTests(unittest.TestCase):
     def test_top_eight(self):
         events=[{"event_id":str(i),"results":[{"player_id":"tw1","points":i}]} for i in range(1,11)]
         self.assertEqual(scores(events)["tw1"],sum(range(3,11)))
+
+    def test_masked_zero_not_actionable_and_history_unchanged(self):
+        from audit_tournament_points import masked_zero_ids
+        self.r["groups"]["Master"][0]["name"] = "********************"
+        self.r["groups"]["Master"][1]["name"] = "Normal"
+        self.assertEqual(masked_zero_ids(self.r), {"tw1"})
+        self.assertEqual(report(self.t,self.r)[1],[("Master","tw2",0,12)])
+        self.assertEqual(scores(self.t["events"])["tw1"],20)
+        self.assertEqual(self.event["results"],self.rows)
+        self.r["groups"]["Master"][0]["points"] = 1
+        self.assertEqual(len(report(self.t,self.r)[1]),2)
+        self.r["groups"]["Master"][0].update(points=0,name="Recovered")
+        self.assertEqual(len(report(self.t,self.r)[1]),2)
+        self.r["groups"]["Master"][0]["name"] = "*Name*"
+        self.assertEqual(len(report(self.t,self.r)[1]),2)
