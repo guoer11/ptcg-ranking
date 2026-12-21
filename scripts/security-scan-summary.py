@@ -66,7 +66,7 @@ def classify(item):
     if secret.removeprefix("sha384-") in PUBLIC_SRI and re.search(r"(?:integrity|SRI|sha384-)", match, re.I):
         return "public_sri_digest"
     if item.get("RuleID") == "generic-api-key" and item.get("File") in ENCRYPTED_IDENTITY_FILES:
-        wrapped_match = re.fullmatch(r'"wrapped_key"\\s*:\\s*"([^"]+)"\\s*,?', match.strip())
+        wrapped_match = re.fullmatch(r'"wrapped_key"\s*:\s*"([^"]+)"\s*,?', match.strip())
         if wrapped_match and wrapped_match.group(1) == secret and re.fullmatch(r"[A-Za-z0-9+/]{512}", secret):
             return "encrypted_identity_wrapped_key"
     if item.get("RuleID") == "generic-api-key":
