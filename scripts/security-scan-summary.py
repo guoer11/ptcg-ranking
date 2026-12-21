@@ -27,6 +27,10 @@ ENCRYPTED_IDENTITY_FILES = {
     "data/player_identity_overrides.enc.json",
 }
 
+# This file contains only the RSA public encryption key. Its PEM body is
+# public key material, never the private decryption key.
+PUBLIC_ENCRYPTION_KEY_FILE = "privacy/player_identity_public.pem"
+
 PUBLIC_STORAGE_IDENTIFIERS = {
     ("family-notify.js", "FAMILY_PREF_KEY", "ptcgFamilyDevicePreferencesV250"),
     ("baseball-online.html", "walletKey", "cpblChallenge312"),
@@ -65,6 +69,9 @@ def classify(item):
             pass
     if secret.removeprefix("sha384-") in PUBLIC_SRI and re.search(r"(?:integrity|SRI|sha384-)", match, re.I):
         return "public_sri_digest"
+    if item.get("RuleID") == "generic-api-key" and item.get("File") == PUBLIC_ENCRYPTION_KEY_FILE:
+        if secret in match and re.fullmatch(r"[A-Za-z0-9+/]{52,64}={0,2}", secret):
+            return "public_rsa_encryption_key_material"
     if item.get("RuleID") == "generic-api-key" and item.get("File") in ENCRYPTED_IDENTITY_FILES:
         # Gitleaks versions may report either the JSON assignment or only the
         # captured value. In these fixed artifacts, the 512-char base64 field
