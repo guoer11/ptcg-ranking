@@ -50,6 +50,26 @@ class ScanSummaryTest(unittest.TestCase):
             ):
                 self.assertEqual(summary.classify({**row, **change}), "unreviewed")
 
+    def test_public_rsa_encryption_key_pem_material(self):
+        for value in (
+            base64.b64encode(b"x" * 48).decode("ascii"),
+            base64.b64encode(b"y" * 39).decode("ascii"),
+        ):
+            row = {
+                "RuleID": "generic-api-key",
+                "File": summary.PUBLIC_ENCRYPTION_KEY_FILE,
+                "Secret": value,
+                "Match": value,
+            }
+            self.assertEqual(summary.classify(row), "public_rsa_encryption_key_material")
+            for change in (
+                {"File": "privacy/player_identity_private.pem"},
+                {"RuleID": "another-rule"},
+                {"Secret": "not-base64"},
+                {"Match": "different material"},
+            ):
+                self.assertEqual(summary.classify({**row, **change}), "unreviewed")
+
     def test_unknown_still_fails_and_is_not_printed(self):
         unknown = "synthetic_test_unknown_123456789"
         rows = [{"RuleID": "generic-api-key", "File": "private-name.js", "Secret": unknown, "Match": 'key="' + unknown + '"'}]
