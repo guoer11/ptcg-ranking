@@ -1,0 +1,24 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('push-ui.js','utf8');new vm.Script(source);
+const nodes={pushPrefPairing:{id:'pushPrefPairing',checked:true},pushPrefRanking:{id:'pushPrefRanking',checked:true}};
+let row=null,updates=[],upserts=[],filters=[],fail=false;
+const api={from(name){assert.equal(name,'push_subscriptions');return {select(){return this},eq(k,v){filters.push([k,v]);return this},update(v){updates.push(v);this.change=v;return this},async maybeSingle(){if(fail)return {data:null,error:Error('test error')};if(this.change){row={...row,...this.change};return {data:this.change,error:null}}return {data:row,error:null}},async upsert(v){upserts.push(v);row=v;return {error:null}}}}};
+const ctx=vm.createContext({window:{},document:{getElementById:id=>nodes[id]||null,addEventListener(){},querySelectorAll:()=>[]},identityClient:api,identitySession:{user:{id:'owner'}},identityAccessRole:'guest'});
+vm.runInContext(source,ctx);
+const exec=s=>vm.runInContext(s,ctx);
+(async()=>{
+const sub={endpoint:'device-a',toJSON:()=>({endpoint:'device-a',keys:{p256dh:'fixture',auth:'fixture'}})};ctx.sub=sub;
+await exec('pushSaveSubscription(sub)');assert.equal(row.notify_pairing,true);assert.equal(row.notify_ranking,false);
+exec('pushSubscription=sub');await exec('pushLoadPreferences()');assert.equal(nodes.pushPrefPairing.checked,true);
+nodes.pushPrefPairing.checked=false;await exec("pushSavePreferences(document.getElementById('pushPrefPairing'))");assert.deepEqual(JSON.parse(JSON.stringify(updates.at(-1))),{notify_pairing:false});assert.equal(row.notify_pairing,false);
+assert(filters.some(([k,v])=>k==='user_id'&&v==='owner'));assert(filters.some(([k,v])=>k==='endpoint'&&v==='device-a'));
+await assert.rejects(exec("pushSavePreferences(document.getElementById('pushPrefRanking'))"),/無法修改/);
+await exec('pushSaveSubscription(sub)');assert.equal(row.notify_pairing,false);
+await exec('pushLoadPreferences()');assert.equal(nodes.pushPrefPairing.checked,false);
+ctx.identityAccessRole='admin';nodes.pushPrefRanking.checked=true;await exec("pushSavePreferences(document.getElementById('pushPrefRanking'))");assert.equal(row.notify_pairing,false);assert.equal(row.notify_ranking,true);
+fail=true;nodes.pushPrefPairing.checked=true;await assert.rejects(exec("pushSavePreferences(document.getElementById('pushPrefPairing'))"),/test error/);exec('pushApplyPrefs(pushSavedPrefs)');assert.equal(nodes.pushPrefPairing.checked,false);
+assert.match(fs.readFileSync('index.html','utf8'),/id="pushPrefPairing"/);assert.match(fs.readFileSync('site-account-ui.js','utf8'),/id="pushPrefPairing"/);
+assert.match(fs.readFileSync('pairing-guest-admin.js','utf8'),/not\(\.push-pref-pairing\)/);
+console.log('PASS: per-device preference, guest isolation, existing false preserved, single-field updates, error rollback');
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -23,7 +23,8 @@
   function applyRole(){
     const guest=role()==='guest';
     document.querySelectorAll('[data-app-target="deck"]').forEach(node=>{node.hidden=!['admin','guest'].includes(role());delete node.dataset.guestHidden;});
-    document.querySelectorAll('.push-preferences').forEach(node=>{if(guest){if(!node.hidden)node.dataset.guestHidden='1';node.hidden=true;}else if(node.dataset.guestHidden==='1'){delete node.dataset.guestHidden;node.hidden=false;}});
+    document.querySelectorAll('.push-preferences').forEach(node=>{if(node.dataset.guestHidden==='1'){delete node.dataset.guestHidden;node.hidden=false;}});
+    document.querySelectorAll('.push-preferences .push-pref-row:not(.push-pref-pairing)').forEach(node=>{node.hidden=guest;});
     document.querySelectorAll('.pairing-history-moved').forEach(node=>node.hidden=!['admin','guest'].includes(role()));
     document.querySelectorAll('.site-nav a[href="history.html"]').forEach(link=>{link.hidden=!['admin','guest'].includes(role());});
     const copy=document.querySelector('.status-card small:last-child');

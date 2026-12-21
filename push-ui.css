@@ -302,3 +302,6 @@
 @media (max-width: 380px) {
   #pairingGuestList .grant-actions button { flex:1 0 100%; }
 }
+
+/* Per-device pairing preferences */
+.push-pref-row[hidden]{display:none!important}.push-pref-pairing small{display:block;margin-top:4px;color:#66758a;font-size:12px;font-weight:400;line-height:1.45}

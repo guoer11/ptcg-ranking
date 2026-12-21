@@ -37,7 +37,7 @@
       badge.textContent = webEnabled ? '● 已開啟' : '未開啟';
       badge.classList.toggle('is-on', webEnabled);
     }
-    if (webCopy) webCopy.textContent = webEnabled ? '已開啟 · 對戰表、最終排名、重要消息' : (pushTitle?.textContent || '推播狀態與接收項目');
+    if (webCopy) webCopy.textContent = webEnabled ? '已開啟 · 依裝置通知設定' : (pushTitle?.textContent || '推播狀態與接收項目');
     if (lineCopy) lineCopy.textContent = lineText?.textContent || '綁定狀態 · 測試發送';
     if (accountCopy) accountCopy.textContent = accountTitle?.textContent || 'Google 帳號 · 登入 / 登出';
   }

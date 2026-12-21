@@ -62,7 +62,7 @@ function siteAccountEnsurePushModal() {
         <div class="push-status-box"><strong>LINE 通知</strong><span id="lineStatusText">正在檢查 LINE 連線。</span><span id="lineUsageText">LINE 官方用量：讀取中…</span></div>
         <div class="push-actions"><button id="lineTestButton" class="secondary-btn" type="button" disabled>發送 LINE 測試通知</button></div>
         <section class="push-preferences" aria-label="網站推播項目">
-          <h3>網站推播項目</h3>
+          <h3>網站推播項目</h3><label class="push-pref-row push-pref-pairing"><span>即時配對／最終排名通知<small>追蹤進行中的賽事時接收通知</small></span><input id="pushPrefPairing" data-push-pref type="checkbox" checked /></label>
           <label class="push-pref-row"><span>官方排行榜公布 / 更新</span><input id="pushPrefRanking" data-push-pref type="checkbox" checked /></label>
           <label class="push-pref-row"><span>新增超級球賽事</span><input id="pushPrefGreat" data-push-pref type="checkbox" checked /></label>
           <label class="push-pref-row"><span>新增高級球賽事</span><input id="pushPrefUltra" data-push-pref type="checkbox" checked /></label>
@@ -70,7 +70,7 @@ function siteAccountEnsurePushModal() {
           <label class="push-pref-row"><span>新增大師球賽事</span><input id="pushPrefMaster" data-push-pref type="checkbox" checked /></label>
           <label class="push-pref-row"><span>官方賽事成績公布</span><input id="pushPrefResults" data-push-pref type="checkbox" /></label>
         </section>
-        <p class="push-help">網站推播與 LINE 狀態都集中在這個視窗。即時配對監控會在配對公布後另外通知；iPhone 網站推播需從「加入主畫面」後的網站圖示開啟。</p>
+        <p class="push-help">網站推播與 LINE 狀態都集中在這個視窗。配對通知可依裝置獨立開關；同一裝置若兼作家庭通知裝置，也會受此開關影響。iPhone 網站推播需從「加入主畫面」後的網站圖示開啟。</p>
       </div>
     </section>`;
   const footer = document.querySelector('footer.footer');
@@ -234,15 +234,15 @@ function siteAccountLoadScript(src, initName) {
 function siteAccountInit() {
   siteAccountEnsureStylesheet('site-nav.css?v=3.5.5', 'nav');
   siteAccountEnsureStylesheet('auth-ui.css?v=0.13.1-r1', 'auth');
-  siteAccountEnsureStylesheet('push-ui.css?v=0.13.1-r1', 'push');
+  siteAccountEnsureStylesheet('push-ui.css?v=3.10.2', 'push');
   siteAccountEnsureControls();
   siteAccountHidePrivateNav();
   siteAccountEnsurePushModal();
   siteAccountInitAuth();
 }
 
-siteAccountLoadScript('push-ui.js?v=0.18.0-r2', 'initPushUI');
+siteAccountLoadScript('push-ui.js?v=3.10.2', 'initPushUI');
 siteAccountLoadScript('line-ui.js?v=0.13.1-r1', 'initLineUI');
-siteAccountLoadScript('account-hub-v2.js?v=3.9.0-r4', '');
+siteAccountLoadScript('account-hub-v2.js?v=3.10.2', '');
 siteAccountLoadScript('family-owner-ui.js?v=3.5.10', '');
 document.addEventListener('DOMContentLoaded', siteAccountInit);
