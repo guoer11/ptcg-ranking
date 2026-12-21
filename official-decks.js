@@ -346,7 +346,7 @@ async function showHistory(host,id,tid,title){
   }
  }catch(e){if(valid())panel.innerHTML='<strong>歷史官方牌組</strong><small>暫時無法讀取</small>';}
 }
-// Metadata only: no thumbnail or full deck requests until the new tab opens.
+// Metadata only: no thumbnail or full deck requests until the in-page dialog opens.
 async function renderHistoryLinks(root,tid,title){
  const user=ensureUser(),c=client();
  if(!user||!c||!root||!/^\d+$/.test(String(tid||'')))return;
@@ -362,12 +362,15 @@ async function renderHistoryLinks(root,tid,title){
     if(!host.isConnected||!root.contains(host))continue;
     host.replaceChildren();host.hidden=true;
     if(!r||!/^\d{4}-\d{2}-\d{2}$/.test(String(r.event_date||'')))continue;
-    const a=document.createElement('a');a.className='history-bracket-deck-link';
-    a.href='top8-deck.html#'+new URLSearchParams({tid:String(tid),id,title:String(title||'')}).toString();
-    a.target='_blank';a.rel='noopener noreferrer';
-    a.textContent=String(r.event_date).slice(5).replace('-','/')+' '+(r.tid?'社群補登牌組':'歷史官方牌組')+' ↗';
-    a.title='賽事日期：'+r.event_date+'；並非本場已確認牌組';
-    host.append(a);host.hidden=false;
+    const button=document.createElement('button');button.type='button';button.className='history-bracket-deck-link';
+    button.setAttribute('aria-haspopup','dialog');
+    button.textContent=String(r.event_date).slice(5).replace('-','/')+' '+(r.tid?'社群補登牌組':'歷史官方牌組');
+    button.title='賽事日期：'+r.event_date+'；並非本場已確認牌組';
+    button.onclick=()=>{
+     if(uid()!==user||!host.isConnected||!root.contains(host))return;
+     if(r.tid)manualView(c,r);else void openDeck(r,c,user,false);
+    };
+    host.append(button);host.hidden=false;
    }
   }catch(e){console.warn('TOP8 歷史牌組查詢失敗',e);}
  }));

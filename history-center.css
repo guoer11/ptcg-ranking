@@ -70,5 +70,5 @@
 
 .history-bracket-history[hidden]{display:none!important}
 .history-bracket-history{display:block;min-width:0;font-size:12px;line-height:1.4}
-.history-bracket-deck-link{display:inline-block;color:#225e9c;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;padding:2px 0}
+.history-bracket-history .history-bracket-deck-link{display:inline-block;width:auto;max-width:100%;min-height:0;margin:0;padding:3px 0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#225e9c;font:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
 .history-bracket-deck-link:focus-visible{outline:2px solid #225e9c;outline-offset:2px}
