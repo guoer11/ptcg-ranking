@@ -6,7 +6,6 @@ the raw report. Do not treat unknown findings as false positives.
 import base64
 import collections
 import json
-import hashlib
 import re
 import sys
 
@@ -54,6 +53,14 @@ PUBLIC_STORAGE_IDENTIFIERS = {
     ("baseball-game.html", "v309Key", "cpblHomeRunDerby309"),
     ("baseball-game.html", "v312Key", "cpblChallenge312"),
 }
+
+def private_file_identifier(path):
+    value = 14695981039346656037
+    for byte in path.encode("utf-8"):
+        value ^= byte
+        value = (value * 1099511628211) & 0xFFFFFFFFFFFFFFFF
+    return f"{value:016x}"
+
 
 def classify(item):
     secret = str(item.get("Secret", "")).strip().strip("'\"")
@@ -165,7 +172,7 @@ def main(path):
                 rule = "other"
             unresolved[rule] += 1
             file_path = str(item.get("File", "")).replace("\\", "/")
-            path_id = hashlib.sha256(file_path.encode("utf-8")).hexdigest()[:16]
+            path_id = private_file_identifier(file_path)
             unresolved_paths[path_id] += 1
             secret = str(item.get("Secret", ""))
             if secret:
