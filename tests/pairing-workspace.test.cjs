@@ -21,7 +21,7 @@ assert.match(css,/workspace-titlebar\{background:#172f4d/);
 assert.match(css,/workspace-single-track\{grid-template-columns:minmax\(0,1fr\)/);
 
 const cardNodes=new Map();
-function element(tag){return {tag,children:[],dataset:{},attrs:{},classList:{toggle(){}},append(...items){this.children.push(...items)},replaceChildren(...items){this.children=items},setAttribute(k,v){this.attrs[k]=v}};}
+function element(tag){return {tag,children:[],dataset:{},attrs:{},classList:{toggle(){},add(){}},append(...items){this.children.push(...items)},replaceChildren(...items){this.children=items},setAttribute(k,v){this.attrs[k]=v}};}
 const document2={addEventListener(){},getElementById(id){return cardNodes.get(id)},createElement:element,createElementNS:(_ns,tag)=>element(tag),createTextNode:text=>({textContent:text})};
 const cards=element('div');cardNodes.set('workspaceTrackingCards',cards);
 const sandbox={window:{},location:{pathname:'/pairing.html'},document:document2,pairingAuthorized:true,pairingAccessRole:'admin',pairingSession:{user:{id:'owner'}},Date,console};
