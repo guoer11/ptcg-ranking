@@ -11,3 +11,30 @@ assert.match(s,/PTCGTop8HasUnsaved/);assert.match(s,/PTCGScoutSaving/);
 assert.match(css,/position:sticky/);
 for(const file of ['pairing.html','history.html'])assert.match(read(file),/pairing-workspace\.js\?v=3\.12\.0/);
 console.log('PASS: workspace division classification, admin-only read path, isolated watch action guard and sticky tabs');
+
+assert.match(s,/createElementNS\('http:\/\/www\.w3\.org\/2000\/svg','svg'\)/);
+assert.doesNotMatch(s,/workspaceAssistSelect|workspaceAssistControls|選擇家長正在追蹤的賽事/);
+assert.match(s,/filter\(w=>w\.active===true\)/);
+assert.match(s,/15000\)/);
+assert.match(css,/workspace-track-card\[data-division=Senior\]/);
+assert.match(css,/workspace-titlebar\{background:#172f4d/);
+assert.match(css,/workspace-single-track\{grid-template-columns:minmax\(0,1fr\)/);
+
+const cardNodes=new Map();
+function element(tag){return {tag,children:[],dataset:{},attrs:{},classList:{toggle(){}},append(...items){this.children.push(...items)},replaceChildren(...items){this.children=items},setAttribute(k,v){this.attrs[k]=v}};}
+const document2={addEventListener(){},getElementById(id){return cardNodes.get(id)},createElement:element,createElementNS:(_ns,tag)=>element(tag),createTextNode:text=>({textContent:text})};
+const cards=element('div');cardNodes.set('workspaceTrackingCards',cards);
+const sandbox={window:{},location:{pathname:'/pairing.html'},document:document2,pairingAuthorized:true,pairingAccessRole:'admin',pairingSession:{user:{id:'owner'}},Date,console};
+vm.createContext(sandbox);
+vm.runInContext(s.replace('window.PTCGWorkspace={divisionOf', 'window.testCards={renderTrackingCards,set:(own,rows)=>{ownWatch=own;assistRows=rows;},select:ctx=>{assist=ctx;},key:assistKey};window.PTCGWorkspace={divisionOf'),sandbox);
+const api=sandbox.window.testCards;
+const mine={user_id:'owner',tid:'1',title:'高級球 孩童組',current_round:4,active:true};
+const other={tid:'2',title:'高級球 少年組',player_ids:['tw123'],current_round:3,active:true};
+api.set(mine,[]);api.renderTrackingCards();assert.equal(cards.children.length,1);assert.equal(cards.children[0].dataset.division,'Junior');
+assert.equal(cards.children[0].attrs['aria-pressed'],'true');
+api.set(mine,[{...other,active:false}]);api.renderTrackingCards();assert.equal(cards.children.length,1);
+api.set(mine,[other]);api.renderTrackingCards();assert.equal(cards.children.length,2);assert.equal(cards.children[1].dataset.division,'Senior');
+assert.equal(cards.children[1].children[1].textContent,'協助家長 · Round 3');
+sandbox.pairingAccessRole='guest';api.renderTrackingCards();assert.equal(cards.children.length,1);
+sandbox.pairingAccessRole='admin';api.select({...other,key:api.key(other)});api.renderTrackingCards();assert.equal(cards.children[1].attrs['aria-pressed'],'true');
+console.log('PASS: own card, conditional active parent cards, actual SVG, selected state, and guest isolation');

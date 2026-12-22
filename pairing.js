@@ -311,6 +311,7 @@ async function renderPairing(data) {
   delete box.dataset.rankTid;
   box.hidden=false;clearMultiResults();
   lastPairing = data;
+  if(typeof window!=='undefined')window.PTCGWorkspace?.noteEvent?.(data);
 
   if (!data?.available) {
     box.className = 'pairing-result is-waiting';
@@ -494,6 +495,7 @@ async function checkTrackedRanks() {
     const {watch:latest} = await authorizedWatchRequest('status');
     if ((typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.()) || !pairingAuthorized || user !== pairingSession?.user?.id || activePairingWatch !== watch ||
         !latest || latest.id !== watch.id || latest.tid !== watch.tid || latest.user_id !== user) return;
+    if(typeof window!=='undefined')window.PTCGWorkspace?.noteOwnWatch?.(latest);
     showWatchRanks(latest);
     if (latest.final_notified && !latest.active) {
       activePairingWatch = latest;
@@ -505,6 +507,7 @@ async function checkTrackedRanks() {
 
 function renderWatchStatus(watch) {
   if(typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.())return;
+  if(typeof window!=='undefined')window.PTCGWorkspace?.noteOwnWatch?.(watch);
   showWatchRanks(watch);
   const status = watchStatus();
   const copy = watchCopy();

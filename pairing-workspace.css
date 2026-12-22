@@ -4,8 +4,8 @@ body:has(.workspace-main){background:#eff3f8}
 .workspace-bar{position:sticky;top:0;z-index:24;padding:8px 0 10px;background:#eff3f8;display:grid;gap:7px;box-shadow:0 6px 10px #eff3f8;max-width:100%}
 .workspace-tabs,.workspace-groups{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
 .workspace-button{font:inherit;font-weight:750;color:#2e4d70;background:#fff;border:1px solid #ccd8e7;border-radius:9px;padding:9px 5px;min-width:0;cursor:pointer}
-.workspace-tabs .workspace-button{display:grid;justify-items:center;gap:2px;font-size:13px;line-height:1.25}
-.workspace-icon{font-size:19px;line-height:1.2}
+.workspace-tabs .workspace-button{display:grid;justify-items:center;gap:5px;font-size:13px;line-height:1.25;padding:9px 4px;min-height:58px}
+.workspace-icon{width:24px;height:24px;display:block;flex:none}
 .workspace-button[aria-pressed=true]{background:#28598c;color:#fff;border-color:transparent}
 .workspace-button[data-workspace-tab=scout][aria-pressed=true],.workspace-button[data-workspace-tab=history][aria-pressed=true]{background:#326b51}
 .workspace-button[data-workspace-tab=top8][aria-pressed=true]{background:#886019}
@@ -15,8 +15,6 @@ body:has(.workspace-main){background:#eff3f8}
 .workspace-status:empty{display:none}
 .workspace-shared-event label{display:grid;gap:3px;font-size:12px;color:#364c65}
 .workspace-shared-event select{width:100%;min-width:0}
-.workspace-assist-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px;align-items:center}
-.workspace-assist-controls select{width:100%;min-width:0;font-size:13px}
 .workspace-main [hidden]{display:none!important}
 .workspace-live .pairing-grid{display:block}
 .workspace-live .pairing-grid>section{background:#e4edf8;border-color:#c4d4e8}
@@ -39,3 +37,35 @@ body:has(.workspace-main){background:#eff3f8}
 .workspace-history .pairing-history-event{background:#f6faf7}
 .workspace-top8-empty{padding:14px;color:#795b29;background:#fff8eb;border-radius:10px}
 @media(max-width:600px){.workspace-bar{padding-top:5px}.workspace-tabs{gap:3px}.workspace-tabs .workspace-button{font-size:11px;padding:6px 2px}.workspace-icon{font-size:16px}.workspace-groups .workspace-button{font-size:12px;padding:7px 3px}.workspace-assist-controls .workspace-button{font-size:12px}.workspace-live .pairing-grid>section{padding:12px}}
+
+/* Match the approved dark title / pastel tracking card design. */
+.workspace-main{padding-top:10px}
+body:has(.workspace-main:not([hidden])) .pairing-header .header-inner{display:none}
+body:has(.workspace-main:not([hidden])) .pairing-header{padding-top:8px;padding-bottom:4px}
+.workspace-bar{gap:10px;padding:8px 0 10px}
+.workspace-titlebar{background:#172f4d;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-radius:10px;min-height:48px;box-sizing:border-box}
+.workspace-title-heading{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.25}
+.workspace-title-heading .workspace-icon{width:20px;height:20px}
+.workspace-version{color:#dbe6f4;font-size:13px;white-space:nowrap}
+.workspace-track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.workspace-track-grid.workspace-single-track{grid-template-columns:minmax(0,1fr)}
+.workspace-track-grid .workspace-track-card{appearance:none;min-width:0;min-height:100px;display:flex;flex-direction:column;gap:5px;align-items:stretch;text-align:left;padding:13px 14px;border-radius:10px;border:1px solid #d4dfed;background:#dfeafa;color:#285989;box-shadow:none;font:inherit;cursor:pointer;white-space:normal}
+.workspace-track-grid .workspace-track-card[data-division=Senior]{background:#f7eedb;color:#92651e;border-color:#e6dbc4}
+.workspace-track-grid .workspace-track-card[data-division=Master]{background:#ede7f8;color:#68539a;border-color:#ded5ef}
+.workspace-track-grid .workspace-track-card[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor;border-color:currentColor}
+.workspace-track-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.workspace-track-head .workspace-icon{width:19px;height:19px}
+.workspace-track-name{font-size:18px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.workspace-track-sub{color:#526070;font-size:14px;line-height:1.35}
+.workspace-track-state{display:flex;align-items:center;gap:5px;color:#657487;font-size:12px;line-height:1.35}
+.workspace-track-state.is-active{color:#277650}
+.workspace-track-dot{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.workspace-tabs .workspace-button[data-workspace-tab=scout]:not([aria-pressed=true]),.workspace-tabs .workspace-button[data-workspace-tab=history]:not([aria-pressed=true]){color:#326b51}
+.workspace-tabs .workspace-button[data-workspace-tab=odds]:not([aria-pressed=true]){color:#68539a}
+.workspace-tabs .workspace-button[data-workspace-tab=top8]:not([aria-pressed=true]){color:#886019}
+.workspace-utility{display:flex;justify-content:flex-end}
+.workspace-utility .workspace-button{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:0;background:transparent;color:#63758b;font-size:12px;font-weight:650}
+.workspace-utility .workspace-icon{width:15px;height:15px}
+.workspace-utility .workspace-button[aria-pressed=true]{color:white;background:#536479}
+.workspace-live .workspace-status{font-size:12px}
+@media(max-width:600px){.workspace-bar{gap:7px;padding:5px 0 7px}.workspace-titlebar{padding:10px 12px;min-height:43px}.workspace-title-heading{font-size:17px}.workspace-track-grid{gap:7px}.workspace-track-grid .workspace-track-card{min-height:88px;padding:10px 10px;gap:4px}.workspace-track-name{font-size:16px}.workspace-track-sub{font-size:12px}.workspace-track-state{font-size:11px}.workspace-tabs .workspace-button{min-height:50px;padding:6px 3px;font-size:12px;gap:3px}.workspace-tabs .workspace-icon{width:21px;height:21px}.workspace-utility .workspace-button{font-size:11px;padding:3px 6px}}
