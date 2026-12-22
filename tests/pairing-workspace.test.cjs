@@ -9,7 +9,7 @@ assert.match(read('pairing.js'),/協助查看模式不會變更任何追蹤或�
 assert.match(s,/window\.addEventListener\('click'/);
 assert.match(s,/PTCGTop8HasUnsaved/);assert.match(s,/PTCGScoutSaving/);
 assert.match(css,/position:sticky/);
-for(const file of ['pairing.html','history.html'])assert.match(read(file),/pairing-workspace\.js\?v=3\.12\.0/);
+for(const file of ['pairing.html','history.html'])assert.match(read(file),/pairing-workspace\.js\?v=3\.12\.1/);
 console.log('PASS: workspace division classification, admin-only read path, isolated watch action guard and sticky tabs');
 
 assert.match(s,/createElementNS\('http:\/\/www\.w3\.org\/2000\/svg','svg'\)/);
@@ -30,13 +30,13 @@ vm.runInContext(s.replace('window.PTCGWorkspace={divisionOf', 'window.testCards=
 const api=sandbox.window.testCards;
 const mine={user_id:'owner',tid:'1',title:'高級球 孩童組',current_round:4,active:true};
 const other={tid:'2',title:'高級球 少年組',player_ids:['tw123'],current_round:3,active:true};
-api.set(mine,[]);api.renderTrackingCards();assert.equal(cards.children.length,1);assert.equal(cards.children[0].dataset.division,'Junior');
-assert.equal(cards.children[0].attrs['aria-pressed'],'true');
+api.set(mine,[]);api.renderTrackingCards();assert.equal(cards.children.length,1);assert.equal(cards.children[0].children[0].dataset.division,'Junior');
+assert.equal(cards.children[0].children[0].attrs['aria-pressed'],'true');
 api.set(mine,[{...other,active:false}]);api.renderTrackingCards();assert.equal(cards.children.length,1);
-api.set(mine,[other]);api.renderTrackingCards();assert.equal(cards.children.length,2);assert.equal(cards.children[1].dataset.division,'Senior');
-assert.equal(cards.children[1].children[1].textContent,'協助家長 · Round 3');
+api.set(mine,[other]);api.renderTrackingCards();assert.equal(cards.children.length,2);assert.equal(cards.children[1].children[0].dataset.division,'Senior');
+assert.equal(cards.children[1].children[0].children[1].textContent,'協助家長 · Round 3');
 sandbox.pairingAccessRole='guest';api.renderTrackingCards();assert.equal(cards.children.length,1);
-sandbox.pairingAccessRole='admin';api.select({...other,key:api.key(other)});api.renderTrackingCards();assert.equal(cards.children[1].attrs['aria-pressed'],'true');
+sandbox.pairingAccessRole='admin';api.select({...other,key:api.key(other)});api.renderTrackingCards();assert.equal(cards.children[1].children[0].attrs['aria-pressed'],'true');
 console.log('PASS: own card, conditional active parent cards, actual SVG, selected state, and guest isolation');
 
 assert.match(s,/const defs=live\?\[\['watch','配對追蹤'\],\['scout','牌組偵察'\],\['top8','TOP8'\],\['odds','晉級預估'\]\]/);
@@ -64,14 +64,42 @@ vm.runInContext(s.replace('window.PTCGWorkspace={divisionOf','window.historyTest
 const historyApi=sandbox.window.historyTest;
 sandbox.window.PTCGWorkspace.noteOwnWatch({...mine,active:false,final_notified:true});
 historyApi.noteHistory({parsed:{tid:'2458693',round:1},pairing:{title:'高級球 少年組'},ranking:{is_final:true}});
-assert.equal(cards.children[0].dataset.division,'Senior');
-assert.equal(cards.children[0].children[1].textContent,'自己的查詢 · Round 1');
-assert.equal(cards.children[0].children[2].children[1].textContent,'歷史查詢');
+assert.equal(cards.children[0].children[0].dataset.division,'Senior');
+assert.equal(cards.children[0].children[0].children[1].textContent,'自己的查詢 · Round 1');
+assert.equal(cards.children[0].children[0].children[2].children[1].textContent,'歷史查詢');
 sandbox.window.PTCGWorkspace.noteOwnWatch({...mine,active:false,final_notified:true});
-assert.equal(cards.children[0].dataset.division,'Senior','old backend status must not overwrite historical view');
+assert.equal(cards.children[0].children[0].dataset.division,'Senior','old backend status must not overwrite historical view');
 sandbox.window.PTCGWorkspace.noteOwnWatch(mine);
 assert.equal(cards.children.length,2,'ongoing own watch remains separately visible');
-assert.equal(cards.children[1].dataset.division,'Junior');
+assert.equal(cards.children[1].children[0].dataset.division,'Junior');
 assert.equal(sandbox.window.PTCGWorkspace.historyContext().tid,'2458693');
 assert.match(read('pairing.js'),/const rank=await authorizedWatchRequest\('final',\{url:parsed.url,player_id:playerId\}\)/);
 console.log('PASS: historical view updates group, round and status without replacing active watch');
+
+const sandbox2={...sandbox,window:{},readCurrentPairingEvent:()=>null};
+vm.createContext(sandbox2);
+vm.runInContext(s.replace('window.PTCGWorkspace={divisionOf','window.testCards={renderTrackingCards,set:(own,rows)=>{ownWatch=own;assistRows=rows;},history:noteHistory,select:ctx=>{assist=ctx;},key:assistKey};window.PTCGWorkspace={divisionOf'),sandbox2);
+const check=sandbox2.window.testCards;
+check.set(null,[]);check.renderTrackingCards();assert.equal(cards.hidden,true);assert.equal(cards.children.length,0);
+check.set({...mine,active:false,final_notified:true},[]);check.renderTrackingCards();assert.equal(cards.hidden,true,'inactive previous watch never resurrects');
+sandbox2.readCurrentPairingEvent=()=>({tid:'1',round:7});
+check.renderTrackingCards();assert.equal(cards.hidden,false);assert.equal(cards.children.length,1);
+assert.equal(cards.children[0].children[1].textContent,'結束本次賽事');
+sandbox2.readCurrentPairingEvent=()=>null;check.renderTrackingCards();assert.equal(cards.hidden,true);
+check.history({parsed:{tid:'2458693',round:1},ranking:{is_final:true,title:'高級球 少年組'}});
+assert.equal(cards.hidden,false);assert.equal(cards.children[0].children[1].textContent,'結束本次賽事');
+check.set(null,[other]);check.select({...other,key:check.key(other)});check.renderTrackingCards();
+assert.equal(cards.children[1].children.length,1,'no end action on assisted card');
+const endSource=read('pairing.js').split('async function handleEndCurrentEvent(){')[1].split('function loadHistoricalTest()')[0];
+(async()=>{
+ let dirty=true,confirmed=true,confirmCalls=0,alerts=0,actions=[],clears=0;
+ const event={tid:'2458693'},user='owner',watch={tid:'1',user_id:user,active:true};
+ const endCtx={window:{PTCGWorkspace:{personalContext:()=>event,isAssist:()=>false},PTCGTop8HasUnsaved:()=>dirty},pairingAuthorized:true,pairingSession:{user:{id:user}},lookupButton:()=>({disabled:false}),alert:()=>alerts++,confirm:()=>{confirmCalls++;return confirmed},setPairingBusy(){},authorizedWatchRequest:async action=>{actions.push(action);return {watch}},clearCurrentPairingEvent(){clears++},clearSavedPairingWatchForm(){},activePairingWatch:null,lastPairing:null,sourceInput:()=>null,roundInput:()=>null,resetDefaultTrackingPlayers(){},clearMultiResults(){},resultBox:()=>null,pairingFormEdited:false,document:{dispatchEvent(){}},CustomEvent:class{},syncPairingWatchForm(w){assert.equal(w,watch)},renderWatchStatus(){},renderCurrentEventControls(){},setPairingMessage(){},readCurrentPairingEvent:()=>null};
+ vm.createContext(endCtx);vm.runInContext('async function handleEndCurrentEvent(){'+endSource,endCtx);
+ const end=()=>vm.runInContext('handleEndCurrentEvent()',endCtx);
+ await end();assert.equal(alerts,1);assert.equal(confirmCalls,0);assert.equal(actions.length,0);
+ dirty=false;confirmed=false;await end();assert.equal(actions.length,0);
+ confirmed=true;await end();assert.deepEqual(actions,['status']);assert.equal(clears,1,'ending history must not stop another active watch');
+ event.tid='1';await end();assert.deepEqual(actions,['status','status','stop']);
+ console.log('PASS: empty cards, inactive restore, safe end confirmation, unsaved guard and unrelated watch preservation');
+})().catch(e=>{console.error(e);process.exitCode=1});

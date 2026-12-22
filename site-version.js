@@ -1,5 +1,5 @@
 (() => {
-  const SITE_VERSION = 'v3.12.0';
+  const SITE_VERSION = 'v3.12.1';
   window.PTCG_SITE_VERSION = SITE_VERSION;
 
   // Snapshot deferred page assets before optional modules inject their own scripts.
@@ -22,7 +22,7 @@
   document.addEventListener('input',e=>{
     if (e.target.matches?.('#pairingSourceUrl,#pairingRound,#pairingPlayerId,.pairing-extra-player input')) editingWatch = true;
   },true);
-  for (const name of ['pairing:tracking-started','pairing:history-mode','pairing:tracking-stopped']) {
+  for (const name of ['pairing:tracking-started','pairing:history-mode','pairing:tracking-stopped','pairing:current-event-ended']) {
     document.addEventListener(name,()=>{editingWatch=false;});
   }
   function readyForUpdate() {

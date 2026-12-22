@@ -108,12 +108,23 @@ function cardData(w,personal){
  sub:(w?.historyView?'自己的查詢':personal?(w?.tid?'自己的追蹤':'尚未開始'):'協助家長')+(round?' · '+round:''),
  status:w?.historyView?'歷史查詢':w?.active?'追蹤中':w?.final_notified||w?.multi_state?.completion_reason==='archive_completed_missing'?'已完成':w?.tid?'已停止':'等待設定',active:!!w?.active,title};
 }
+function personalContext(){
+ if(role()==='none')return null;
+ if(historyView?.user===uid())return historyView;
+ if(ownWatch?.active)return ownWatch;
+ const saved=typeof readCurrentPairingEvent==='function'?readCurrentPairingEvent():null;
+ if(!saved?.tid)return null;
+ if(String(ownWatch?.tid)===String(saved.tid))return ownWatch;
+ return {tid:String(saved.tid),current_round:Number(saved.round)||1,active:false,user_id:uid()};
+}
 function renderTrackingCards(){
  const root=$('workspaceTrackingCards');if(!live||!root)return;
  const isAdmin=role()==='admin';
  const rows=isAdmin?assistRows.filter(w=>w.active):[];
  if(isAdmin&&assist&&!rows.some(w=>assistKey(w)===assist.key))rows.push({...assist,active:false});
- const items=[{key:'own',data:cardData(historyView||ownWatch,true),selected:!assist,click:()=>{if(assist)returnOwn();else selectTab('watch');}}];
+ const personal=personalContext(),items=[];
+ if(personal?.tid)items.push({key:'own',data:cardData(personal,true),selected:!assist,endable:!assist,click:()=>{if(assist)returnOwn();else selectTab('watch');}});
+ if(assist&&!personal?.tid)items.push({key:'return',returnOnly:true,click:()=>returnOwn()});
  if(historyView&&ownWatch?.active&&String(ownWatch.tid)!==historyView.tid){
   items.push({key:'running-own',data:cardData(ownWatch,true),selected:false,click:()=>{if(protectedChange()){say('請先儲存目前牌組或 TOP8。');return;}if(assist)returnOwn();historyView=null;pairingFormEdited=false;renderTrackingCards();void refreshWatchStatus();selectTab('watch');}});
  }
@@ -121,15 +132,20 @@ function renderTrackingCards(){
   const key=assistKey(w);
   items.push({key,data:cardData(w,false),selected:assist?.key===key,click:()=>{if(assist?.key===key)return;const index=assistRows.findIndex(x=>x.active&&assistKey(x)===key);if(index>=0)switchAssist(index);}});
  }
- const stamp=JSON.stringify(items.map(({key,data,selected})=>({key,data,selected})));
+ const stamp=JSON.stringify(items.map(({key,data,selected,endable})=>({key,data,selected,endable})));
+ root.hidden=items.length===0;
  if(stamp===cardStamp)return;cardStamp=stamp;
  root.replaceChildren();
  for(const item of items){
+  if(item.returnOnly){const back=button('返回自己的查詢',item.click);back.className='workspace-return-own';root.append(back);continue;}
+  const shell=el('div','workspace-track-shell');
   const d=item.data,b=button('',item.click);b.className='workspace-track-card';b.dataset.division=d.group;b.dataset.trackKey=item.key;
   b.setAttribute('aria-pressed',String(item.selected));if(d.title)b.title=d.title;
   const head=el('span','workspace-track-head');head.append(el('span','workspace-track-name',d.label));if(item.selected)head.append(svgIcon('check'));
   const sub=el('span','workspace-track-sub',d.sub),state=el('span','workspace-track-state'+(d.active?' is-active':''));state.append(el('span','workspace-track-dot'),document.createTextNode(d.status));
-  b.append(head,sub,state);root.append(b);
+  b.append(head,sub,state);shell.append(b);
+  if(item.endable){shell.classList.add('has-end');const end=button('結束本次賽事',()=>{if(protectedChange()){say('請先儲存 TOP8 或牌組，再結束本次賽事。');return;}void handleEndCurrentEvent();});end.className='workspace-track-end';shell.append(end);}
+  root.append(shell);
  }
  root.classList.toggle('workspace-single-track',items.length===1);
 }
@@ -181,8 +197,8 @@ function init(){
  main=live?document.querySelector('main.pairing-main'): $('historyProtectedMain');if(!main)return;
  main.classList.add('workspace-main',live?'workspace-live':'workspace-history');
  bar=el('div','workspace-bar');bar.setAttribute('aria-label','功能切換');
- const title=el('div','workspace-titlebar'),heading=el('div','workspace-title-heading');heading.append(svgIcon('menu'),el('strong','',live?'即時配對':'賽事歷史中心'));title.append(heading,el('span','workspace-version',window.PTCG_SITE_VERSION||'v3.12.0'));bar.append(title);
- if(live){const cards=el('div','workspace-track-grid workspace-single-track');cards.id='workspaceTrackingCards';cards.setAttribute('aria-label','追蹤賽事切換');bar.append(cards);}
+ const title=el('div','workspace-titlebar'),heading=el('div','workspace-title-heading');heading.append(svgIcon('menu'),el('strong','',live?'即時配對':'賽事歷史中心'));title.append(heading,el('span','workspace-version',window.PTCG_SITE_VERSION||'v3.12.1'));bar.append(title);
+ if(live){const cards=el('div','workspace-track-grid workspace-single-track');cards.id='workspaceTrackingCards';cards.hidden=true;cards.setAttribute('aria-label','追蹤賽事切換');bar.append(cards);}
  const nav=el('nav','workspace-tabs');nav.setAttribute('aria-label','頁面功能');
  defs.forEach(([id,label])=>{const b=button('',()=>selectTab(id));b.dataset.workspaceTab=id;b.append(svgIcon(id),el('span','',label));nav.append(b);});bar.append(nav);
 
@@ -214,11 +230,11 @@ function init(){
   document.addEventListener('pairing:tracking-started',e=>{historyView=null;noteEvent(e.detail?.pairing);noteOwnWatch(e.detail?.watch);void loadOwnTitle();});
   document.addEventListener('pairing:tracking-stopped',e=>noteOwnWatch(e.detail?.watch));
   document.addEventListener('pairing:history-mode',e=>{noteHistory(e.detail);document.dispatchEvent(new CustomEvent('pairing:current-event-changed'));void loadOwnTitle();});
-  document.addEventListener('pairing:current-event-ended',()=>{historyView=null;noteOwnWatch(null);say('');});
+  document.addEventListener('pairing:current-event-ended',e=>{historyView=null;noteOwnWatch(e.detail?.remainingWatch||null);say('');selectTab('watch',false);});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role()==='admin')void loadAssist();});
   window.setInterval(()=>{if(!document.hidden&&role()==='admin')void loadAssist();else if(!document.hidden&&role()!=='none')void loadOwnTitle();},15000);
  }
 }
-window.PTCGWorkspace={divisionOf,isAssist,isTab:name=>tab===name,assistContext:()=>role()==='admin'?assist:null,historyContext:()=>!assist&&historyView?.user===uid()?historyView:null,noteOwnWatch,noteEvent};
+window.PTCGWorkspace={divisionOf,isAssist,isTab:name=>tab===name,assistContext:()=>role()==='admin'?assist:null,historyContext:()=>!assist&&historyView?.user===uid()?historyView:null,personalContext:()=>!assist?personalContext():null,noteOwnWatch,noteEvent};
 document.addEventListener('DOMContentLoaded',init,{once:true});
 })();

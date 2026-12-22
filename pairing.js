@@ -687,17 +687,24 @@ async function handleStopWatch() {
 }
 
 async function handleEndCurrentEvent(){
-  if(typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.())return;
-  if(!pairingAuthorized||!readCurrentPairingEvent())return;
-  if(window.PTCGTop8HasUnsaved?.()&&!confirm('TOP8 尚有未儲存戰況，結束後未儲存的內容會清除。確定繼續？'))return;
-  if(!confirm('結束本次賽事？將停止自己的配對通知並清除目前畫面，已儲存的牌組及 TOP8 紀錄都會保留。'))return;
-  const uid=pairingSession?.user?.id,tid=readCurrentPairingEvent()?.tid;
+  if(window.PTCGWorkspace?.isAssist?.()||!pairingAuthorized||lookupButton()?.disabled)return;
+  const context=window.PTCGWorkspace?.personalContext?.()||readCurrentPairingEvent();
+  if(!context?.tid)return;
+  const blocked=()=>window.PTCGTop8HasUnsaved?.()||window.PTCGScoutSaving?.();
+  if(blocked()){alert('尚有未儲存的 TOP8 戰況或牌組，請先儲存，再結束本次賽事。');return;}
+  if(!confirm('結束本次賽事？只會停止這場自己的配對通知並清除目前畫面，已儲存的牌組、TOP8 及官方封存紀錄都會保留。'))return;
+  const uid=pairingSession?.user?.id,tid=String(context.tid);
   setPairingBusy(true);
   try{
     const state=await authorizedWatchRequest('status');
-    if(pairingSession?.user?.id!==uid)return;
-    if(state.watch?.active&&String(state.watch.tid)===tid)await authorizedWatchRequest('stop');
-    if(pairingSession?.user?.id!==uid)return;
+    if(pairingSession?.user?.id!==uid||!pairingAuthorized)return;
+    if(blocked()){alert('尚有未儲存的 TOP8 戰況或牌組，請先儲存。');return;}
+    const selected=window.PTCGWorkspace?.personalContext?.()||readCurrentPairingEvent();
+    if(String(selected?.tid)!==tid)return;
+    const watch=state.watch;
+    const remainingWatch=watch?.active&&watch.user_id===uid&&String(watch.tid)!==tid?watch:null;
+    if(watch?.active&&watch.user_id===uid&&String(watch.tid)===tid)await authorizedWatchRequest('stop');
+    if(pairingSession?.user?.id!==uid||!pairingAuthorized)return;
     clearCurrentPairingEvent();clearSavedPairingWatchForm();activePairingWatch=null;lastPairing=null;
     if(sourceInput())sourceInput().value='';
     if(roundInput())roundInput().value='1';
@@ -706,9 +713,10 @@ async function handleEndCurrentEvent(){
     if(box){box.hidden=false;box.className='pairing-result is-waiting';box.innerHTML='<div class="pairing-result-title"><strong>尚未開始追蹤</strong><span class="pairing-round-badge">等待輸入</span></div><div class="pairing-watch-copy">貼上目前賽事網址並開始追蹤。</div>';}
     sourceInput()?.dispatchEvent(new Event('input',{bubbles:true}));
     pairingFormEdited=false;
-    renderWatchStatus(null);renderCurrentEventControls();
-    document.dispatchEvent(new CustomEvent('pairing:current-event-ended'));
-    setPairingMessage('本次賽事已結束，已儲存的歷史紀錄均保留。','success');
+    document.dispatchEvent(new CustomEvent('pairing:current-event-ended',{detail:{remainingWatch}}));
+    if(remainingWatch){syncPairingWatchForm(remainingWatch);renderWatchStatus(remainingWatch);document.dispatchEvent(new CustomEvent('pairing:current-event-changed'));}
+    else{renderWatchStatus(null);renderCurrentEventControls();}
+    setPairingMessage(remainingWatch?'已結束歷史查詢，原本的追蹤及通知繼續運作。':'本次賽事已結束，已儲存的歷史紀錄均保留。','success');
   }catch(error){setPairingMessage('結束賽事失敗：'+(error?.message||String(error)),'error');}
   finally{setPairingBusy(false);}
 }

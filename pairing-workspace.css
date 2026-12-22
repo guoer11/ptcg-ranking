@@ -72,3 +72,13 @@ body:has(.workspace-main:not([hidden])) .pairing-header{padding-top:8px;padding-
 
 .workspace-live[data-workspace-tab=watch] #pairingAdvancedCollapse{margin-top:16px;border-top:1px solid #c4d4e8;padding-top:12px}
 .workspace-live[data-workspace-tab=watch] .pairing-grid>aside{margin-top:12px}
+
+/* End action is a sibling of the card selection button, never a nested button. */
+.workspace-track-shell{position:relative;min-width:0;display:flex}
+.workspace-track-shell .workspace-track-card{width:100%}
+.workspace-track-shell.has-end .workspace-track-card{padding-bottom:48px}
+.workspace-track-end{position:absolute;right:12px;bottom:10px;min-height:30px;padding:5px 10px;border:1px solid #aebed0;border-radius:7px;background:#fff;color:#344e6b;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.workspace-track-end:focus-visible,.workspace-return-own:focus-visible{outline:2px solid #285989;outline-offset:2px}
+.workspace-return-own{border:1px solid #c4d4e8;border-radius:8px;background:#fff;color:#285989;font:inherit;padding:8px 10px;cursor:pointer}
+.workspace-live #pairingCurrentEventActions{display:none!important}
+@media(max-width:600px){.workspace-track-end{right:8px;bottom:8px;font-size:11px;padding:5px 7px}.workspace-track-shell.has-end .workspace-track-card{padding-bottom:45px}}
