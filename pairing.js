@@ -638,6 +638,19 @@ async function handleStartWatch() {
   try {
     const { data: pairingData, parsed, playerId } = await lookupCurrentPairing();
     if (parsed.tid === TEST_TID) throw new Error('這是歷史測試場，為避免 Round 2、3、4…連續洗版，請使用進階 / 測試工具，不要啟動連續追蹤。');
+    const rank=await authorizedWatchRequest('final',{url:parsed.url,player_id:playerId});
+    if(rank.ranking?.available&&rank.ranking?.is_final){
+      const existing=(await authorizedWatchRequest('status')).watch;
+      if(existing?.active)renderWatchStatus(existing);
+      else{
+        if(lookupButton())lookupButton().textContent='查詢這一輪';
+        if(stopActions())stopActions().hidden=true;
+        if(watchStatus()){watchStatus().classList.remove('active');watchStatus().textContent='歷史查詢';}
+        if(watchCopy())watchCopy().textContent='此賽事已公布最終排名，僅查詢歷史資料，不發送通知。';
+      }
+      document.dispatchEvent(new CustomEvent('pairing:history-mode',{detail:{parsed,playerId,playerIds:[playerId],pairing:pairingData,ranking:rank.ranking}}));
+      setPairingMessage('已讀取歷史資料，不啟動自動監控。','success');return;
+    }
     const data = await authorizedWatchRequest('start', { url: parsed.url, player_id: playerId, player_ids:[playerId] });
     clearSavedPairingWatchForm();
     pairingFormEdited = false;

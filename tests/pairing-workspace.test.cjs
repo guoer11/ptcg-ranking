@@ -57,3 +57,21 @@ assert.equal(plan({player_ids:['tw1']},complete,{...final,player_count:3}),null)
 assert.equal(plan({player_ids:['tw1']},complete,{...final,source_status:'interim'}),null);
 assert.equal(plan({player_ids:['tw1']},complete,{...final,standings:[{id:'tw1',rank:1},{id:'tw1',rank:2}]}),null);
 console.log('PASS: final archive reconciliation requires complete verified standings and never invents missing ranks');
+
+api.select(null);sandbox.window.PTCGWorkspace.noteOwnWatch({...mine,active:false,final_notified:true});
+sandbox.window.PTCGWorkspace.noteEvent({tid:'2458693',title:'高級球 少年組'});
+vm.runInContext(s.replace('window.PTCGWorkspace={divisionOf','window.historyTest={noteHistory};window.PTCGWorkspace={divisionOf'),sandbox);
+const historyApi=sandbox.window.historyTest;
+sandbox.window.PTCGWorkspace.noteOwnWatch({...mine,active:false,final_notified:true});
+historyApi.noteHistory({parsed:{tid:'2458693',round:1},pairing:{title:'高級球 少年組'},ranking:{is_final:true}});
+assert.equal(cards.children[0].dataset.division,'Senior');
+assert.equal(cards.children[0].children[1].textContent,'自己的查詢 · Round 1');
+assert.equal(cards.children[0].children[2].children[1].textContent,'歷史查詢');
+sandbox.window.PTCGWorkspace.noteOwnWatch({...mine,active:false,final_notified:true});
+assert.equal(cards.children[0].dataset.division,'Senior','old backend status must not overwrite historical view');
+sandbox.window.PTCGWorkspace.noteOwnWatch(mine);
+assert.equal(cards.children.length,2,'ongoing own watch remains separately visible');
+assert.equal(cards.children[1].dataset.division,'Junior');
+assert.equal(sandbox.window.PTCGWorkspace.historyContext().tid,'2458693');
+assert.match(read('pairing.js'),/const rank=await authorizedWatchRequest\('final',\{url:parsed.url,player_id:playerId\}\)/);
+console.log('PASS: historical view updates group, round and status without replacing active watch');

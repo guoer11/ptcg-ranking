@@ -18,7 +18,7 @@ const shapes={
 function svgIcon(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','workspace-icon');svg.innerHTML=shapes[name]||'';return svg;}
 let tab=defs[0][0],group='All',bar,main,shared,assist=null,own=null,assistBusy=false,assistRows=[],assistUser='',request=0,groupTouched=false,authKey='',archiveGroups=new Map();
 const scrolls=new Map(),eventTitles=new Map();
-let ownWatch=null,assistListBusy=false,cardStamp='',titleCheckAt=0,authEpoch=0;
+let ownWatch=null,historyView=null,assistListBusy=false,cardStamp='',titleCheckAt=0,authEpoch=0;
 const assistKey=w=>String(w?.tid||'')+':'+(w?.player_ids||[]).map(String).sort().join(',');
 const role=()=>typeof pairingAuthorized!=='undefined'&&pairingAuthorized&&typeof pairingAccessRole!=='undefined'?pairingAccessRole:'none';
 const uid=()=>String(pairingSession?.user?.id||'');
@@ -105,15 +105,18 @@ function watchRound(w){const n=Number(w?.current_round)||0;return n>0?'Round '+n
 function cardData(w,personal){
  const title=watchTitle(w),div=divisionOf(title),round=watchRound(w);
  return {group:div,label:div==='All'?(personal?(w?.tid?'組別待確認':'自己的追蹤'):'組別待確認'):groups[div],
- sub:(personal?(w?.tid?'自己的追蹤':'尚未開始'):'協助家長')+(round?' · '+round:''),
- status:w?.active?'追蹤中':w?.final_notified||w?.multi_state?.completion_reason==='archive_completed_missing'?'已完成':w?.tid?'已停止':'等待設定',active:!!w?.active,title};
+ sub:(w?.historyView?'自己的查詢':personal?(w?.tid?'自己的追蹤':'尚未開始'):'協助家長')+(round?' · '+round:''),
+ status:w?.historyView?'歷史查詢':w?.active?'追蹤中':w?.final_notified||w?.multi_state?.completion_reason==='archive_completed_missing'?'已完成':w?.tid?'已停止':'等待設定',active:!!w?.active,title};
 }
 function renderTrackingCards(){
  const root=$('workspaceTrackingCards');if(!live||!root)return;
  const isAdmin=role()==='admin';
  const rows=isAdmin?assistRows.filter(w=>w.active):[];
  if(isAdmin&&assist&&!rows.some(w=>assistKey(w)===assist.key))rows.push({...assist,active:false});
- const items=[{key:'own',data:cardData(ownWatch,true),selected:!assist,click:()=>{if(assist)returnOwn();else selectTab('watch');}}];
+ const items=[{key:'own',data:cardData(historyView||ownWatch,true),selected:!assist,click:()=>{if(assist)returnOwn();else selectTab('watch');}}];
+ if(historyView&&ownWatch?.active&&String(ownWatch.tid)!==historyView.tid){
+  items.push({key:'running-own',data:cardData(ownWatch,true),selected:false,click:()=>{if(protectedChange()){say('請先儲存目前牌組或 TOP8。');return;}if(assist)returnOwn();historyView=null;pairingFormEdited=false;renderTrackingCards();void refreshWatchStatus();selectTab('watch');}});
+ }
  for(const w of rows){
   const key=assistKey(w);
   items.push({key,data:cardData(w,false),selected:assist?.key===key,click:()=>{if(assist?.key===key)return;const index=assistRows.findIndex(x=>x.active&&assistKey(x)===key);if(index>=0)switchAssist(index);}});
@@ -130,6 +133,15 @@ function renderTrackingCards(){
  }
  root.classList.toggle('workspace-single-track',items.length===1);
 }
+function noteHistory(detail){
+ if(!live||role()==='none'||assist)return;
+ const parsed=detail?.parsed,tid=String(parsed?.tid||'');
+ if(!/^\d{1,16}$/.test(tid)||!detail?.ranking?.is_final)return;
+ const title=String(detail.pairing?.title||detail.ranking?.title||eventTitles.get(tid)||'');
+ if(title)eventTitles.set(tid,title);
+ historyView={tid,title,current_round:Number(parsed.round)||1,active:false,historyView:true,user:uid()};
+ renderTrackingCards();
+}
 function noteOwnWatch(w){
  if(!live||role()==='none')return;
  if(w&&String(w.user_id||'')!==uid())return;
@@ -142,7 +154,8 @@ function noteEvent(data){
  eventTitles.set(String(data.tid),String(data.title));renderTrackingCards();
 }
 async function loadOwnTitle(){
- if(!ownWatch?.tid||watchTitle(ownWatch)||Date.now()-titleCheckAt<30000)return;
+ const viewed=historyView||ownWatch;
+ if(!viewed?.tid||watchTitle(viewed)||Date.now()-titleCheckAt<30000)return;
  const user=uid(),epoch=authEpoch;titleCheckAt=Date.now();
  try{
   const response=await fetch(PAIRING_SUPABASE_URL+'/functions/v1/ptcg-pairing-archive',{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+pairingSession.access_token,'Content-Type':'application/json'},body:JSON.stringify({action:'list'})});
@@ -188,7 +201,7 @@ function init(){
  if(key===authKey){if(live){renderTrackingCards();void loadOwnTitle();}return;}authKey=key;authEpoch++;
  if(live){
  if(assist&&(assist.user!==uid()||role()!=='admin'))returnOwn(true);
- assistRows=[];assistUser='';eventTitles.clear();titleCheckAt=0;
+ assistRows=[];assistUser='';historyView=null;eventTitles.clear();titleCheckAt=0;
  ownWatch=role()!=='none'&&activePairingWatch?.user_id===uid()?activePairingWatch:null;
  renderTrackingCards();if(role()==='admin')void loadAssist();else if(role()!=='none')void loadOwnTitle();
  }else{
@@ -198,13 +211,14 @@ function init(){
  if(live){
   renderTrackingCards();
   document.addEventListener('pairing:match-rendered',e=>noteEvent(e.detail?.data));
-  document.addEventListener('pairing:tracking-started',e=>{noteEvent(e.detail?.pairing);noteOwnWatch(e.detail?.watch);void loadOwnTitle();});
+  document.addEventListener('pairing:tracking-started',e=>{historyView=null;noteEvent(e.detail?.pairing);noteOwnWatch(e.detail?.watch);void loadOwnTitle();});
   document.addEventListener('pairing:tracking-stopped',e=>noteOwnWatch(e.detail?.watch));
-  document.addEventListener('pairing:current-event-ended',()=>{noteOwnWatch(null);say('');});
+  document.addEventListener('pairing:history-mode',e=>{noteHistory(e.detail);document.dispatchEvent(new CustomEvent('pairing:current-event-changed'));void loadOwnTitle();});
+  document.addEventListener('pairing:current-event-ended',()=>{historyView=null;noteOwnWatch(null);say('');});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role()==='admin')void loadAssist();});
   window.setInterval(()=>{if(!document.hidden&&role()==='admin')void loadAssist();else if(!document.hidden&&role()!=='none')void loadOwnTitle();},15000);
  }
 }
-window.PTCGWorkspace={divisionOf,isAssist,isTab:name=>tab===name,assistContext:()=>role()==='admin'?assist:null,noteOwnWatch,noteEvent};
+window.PTCGWorkspace={divisionOf,isAssist,isTab:name=>tab===name,assistContext:()=>role()==='admin'?assist:null,historyContext:()=>!assist&&historyView?.user===uid()?historyView:null,noteOwnWatch,noteEvent};
 document.addEventListener('DOMContentLoaded',init,{once:true});
 })();
