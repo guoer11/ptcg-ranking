@@ -14,14 +14,42 @@
   const COMPLETED_CACHE_MS=5*60*1000;
   let archiveGeneration=0,loadedForUser="",refreshPromise=null;
   const token=()=>typeof pairingSession!=="undefined"&&pairingAuthorized?pairingSession?.access_token:null;
+  // Resolve the current SDK session rather than reusing a stale in-memory token
+  // after iOS restores the page. Retry only read requests, never mutations.
+  async function archiveAuth(user,rejectedToken=null) {
+    const valid=()=>pairingAuthorized&&accountId()===user&&!!user;
+    if(!valid())throw new Error("請先登入即時配對授權帳號");
+    const auth=typeof pairingClient!=="undefined"?pairingClient?.auth:null;
+    if(!auth?.getSession)return rejectedToken?null:token();
+    const current=await auth.getSession();
+    if(!valid()||current.error||current.data?.session?.user?.id!==user)throw new Error("登入已失效，請回玩家排行重新登入");
+    let session=current.data.session;
+    if(rejectedToken&&session.access_token===rejectedToken){
+      if(!auth.refreshSession)return null;
+      const renewed=await auth.refreshSession();
+      if(!valid()||renewed.error||renewed.data?.session?.user?.id!==user)throw new Error("登入已失效，請回玩家排行重新登入");
+      session=renewed.data.session;
+    }
+    return session.access_token||null;
+  }
   async function api(action,extra={}) {
-    const auth=token();
+    const user=accountId(),auth=await archiveAuth(user);
     if(!auth)throw new Error("請先登入即時配對授權帳號");
-    const response=await fetch(URL_API,{method:"POST",headers:{
-      "Authorization":"Bearer "+auth,"Content-Type":"application/json"
-    },body:JSON.stringify({action,...extra}),cache:"no-store"});
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok||!data.ok)throw new Error(data.error||"封存服務回應失敗");
+    const send=async credential=>{
+      if(!pairingAuthorized||accountId()!==user)throw new Error("登入帳號已變更");
+      const response=await fetch(URL_API,{method:"POST",headers:{
+        "Authorization":"Bearer "+credential,"Content-Type":"application/json"
+      },body:JSON.stringify({action,...extra}),cache:"no-store"});
+      const data=await response.json().catch(()=>({}));
+      if(!pairingAuthorized||accountId()!==user)throw new Error("登入帳號已變更");
+      return {response,data};
+    };
+    let {response,data}=await send(auth);
+    if(["list","get"].includes(action)&&(response.status===401||((response.status===403||response.status===400)&&data.error==="授權驗證失敗"))){
+      const next=await archiveAuth(user,auth);
+      if(next&&next!==auth)({response,data}=await send(next));
+    }
+    if(!response.ok||!data.ok)throw new Error(data.error==="授權驗證失敗"?"授權驗證失敗，請回玩家排行重新登入或再按更新封存清單":data.error||"封存服務回應失敗");
     return data;
   }
   const accountId=()=>String(pairingSession?.user?.id||"");
@@ -307,6 +335,7 @@
   }
   function applyArchiveGroup(group=archiveGroup,force=false){
     const select=$("matchArchiveEvent");if(!select)return;
+    if(loadedForUser!==accountId()||!loadedForUser){archiveGroup=group;return;}
     if(activeTid)lastTidByGroup.set(archiveGroup,activeTid);
     archiveGroup=group;
     const filtered=archives.filter(a=>group==="All"||window.PTCGWorkspace?.divisionOf(a.title)===group);
@@ -324,13 +353,15 @@
     refreshPromise=(async()=>{
       try {
         const user=accountId();
+        message("正在讀取封存清單…");
+        if(loadedForUser!==user&&$("matchArchiveRows"))$("matchArchiveRows").textContent="正在讀取已封存的賽事…";
         const data=await api("list");
         if(!token()||accountId()!==user)return;
         archives=data.archives||[];
         loadedForUser=user;
         if(force)archiveCache.clear();
         await applyArchiveGroup(archiveGroup,force);
-      }catch(e){message("讀取封存清單失敗："+String(e.message||e),true);}
+      }catch(e){if(!token())return;message("讀取封存清單失敗："+String(e.message||e),true);if(!loadedForUser&&$("matchArchiveRows"))$("matchArchiveRows").textContent="封存清單尚未成功載入，並非沒有封存資料。請按更新封存清單重試。";}
     })();
     try{return await refreshPromise;}finally{refreshPromise=null;}
   }
@@ -374,7 +405,7 @@
     });
     if(!$("matchArchive"))return;
     $("matchArchiveEvent")?.addEventListener("change",e=>{if(window.PTCGTop8HasUnsaved?.()){e.target.value=activeTid;message("請先儲存 TOP8 戰況再切換賽事。",true);return;}closeDeckEditor();void choose(e.target.value);});
-    document.addEventListener("workspace:group",e=>{if(window.PTCGTop8HasUnsaved?.())return;closeDeckEditor();void applyArchiveGroup(e.detail?.group||"All");});
+    document.addEventListener("workspace:group",e=>{if(window.PTCGTop8HasUnsaved?.())return;closeDeckEditor();const group=e.detail?.group||"All";if(loadedForUser!==accountId()||!loadedForUser){archiveGroup=group;void refresh();return;}void applyArchiveGroup(group);});
     $("matchArchiveRound")?.addEventListener("change",()=>{closeDeckEditor();void loadSelected();});
     $("matchArchiveSearch")?.addEventListener("input",renderRows);
     $("matchArchiveRows")?.addEventListener("click",event=>{const button=event.target.closest?.("[data-archive-edit-player]");if(button)void openDeckEditor(button.dataset.archiveEditPlayer);});

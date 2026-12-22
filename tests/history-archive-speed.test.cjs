@@ -126,3 +126,26 @@ const bracket=fs.readFileSync('history-knockout.js','utf8');
 assert.match(bracket,/publicRequests\.get\(path\)/);
 assert.match(bracket,/fetch\(path,\{cache:'no-cache'\}\)/);
 assert.doesNotMatch(bracket,/fetch\(path\+'\?v='\+Date\.now/);
+
+(async()=>{
+  const apiCode=source.slice(source.indexOf('  async function archiveAuth('),source.indexOf('  const numericRound='));
+  const user='owner',old={user:{id:user},access_token:'old'},renewed={user:{id:user},access_token:'new'};
+  let session=old,refreshes=0,requests=[],mode='expired';
+  const box={pairingAuthorized:true,pairingSession:old,token:()=>old.access_token,URL_API:'fixture',pairingClient:{auth:{
+    getSession:async()=>({data:{session}}),refreshSession:async()=>{refreshes++;session=renewed;return {data:{session}}}
+  }},fetch:async(_url,options)=>{
+    const body=JSON.parse(options.body),token=options.headers.Authorization;requests.push({body,token});
+    if(mode==='denied')return {ok:false,status:403,json:async()=>({ok:false,error:'沒有即時配對查詢權限'})};
+    if(token==='Bearer old')return {ok:false,status:403,json:async()=>({ok:false,error:'授權驗證失敗'})};
+    return {ok:true,status:200,json:async()=>({ok:true,archives:[{tid:'123'}]})};
+  }};
+  vm.createContext(box);vm.runInContext(apiCode,box);
+  const call=action=>vm.runInContext('api('+JSON.stringify(action)+')',box);
+  assert.equal((await call('list')).archives.length,1);assert.equal(refreshes,1);assert.equal(requests.length,2);
+  assert.equal(requests[1].token,'Bearer new');
+  session=old;requests=[];refreshes=0;
+  await assert.rejects(call('configure-rounds'),/授權驗證失敗/);assert.equal(requests.length,1);assert.equal(refreshes,0,'mutations never retried');
+  mode='denied';requests=[];await assert.rejects(call('list'),/沒有即時配對查詢權限/);assert.equal(requests.length,1);assert.equal(refreshes,0,'permission denial is not retried');
+  session={user:{id:'other'},access_token:'other'};requests=[];await assert.rejects(call('list'),/登入已失效/);assert.equal(requests.length,0,'account change must not send request');
+  console.log('PASS: fresh session, one safe read retry, no mutation retry or authorization bypass');
+})().catch(e=>{console.error(e);process.exitCode=1});
