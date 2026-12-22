@@ -916,7 +916,7 @@ function initPairingPage() {
   finalTestButton()?.addEventListener('click', handleFinalTestNotification);
   startButton()?.addEventListener('click', handleStartWatch);
   stopButton()?.addEventListener('click', handleStopWatch);
-  document.getElementById('pairingEndEventButton')?.addEventListener('click',handleEndCurrentEvent);
+  document.getElementById('pairingEndEventButton')?.addEventListener('click',()=>handleEndCurrentEvent());
   document.getElementById('pairingOpenOfficialButton')?.addEventListener('click', () => {
     if (!pairingAuthorized) return;
     try {
