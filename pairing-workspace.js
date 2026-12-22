@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id), live=location.pathname.endsWith('pairing.html');
 const groups={All:'全部',Junior:'孩童組',Senior:'少年組',Master:'大師組'};
 const divisionOf=title=>{const s=String(title||'');if(/孩童|兒童|junior|\bJR\b/i.test(s))return 'Junior';if(/少年|senior|\bSR\b/i.test(s))return 'Senior';if(/大師|masters?|\bMA\b/i.test(s))return 'Master';return 'All';};
-const defs=live?[['watch','配對追蹤'],['scout','牌組偵察'],['odds','晉級預估'],['top8','TOP8'],['settings','設定']]:[['archive','對戰封存'],['top8','TOP8 複賽'],['history','歷史賽事']];
+const defs=live?[['watch','配對追蹤'],['scout','牌組偵察'],['top8','TOP8'],['odds','晉級預估']]:[['archive','對戰封存'],['top8','TOP8 複賽'],['history','歷史賽事']];
 const shapes={
  watch:'<circle cx="12" cy="12" r="2"/><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/>',
  scout:'<path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><circle cx="11" cy="11" r="4"/><path d="m14 14 3 3"/>',
@@ -106,7 +106,7 @@ function cardData(w,personal){
  const title=watchTitle(w),div=divisionOf(title),round=watchRound(w);
  return {group:div,label:div==='All'?(personal?(w?.tid?'組別待確認':'自己的追蹤'):'組別待確認'):groups[div],
  sub:(personal?(w?.tid?'自己的追蹤':'尚未開始'):'協助家長')+(round?' · '+round:''),
- status:w?.active?'追蹤中':w?.final_notified?'已完成':w?.tid?'已停止':'等待設定',active:!!w?.active,title};
+ status:w?.active?'追蹤中':w?.final_notified||w?.multi_state?.completion_reason==='archive_completed_missing'?'已完成':w?.tid?'已停止':'等待設定',active:!!w?.active,title};
 }
 function renderTrackingCards(){
  const root=$('workspaceTrackingCards');if(!live||!root)return;
@@ -160,7 +160,7 @@ async function loadAssist(){
   assistRows=(Array.isArray(data.watches)?data.watches:[]).filter(w=>w.active===true);
   if(assist){const latest=assistRows.find(w=>assistKey(w)===assist.key);if(latest)Object.assign(assist,{title:latest.title,current_round:latest.current_round,next_round:latest.next_round,active:true});}
   for(const w of assistRows)if(w.title)eventTitles.set(String(w.tid),String(w.title));
-  renderTrackingCards();void loadOwnTitle();
+  if(assist&&!assistRows.some(w=>assistKey(w)===assist.key)&&!protectedChange()){returnOwn();say('協助賽事已結束追蹤，已回到自己的追蹤。');}else renderTrackingCards();void loadOwnTitle();
  }catch(e){if(uid()===user&&epoch===authEpoch)console.warn('協助清單讀取失敗',e);}
  finally{assistListBusy=false;}
 }
@@ -171,8 +171,8 @@ function init(){
  const title=el('div','workspace-titlebar'),heading=el('div','workspace-title-heading');heading.append(svgIcon('menu'),el('strong','',live?'即時配對':'賽事歷史中心'));title.append(heading,el('span','workspace-version',window.PTCG_SITE_VERSION||'v3.12.0'));bar.append(title);
  if(live){const cards=el('div','workspace-track-grid workspace-single-track');cards.id='workspaceTrackingCards';cards.setAttribute('aria-label','追蹤賽事切換');bar.append(cards);}
  const nav=el('nav','workspace-tabs');nav.setAttribute('aria-label','頁面功能');
- defs.filter(([id])=>id!=='settings').forEach(([id,label])=>{const b=button('',()=>selectTab(id));b.dataset.workspaceTab=id;b.append(svgIcon(id),el('span','',label));nav.append(b);});bar.append(nav);
- if(live){const row=el('div','workspace-utility'),b=button('',()=>selectTab('settings'));b.dataset.workspaceTab='settings';b.append(svgIcon('settings'),el('span','','通知設定／進階工具'));row.append(b);bar.append(row);}
+ defs.forEach(([id,label])=>{const b=button('',()=>selectTab(id));b.dataset.workspaceTab=id;b.append(svgIcon(id),el('span','',label));nav.append(b);});bar.append(nav);
+
  if(!live){
  const row=el('div','workspace-groups');row.setAttribute('aria-label','組別篩選');for(const [id,name] of Object.entries(groups)){const b=button(name,()=>setGroup(id));b.dataset.workspaceGroup=id;b.setAttribute('aria-pressed',String(id===group));row.append(b);}bar.append(row);
  shared=el('div','workspace-shared-event');const event=$('matchArchiveEvent');if(event?.parentElement)shared.append(event.parentElement);bar.append(shared);

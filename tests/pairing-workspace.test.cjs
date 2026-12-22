@@ -38,3 +38,22 @@ assert.equal(cards.children[1].children[1].textContent,'協助家長 · Round 3'
 sandbox.pairingAccessRole='guest';api.renderTrackingCards();assert.equal(cards.children.length,1);
 sandbox.pairingAccessRole='admin';api.select({...other,key:api.key(other)});api.renderTrackingCards();assert.equal(cards.children[1].attrs['aria-pressed'],'true');
 console.log('PASS: own card, conditional active parent cards, actual SVG, selected state, and guest isolation');
+
+assert.match(s,/const defs=live\?\[\['watch','配對追蹤'\],\['scout','牌組偵察'\],\['top8','TOP8'\],\['odds','晉級預估'\]\]/);
+assert.doesNotMatch(s,/selectTab\('settings'\)/);
+assert.match(css,/not\(\[data-workspace-tab=watch\]\) #pairingAdvancedCollapse/);
+const {stripTypeScriptTypes}=require('node:module');
+const planSource=backend.slice(backend.indexOf('function completedWatchPlan('),backend.indexOf('async function reconcileCompletedWatch('));
+const planCtx={trackedIds:w=>w.player_ids};
+vm.createContext(planCtx);vm.runInContext(stripTypeScriptTypes(planSource),planCtx);
+const plan=(watch,archive,final)=>vm.runInContext('completedWatchPlan(watch,archive,final)',Object.assign(planCtx,{watch,archive,final}));
+const complete={status:'completed',final_seen_at:'2026-12-19T07:45:00Z'};
+const final={source_status:'completed_last_round',player_count:2,standings:[{id:'tw1',rank:1},{id:'tw2',rank:2}]};
+assert.equal(plan({player_ids:['tw3']},complete,final).missing[0],'tw3');
+assert.equal(plan({player_ids:['tw1','tw3']},complete,final).finals.tw1.rank,1);
+assert.equal(plan({player_ids:['tw1','tw3']},complete,final).fresh.length,1);
+assert.equal(plan({player_ids:['tw1']},{...complete,status:'collecting'},final),null);
+assert.equal(plan({player_ids:['tw1']},complete,{...final,player_count:3}),null);
+assert.equal(plan({player_ids:['tw1']},complete,{...final,source_status:'interim'}),null);
+assert.equal(plan({player_ids:['tw1']},complete,{...final,standings:[{id:'tw1',rank:1},{id:'tw1',rank:2}]}),null);
+console.log('PASS: final archive reconciliation requires complete verified standings and never invents missing ranks');

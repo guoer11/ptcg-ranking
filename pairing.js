@@ -497,7 +497,7 @@ async function checkTrackedRanks() {
         !latest || latest.id !== watch.id || latest.tid !== watch.tid || latest.user_id !== user) return;
     if(typeof window!=='undefined')window.PTCGWorkspace?.noteOwnWatch?.(latest);
     showWatchRanks(latest);
-    if (latest.final_notified && !latest.active) {
+    if (!latest.active) {
       activePairingWatch = latest;
       renderWatchStatus(latest);
     }
@@ -526,6 +526,14 @@ function renderWatchStatus(watch) {
   }
 
   if (!watch?.active) {
+    if(watch?.multi_state?.completion_reason==='archive_completed_missing'){
+      if(primary)primary.textContent='開始新的追蹤';
+      if(stopRow)stopRow.hidden=true;
+      status.classList.remove('active');
+      status.textContent='已完成';
+      copy.textContent='賽事已完成封存，但官方最終排名未列出此玩家；已停止追蹤，不補發不存在的名次。';
+      return;
+    }
     if (primary) primary.textContent = watch?.final_notified ? '開始新的追蹤' : '開始追蹤';
     if (stopRow) stopRow.hidden = true;
     status.classList.remove('active');

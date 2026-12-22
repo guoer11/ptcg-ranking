@@ -652,6 +652,53 @@ async function pollOne(watch: any) {
   return {id:watch.id,round:watch.next_round,available:true,matched:true,notice};
 }
 
+// Only use a completed archive with a full, uniquely identified final table.
+// Missing players are not assigned fictional ranks or final notifications.
+function completedWatchPlan(watch:any,archive:any,final:any) {
+  if(archive?.status!=="completed"||!archive.final_seen_at||
+      !["official","completed_last_round"].includes(final?.source_status))return null;
+  const rows=final.standings;
+  if(!Array.isArray(rows)||!rows.length||rows.length!==Number(final.player_count))return null;
+  const byId=new Map<string,any>();
+  for(const row of rows){
+    const id=String(row?.id||"").toLowerCase(),rank=Number(row?.rank);
+    if(!/^tw\d{1,16}$/.test(id)||!Number.isInteger(rank)||rank<1||byId.has(id))return null;
+    byId.set(id,{rank,player:id});
+  }
+  const ids=trackedIds(watch).map(id=>id.toLowerCase());
+  if(!ids.length)return null;
+  const previous=watch.multi_state?.finals||{},finals:Record<string,any>={};
+  const fresh:string[]=[];
+  for(const id of ids){
+    const row=byId.get(id);
+    if(previous[id])finals[id]=previous[id];
+    else if(row){finals[id]=row;fresh.push(id);}
+  }
+  const missing=ids.filter(id=>!finals[id]);
+  return {ids,finals,fresh,missing};
+}
+async function reconcileCompletedWatch(watch:any) {
+  const {data:archive,error}=await service.from("ptcg_match_archives").select("status,final_seen_at").eq("tid",watch.tid).maybeSingle();
+  if(error||archive?.status!=="completed"||!archive.final_seen_at)return null;
+  const {data:final,error:finalError}=await service.from("ptcg_match_archive_finals").select("standings,player_count,source_status,source_url").eq("tid",watch.tid).maybeSingle();
+  if(finalError)return null;
+  const plan=completedWatchPlan(watch,archive,final);if(!plan)return null;
+  const {ids,finals,fresh,missing}=plan;
+  const claimed=await claimMulti(watch,{active:false,final_notified:missing.length===0,final_result:finals[ids[0]]||null,
+    multi_state:{...(watch.multi_state||{}),finals,pending_ids:[],pending_round:null,
+      completion_reason:missing.length?"archive_completed_missing":"archive_completed",missing_final_ids:missing},
+    last_checked_at:new Date().toISOString()});
+  if(!claimed)return {id:watch.id,skipped:true};
+  const ranking={tid:watch.tid,source_url:final.source_url,available:true,is_final:true};
+  if(fresh.length&&!watch.final_notified){
+    if(ids.length===1){const standing=finals[ids[0]];await notifyFinalRank(watch.user_id,{...ranking,standing_match:standing});}
+    else{
+      const cards=await Promise.all(fresh.map(async id=>({player_id:id,player:labelFor(id,await resolveName(id)),rank:String(finals[id].rank),final:true})));
+      await notifyMulti(watch.user_id,ranking,cards,"final");
+    }
+  }
+  return {id:watch.id,completed:true,missing_final_count:missing.length};
+}
 async function pollAll() {
   const { data: watches, error } = await service.from("pairing_watches").select("*").eq("active", true);
   if (error) throw error;
@@ -660,7 +707,8 @@ async function pollAll() {
     try {
       const {data:allowed,error}=await service.rpc("is_pairing_member",{target_user:watch.user_id});
       if(error||allowed!==true){if(!error)await service.from("pairing_watches").update({active:false,updated_at:new Date().toISOString()}).eq("id",watch.id).eq("updated_at",watch.updated_at);return;}
-      results.push(await pollOne(watch));
+      const completed=await reconcileCompletedWatch(watch);
+      results.push(completed||await pollOne(watch));
     }catch(error:any){trace("poll-error",{watch_id:watch.id,round:watch.next_round});results.push({id:watch.id,error:String(error?.message||error)});}
   }));
   return results;

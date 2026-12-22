@@ -22,7 +22,7 @@ body:has(.workspace-main){background:#eff3f8}
 .workspace-live[data-workspace-tab=top8] .pairing-grid>section{background:#f6ebd5;border-color:#dfcca3}
 .workspace-live[data-workspace-tab=odds] .pairing-grid{display:none}
 .workspace-live #pairingOdds{background:#eee7f8;border-color:#d5c9e8}
-.workspace-live:not([data-workspace-tab=watch]) #pairingTrackingCollapse,.workspace-live:not([data-workspace-tab=scout]) #pairingDeckScout,.workspace-live:not([data-workspace-tab=top8]) #historyKnockoutPanel,.workspace-live:not([data-workspace-tab=odds]) #pairingOdds,.workspace-live:not([data-workspace-tab=settings]) #pairingAdvancedCollapse,.workspace-live:not([data-workspace-tab=settings]) .pairing-grid>aside,.workspace-live:not([data-workspace-tab=settings]) .pairing-feature-notice{display:none!important}
+.workspace-live:not([data-workspace-tab=watch]) #pairingTrackingCollapse,.workspace-live:not([data-workspace-tab=scout]) #pairingDeckScout,.workspace-live:not([data-workspace-tab=top8]) #historyKnockoutPanel,.workspace-live:not([data-workspace-tab=odds]) #pairingOdds,.workspace-live:not([data-workspace-tab=watch]) #pairingAdvancedCollapse,.workspace-live:not([data-workspace-tab=watch]) .pairing-grid>aside,.workspace-live:not([data-workspace-tab=watch]) .pairing-feature-notice{display:none!important}
 .workspace-live #pairingDeckScout,.workspace-live #historyKnockoutPanel{margin:0;padding:0;border:0}
 .workspace-live[data-workspace-tab=top8] #historyKnockoutPanel>summary,.workspace-live[data-workspace-tab=scout] #pairingScoutCollapse>summary,.workspace-live[data-workspace-tab=watch] #pairingTrackingCollapse>summary,.workspace-live[data-workspace-tab=odds] #pairingOddsCollapse>summary{font-weight:800}
 .workspace-assist #pairingStopActions,.workspace-assist #pairingCurrentEventActions,.workspace-assist #pairingAddPlayer,.workspace-assist #pairingExtraPlayers button,.workspace-assist #pairingAdvancedCollapse{display:none!important}
@@ -69,3 +69,6 @@ body:has(.workspace-main:not([hidden])) .pairing-header{padding-top:8px;padding-
 .workspace-utility .workspace-button[aria-pressed=true]{color:white;background:#536479}
 .workspace-live .workspace-status{font-size:12px}
 @media(max-width:600px){.workspace-bar{gap:7px;padding:5px 0 7px}.workspace-titlebar{padding:10px 12px;min-height:43px}.workspace-title-heading{font-size:17px}.workspace-track-grid{gap:7px}.workspace-track-grid .workspace-track-card{min-height:88px;padding:10px 10px;gap:4px}.workspace-track-name{font-size:16px}.workspace-track-sub{font-size:12px}.workspace-track-state{font-size:11px}.workspace-tabs .workspace-button{min-height:50px;padding:6px 3px;font-size:12px;gap:3px}.workspace-tabs .workspace-icon{width:21px;height:21px}.workspace-utility .workspace-button{font-size:11px;padding:3px 6px}}
+
+.workspace-live[data-workspace-tab=watch] #pairingAdvancedCollapse{margin-top:16px;border-top:1px solid #c4d4e8;padding-top:12px}
+.workspace-live[data-workspace-tab=watch] .pairing-grid>aside{margin-top:12px}
