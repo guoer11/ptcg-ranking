@@ -77,7 +77,7 @@
   </style>
 <style>#historyBracketActions[hidden],#pairingCurrentEventActions[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="deck-distribution.css?v=3.3.1">
-<link rel="stylesheet" href="pairing-workspace.css?v=3.12.1">
+<link rel="stylesheet" href="pairing-workspace.css?v=3.12.1-r2">
 </head>
 <body class="site-bottom-nav-page">
   <header class="site-header pairing-header">
@@ -97,7 +97,7 @@
       <section class="panel pairing-panel">
         <details id="pairingTrackingCollapse" class="pairing-feature-collapse" open>
         <summary>配對追蹤</summary>
-        <p class="section-note">貼上活動或 Round 配對網址，輸入玩家 PTCG ID 與 Round 後按「開始追蹤」。進行中的賽事會自動追蹤後續配對到最終排名；已結束賽事會自動改為歷史查詢模式，不啟動通知。牌組偵察會沿用同一場賽事與 Round。</p>
+        <p class="section-note pairing-tracking-note"><strong>本功能適用於高級球、紀念球及大師球聯盟賽。</strong><span>貼上活動或 Round 配對網址，輸入玩家 PTCG ID 與 Round 後按「開始追蹤」。</span><span>進行中的賽事會自動追蹤後續配對到最終排名；已結束賽事則自動改為歷史查詢模式，不啟動通知。</span></p>
         <div class="pairing-form">
           <div class="pairing-field"><label for="pairingSourceUrl">活動網址 / Round 配對網址</label><input id="pairingSourceUrl" class="search-input" type="url" inputmode="url" placeholder="https://tcg.sfc-jpn.jp/tour.asp?tid=..." autocomplete="off" /></div>
           <div class="pairing-row"><div class="pairing-field"><label for="pairingPlayerId">追蹤玩家 1 PTCG ID</label><input id="pairingPlayerId" class="search-input" type="text" value="tw39371632" autocomplete="off" autocapitalize="none" /></div><div class="pairing-field"><label for="pairingRound">Round</label><input id="pairingRound" class="search-input" type="number" min="1" step="1" value="1" inputmode="numeric" /></div></div>

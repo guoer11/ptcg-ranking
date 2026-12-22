@@ -82,3 +82,7 @@ body:has(.workspace-main:not([hidden])) .pairing-header{padding-top:8px;padding-
 .workspace-return-own{border:1px solid #c4d4e8;border-radius:8px;background:#fff;color:#285989;font:inherit;padding:8px 10px;cursor:pointer}
 .workspace-live #pairingCurrentEventActions{display:none!important}
 @media(max-width:600px){.workspace-track-end{right:8px;bottom:8px;font-size:11px;padding:5px 7px}.workspace-track-shell.has-end .workspace-track-card{padding-bottom:45px}}
+
+/* Tracking instructions: three lines on desktop, natural wrapping on mobile. */
+.pairing-tracking-note>strong,.pairing-tracking-note>span{display:block}
+.pairing-tracking-note>strong{color:#285989;font-weight:700}
