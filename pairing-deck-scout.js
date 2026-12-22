@@ -150,7 +150,7 @@
   }
   function catalogMatch(name){return deckCatalog.find(item=>String(item.name).trim().toLowerCase()===name.toLowerCase());}
   async function ensureScoutCatalog(value,valid){
-    if(window.PTCGWorkspace?.isSimulation?.())throw Error('模擬模式不儲存正式紀錄');
+    if((typeof window!=='undefined'&&window.PTCGWorkspace?.isSimulation?.()))throw Error('模擬模式不儲存正式紀錄');
     const name=scoutDeckName(value);
     if(!valid())throw new Error('活動、輪次或登入帳號已變更，請重新查詢。');
     let item=catalogMatch(name);
@@ -317,7 +317,7 @@
   }
 
   async function saveScout(tid, round, table, playerId, deckName) {
-    if(window.PTCGWorkspace?.isSimulation?.())throw Error('模擬模式不儲存正式紀錄');
+    if((typeof window!=='undefined'&&window.PTCGWorkspace?.isSimulation?.()))throw Error('模擬模式不儲存正式紀錄');
     if (!deckName || !playerId) return;
     const { error } = await pairingClient.from('pairing_deck_scouts').upsert({
       user_id: currentUserId(),
@@ -334,7 +334,7 @@
   window.PTCGScoutSaving = () => saving > 0 || pendingScoutDeck();
 
   async function savePairObservation(tid, round, table, playerA, playerB, deckA, deckB) {
-    if(window.PTCGWorkspace?.isSimulation?.())throw Error('模擬模式不儲存正式紀錄');
+    if((typeof window!=='undefined'&&window.PTCGWorkspace?.isSimulation?.()))throw Error('模擬模式不儲存正式紀錄');
     if (!deckA || !deckB) return;
     const { error } = await pairingClient.from('pairing_deck_pair_observations').upsert({
       user_id: currentUserId(),
@@ -351,7 +351,7 @@
   }
 
   async function deletePairObservation(tid, round, table) {
-    if(window.PTCGWorkspace?.isSimulation?.())throw Error('模擬模式不儲存正式紀錄');
+    if((typeof window!=='undefined'&&window.PTCGWorkspace?.isSimulation?.()))throw Error('模擬模式不儲存正式紀錄');
     const { error } = await pairingClient
       .from('pairing_deck_pair_observations')
       .delete()
@@ -498,7 +498,7 @@
     });
 
     box.querySelectorAll('[data-resolve-player]').forEach(button=>button.addEventListener('click',async()=>{
-      if(window.PTCGWorkspace?.isSimulation?.()||!isCurrentScout(data)||pairingAccessRole!=='admin')return;
+      if((typeof window!=='undefined'&&window.PTCGWorkspace?.isSimulation?.())||!isCurrentScout(data)||pairingAccessRole!=='admin')return;
       const id=button.dataset.resolvePlayer;
       const record=saved.find(r=>normalizePlayerId(r.player_id)===id),chosen=button.dataset.resolveDeck||'';
       if(!record?.alternatives?.includes(chosen))return setStatus('請先選擇現有衝突紀錄中的牌組。','error');
@@ -507,7 +507,7 @@
       await syncSharedScouting();
     }));
     $('pairingResolvePair')?.addEventListener('click',async()=>{
-      if(window.PTCGWorkspace?.isSimulation?.()||!isCurrentScout(data)||pairingAccessRole!=='admin')return;
+      if((typeof window!=='undefined'&&window.PTCGWorkspace?.isSimulation?.())||!isCurrentScout(data)||pairingAccessRole!=='admin')return;
       const {data:records,error}=await pairingClient.from('pairing_deck_pair_observations').select('user_id,player_a_id,player_b_id,deck_a,deck_b').eq('tid',String(data.tid)).eq('round_no',Number(data.round)).eq('table_no',String(match.table||table));
       if(error)return setStatus(error.message,'error');
       const choices=records||[];
@@ -515,14 +515,14 @@
       for(const record of choices){
         const option=document.createElement('button');option.type='button';option.className='secondary-btn';option.textContent=(record.user_id===currentUserId()?'自己':'其他家長')+'：'+record.deck_a+' / '+record.deck_b;
         option.addEventListener('click',async()=>{
-          if(window.PTCGWorkspace?.isSimulation?.())return;
+          if((typeof window!=='undefined'&&window.PTCGWorkspace?.isSimulation?.()))return;
           const {error}=await pairingClient.from('pairing_pair_resolutions').upsert({tid:String(data.tid),round_no:Number(data.round),table_no:String(match.table||table),chosen_user_id:record.user_id,deck_a:record.deck_a,deck_b:record.deck_b,player_a_id:record.player_a_id,player_b_id:record.player_b_id,resolved_by:currentUserId(),resolved_at:new Date().toISOString()},{onConflict:'tid,round_no,table_no'});
           if(error)return setStatus(error.message,'error');await syncSharedScouting();
         });panel.append(option);
       }
       $('pairingResolvePair')?.replaceWith(panel);
     });
-    function validSave(uid){return !window.PTCGWorkspace?.isSimulation?.()&&pairingAuthorized&&currentUserId()===uid&&isCurrentScout(data);}
+    function validSave(uid){return !(typeof window!=='undefined'&&window.PTCGWorkspace?.isSimulation?.())&&pairingAuthorized&&currentUserId()===uid&&isCurrentScout(data);}
     function lockFields(root,locked){if(locked)closeScoutChoices(root);root.querySelectorAll('input,select,button').forEach(el=>{el.disabled=locked;});}
     box.querySelectorAll('[data-scout-player]').forEach(input=>{
       const entry=input.closest('.pairing-scout-deck-entry');
@@ -570,7 +570,7 @@
     bindScoutField($('pairingScoutPairDeckB'),saveUnknownPairIfReady);
     $('pairingScoutPairSave')?.addEventListener('click',saveUnknownPairIfReady);
     if(pairSaved)setStatus('已載入這桌的未辨識紀錄：'+pairSaved.deck_a+' vs '+pairSaved.deck_b,'success');
-    if(window.PTCGWorkspace?.isSimulation?.()){box.querySelectorAll('input,select,button').forEach(el=>{el.disabled=true;});setStatus('模擬模式：牌組紀錄僅供查看。');}
+    if((typeof window!=='undefined'&&window.PTCGWorkspace?.isSimulation?.())){box.querySelectorAll('input,select,button').forEach(el=>{el.disabled=true;});setStatus('模擬模式：牌組紀錄僅供查看。');}
   }
 
   let scoutRosterCache = null;

@@ -107,7 +107,7 @@ const endSource=read('pairing.js').split('async function handleEndCurrentEvent()
 assert.match(backend,/archive_completed_missing/);
 assert.match(backend,/24\*3600000/);
 assert.match(read('history-knockout.js'),/const canEdit=.*!window\.PTCGWorkspace\?\.isSimulation/);
-assert.match(read('pairing-deck-scout.js'),/function validSave\(uid\)\{return !window\.PTCGWorkspace\?\.isSimulation/);
+assert.match(read('pairing-deck-scout.js'),/function validSave\(uid\)\{return !\(typeof window!=='undefined'&&window\.PTCGWorkspace\?\.isSimulation/);
 const simSandbox={...sandbox,window:{},readCurrentPairingEvent:()=>null};
 vm.createContext(simSandbox);
 vm.runInContext(s.replace('window.PTCGWorkspace={divisionOf','window.simTest={renderTrackingCards,set:(own,rows,test)=>{ownWatch=own;assistRows=rows;simulated=test;},finishSimulation,hideAssist,key:assistKey};window.PTCGWorkspace={divisionOf'),simSandbox);
