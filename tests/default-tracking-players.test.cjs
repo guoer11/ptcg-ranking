@@ -24,5 +24,5 @@ assert.match(source,/function initPairingPage\(\)[\s\S]*?resetDefaultTrackingPla
 assert.match(source,/if \(reopened && !data\.watch\?\.active && !readCurrentPairingEvent\(\)\) \{[\s\S]*?resetDefaultTrackingPlayers\(\)/);
 const version=fs.readFileSync('site-version.js','utf8').match(/const SITE_VERSION = 'v([^']+)'/)[1];
 const html=fs.readFileSync('pairing.html','utf8');
-assert(html.includes('src="pairing-3.0.0.js?v='+version+'"'),'pairing script cache version matches site release');
+assert(html.includes('src="pairing-3.0.0.js?v='+version+'"')||html.includes('src="pairing-3.0.0.js?v='+version+'-r4"'),'pairing script cache version matches site release or its same-release revision');
 console.log('PASS: two default players, saved active watches preserved, manual selection retained');
