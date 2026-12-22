@@ -86,3 +86,5 @@ body:has(.workspace-main:not([hidden])) .pairing-header{padding-top:8px;padding-
 /* Tracking instructions: three lines on desktop, natural wrapping on mobile. */
 .pairing-tracking-note>strong,.pairing-tracking-note>span{display:block}
 .pairing-tracking-note>strong{color:#285989;font-weight:700}
+
+.workspace-assist-actions{position:absolute;right:10px;bottom:8px;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.workspace-assist-actions .workspace-button{font-size:12px;padding:5px 8px;border-radius:7px}.workspace-simulation #pairingScoutResult .pairing-scout-deck-input{pointer-events:none}.workspace-simulation [data-bracket-resolve]{display:none!important}

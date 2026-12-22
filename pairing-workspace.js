@@ -18,8 +18,10 @@ const shapes={
 function svgIcon(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','workspace-icon');svg.innerHTML=shapes[name]||'';return svg;}
 let tab=defs[0][0],group='All',bar,main,shared,assist=null,own=null,assistBusy=false,assistRows=[],assistUser='',request=0,groupTouched=false,authKey='',archiveGroups=new Map();
 const scrolls=new Map(),eventTitles=new Map();
+let simulated=null,simulationBusy=false;const dismissedAssist=new Set();
 let ownWatch=null,historyView=null,assistListBusy=false,cardStamp='',titleCheckAt=0,authEpoch=0;
-const assistKey=w=>String(w?.tid||'')+':'+(w?.player_ids||[]).map(String).sort().join(',');
+const assistKey=w=>(w?.simulated?'test:':'')+String(w?.tid||'')+':'+(w?.player_ids||[]).map(String).sort().join(',');
+const visibleAssistRows=()=>role()==='admin'?[...assistRows.filter(w=>w.active===true||(w.completed===true&&!dismissedAssist.has(assistKey(w)))),...(simulated?[simulated]:[])]:[];
 const role=()=>typeof pairingAuthorized!=='undefined'&&pairingAuthorized&&typeof pairingAccessRole!=='undefined'?pairingAccessRole:'none';
 const uid=()=>String(pairingSession?.user?.id||'');
 const isAssist=()=>!!assist;
@@ -57,15 +59,16 @@ function setAssistUI(){
  main.classList.toggle('workspace-assist',!!assist);
  for(const id of ['pairingSourceUrl','pairingPlayerId'])if($(id))$(id).readOnly=!!assist;
  for(const n of document.querySelectorAll('#pairingExtraPlayers input'))n.readOnly=!!assist;
- if(assist){$('pairingLookupButton').textContent='查詢這一輪（協助）';$('pairingWatchStatus').textContent='協助查看';$('pairingWatchCopy').textContent='自己的追蹤及家長的通知均繼續運作；此模式只查詢配對、記錄共用牌組與 TOP8。';}
+ main.classList.toggle('workspace-simulation',!!assist?.simulated);
+ if(assist){$('pairingLookupButton').textContent='查詢這一輪（協助）';$('pairingWatchStatus').textContent='協助查看';$('pairingWatchCopy').textContent=assist.simulated?'模擬模式：只讀取歷史資料，不啟動追蹤、不發通知、不儲存正式牌組或 TOP8。':'自己的追蹤及家長的通知均獨立運作；此模式可查詢配對、記錄共用牌組與 TOP8。';}
  renderTrackingCards();
 }
 function eventChanged(){document.dispatchEvent(new CustomEvent('pairing:round-context-changed'));document.dispatchEvent(new CustomEvent('pairing:current-event-changed'));$('pairingSourceUrl')?.dispatchEvent(new Event('change',{bubbles:true}));}
 function clearResult(){clearMultiResults();const r=$('pairingResult');if(r){r.hidden=false;r.className='pairing-result is-waiting';r.textContent='請按查詢這一輪，載入目前賽事的配對。';delete r.dataset.rankTid;delete r.dataset.rankPlayer;}setPairingMessage('');}
-function switchAssist(index){
+function switchAssist(w){
  if(role()!=='admin'||uid()!==assistUser)return;
  if(protectedChange()){say('請先完成目前查詢，並儲存牌組或 TOP8，再切換賽事。');setAssistUI();return;}
- const w=assistRows[index];if(!w)return;
+ if(!w||!visibleAssistRows().some(row=>assistKey(row)===assistKey(w)))return;
  try{
  const ids=w.player_ids.filter(x=>/^tw\d{1,16}$/i.test(x));if(!ids.length||ids.length>3)throw Error('追蹤玩家格式不完整');
  const parsed=normalizeRoundUrl(w.source_url,Math.max(1,Number(w.current_round)||Number(w.next_round)||1));if(parsed.tid!==String(w.tid))throw Error('賽事網址不符');
@@ -105,8 +108,8 @@ function watchRound(w){const n=Number(w?.current_round)||0;return n>0?'Round '+n
 function cardData(w,personal){
  const title=watchTitle(w),div=divisionOf(title),round=watchRound(w);
  return {group:div,label:div==='All'?(personal?(w?.tid?'組別待確認':'自己的追蹤'):'組別待確認'):groups[div],
- sub:(w?.historyView?'自己的查詢':personal?(w?.tid?'自己的追蹤':'尚未開始'):'協助家長')+(round?' · '+round:''),
- status:w?.historyView?'歷史查詢':w?.active?'追蹤中':w?.final_notified||w?.multi_state?.completion_reason==='archive_completed_missing'?'已完成':w?.tid?'已停止':'等待設定',active:!!w?.active,title};
+ sub:(w?.simulated?'模擬家長':w?.historyView?'自己的查詢':personal?(w?.tid?'自己的追蹤':'尚未開始'):'協助家長')+(round?' · '+round:''),
+ status:w?.simulated?(w.active?'模擬追蹤中':'模擬已完成'):w?.historyView?'歷史查詢':w?.active?'追蹤中':w?.completed||w?.final_notified||w?.multi_state?.completion_reason==='archive_completed_missing'?'已完成':w?.tid?'已停止':'等待設定',active:!!w?.active,title};
 }
 function personalContext(){
  if(role()==='none')return null;
@@ -120,7 +123,7 @@ function personalContext(){
 function renderTrackingCards(){
  const root=$('workspaceTrackingCards');if(!live||!root)return;
  const isAdmin=role()==='admin';
- const rows=isAdmin?assistRows.filter(w=>w.active):[];
+ const rows=visibleAssistRows();
  if(isAdmin&&assist&&!rows.some(w=>assistKey(w)===assist.key))rows.push({...assist,active:false});
  const personal=personalContext(),items=[];
  if(personal?.tid)items.push({key:'own',data:cardData(personal,true),selected:!assist,endable:!assist,click:()=>{if(assist)returnOwn();else selectTab('watch');}});
@@ -130,9 +133,9 @@ function renderTrackingCards(){
  }
  for(const w of rows){
   const key=assistKey(w);
-  items.push({key,data:cardData(w,false),selected:assist?.key===key,click:()=>{if(assist?.key===key)return;const index=assistRows.findIndex(x=>x.active&&assistKey(x)===key);if(index>=0)switchAssist(index);}});
+  items.push({key,data:cardData(w,false),selected:assist?.key===key,simulated:!!w.simulated,completed:!w.active&&!!w.completed,click:()=>{if(assist?.key!==key)switchAssist(w);}});
  }
- const stamp=JSON.stringify(items.map(({key,data,selected,endable})=>({key,data,selected,endable})));
+ const stamp=JSON.stringify(items.map(({key,data,selected,endable,simulated,completed})=>({key,data,selected,endable,simulated,completed})));
  root.hidden=items.length===0;
  if(stamp===cardStamp)return;cardStamp=stamp;
  root.replaceChildren();
@@ -145,6 +148,7 @@ function renderTrackingCards(){
   const sub=el('span','workspace-track-sub',d.sub),state=el('span','workspace-track-state'+(d.active?' is-active':''));state.append(el('span','workspace-track-dot'),document.createTextNode(d.status));
   b.append(head,sub,state);shell.append(b);
   if(item.endable){shell.classList.add('has-end');const end=button('結束本次賽事',()=>{if(protectedChange()){say('請先儲存 TOP8 或牌組，再結束本次賽事。');return;}void handleEndCurrentEvent();});end.className='workspace-track-end';shell.append(end);}
+  if(item.simulated||item.completed){shell.classList.add('has-end');const actions=el('div','workspace-assist-actions');if(item.simulated&&!item.completed)actions.append(button('模擬比賽結束',()=>finishSimulation()));actions.append(button(item.simulated?'結束模擬':'收起協助',()=>hideAssist(item.key,item.simulated)));shell.append(actions);}
   root.append(shell);
  }
  root.classList.toggle('workspace-single-track',items.length===1);
@@ -186,12 +190,60 @@ async function loadAssist(){
   const [data,status]=await Promise.all([authorizedWatchRequest('assist-list'),authorizedWatchRequest('status')]);
   if(role()!=='admin'||uid()!==user||epoch!==authEpoch)return;
   noteOwnWatch(status.watch);
-  assistRows=(Array.isArray(data.watches)?data.watches:[]).filter(w=>w.active===true);
-  if(assist){const latest=assistRows.find(w=>assistKey(w)===assist.key);if(latest)Object.assign(assist,{title:latest.title,current_round:latest.current_round,next_round:latest.next_round,active:true});}
+  assistRows=Array.isArray(data.watches)?data.watches:[];
+  for(const row of assistRows)if(row.active)dismissedAssist.delete(assistKey(row));
+  if(assist&&!assist.simulated){const latest=visibleAssistRows().find(w=>assistKey(w)===assist.key);if(latest)Object.assign(assist,{title:latest.title,current_round:latest.current_round,next_round:latest.next_round,active:latest.active,completed:latest.completed});}
   for(const w of assistRows)if(w.title)eventTitles.set(String(w.tid),String(w.title));
-  if(assist&&!assistRows.some(w=>assistKey(w)===assist.key)&&!protectedChange()){returnOwn();say('協助賽事已結束追蹤，已回到自己的追蹤。');}else renderTrackingCards();void loadOwnTitle();
+  if(assist&&!assist.simulated&&!visibleAssistRows().some(w=>assistKey(w)===assist.key)&&!protectedChange()){returnOwn();say('協助賽事已結束追蹤，已回到自己的追蹤。');}else renderTrackingCards();void loadOwnTitle();
  }catch(e){if(uid()===user&&epoch===authEpoch)console.warn('協助清單讀取失敗',e);}
  finally{assistListBusy=false;}
+}
+function hideAssist(key,test=false){
+ if(role()!=='admin'||protectedChange()){say('請先完成目前查詢及儲存，再收起協助。');return;}
+ if(test){if(!simulated||assistKey(simulated)!==key)return;simulated=null;}
+ else dismissedAssist.add(key);
+ if(assist?.key===key)returnOwn();
+ renderTrackingCards();
+}
+function finishSimulation(){
+ if(role()!=='admin'||!simulated)return;
+ simulated={...simulated,active:false,completed:true};
+ if(assist?.simulated)Object.assign(assist,{active:false,completed:true});
+ renderTrackingCards();say('模擬賽事已完成；仍可切換查看 TOP8，按結束模擬才收起。');
+}
+async function simulationArchive(action,extra={}){
+ const user=uid(),epoch=authEpoch;
+ if(role()!=='admin')throw Error('僅限最高管理者');
+ const {data,error}=await pairingClient.auth.getSession();
+ if(error||data?.session?.user?.id!==user||role()!=='admin'||epoch!==authEpoch)throw Error('請重新登入');
+ const response=await fetch(PAIRING_SUPABASE_URL+'/functions/v1/ptcg-pairing-archive',{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+data.session.access_token,'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});
+ const result=await response.json();
+ if(role()!=='admin'||uid()!==user||epoch!==authEpoch)throw Error('登入帳號已變更');
+ if(!response.ok||!result.ok)throw Error(result.error||'讀取封存失敗');return result;
+}
+async function loadSimulationEvents(){
+ if(role()!=='admin'||simulationBusy)return;
+ simulationBusy=true;const select=$('workspaceSimulationEvent');try{
+ const result=await simulationArchive('list');
+ select.replaceChildren(new Option('選擇已完成封存的賽事',''));
+ for(const a of result.archives||[])if(a.status==='completed'&&a.final_seen_at&&divisionOf(a.title)!=='All')select.add(new Option(a.title||a.tid,String(a.tid)));
+ say('選擇另一組別的歷史賽事，再開始模擬。');
+ }catch(e){say(e.message);}finally{simulationBusy=false;}
+}
+async function startSimulation(){
+ if(role()!=='admin'||simulationBusy||protectedChange()||assist)return;
+ const tid=$('workspaceSimulationEvent')?.value||'';
+ if(!/^\d{1,16}$/.test(tid)){say('請先讀取並選擇已封存的賽事。');return;}
+ if(String(personalContext()?.tid)===tid){say('請選擇與自己目前不同的賽事。');return;}
+ simulationBusy=true;try{
+ const result=await simulationArchive('get',{tid,round:null}),a=result.archive;
+ if(String(a?.event?.tid)!==tid||a.event.status!=='completed'||!a.final?.standings?.length)throw Error('該賽事未完成封存');
+ const player=a.final.standings.find(p=>/^tw\d{1,16}$/i.test(String(p.id||'')));
+ if(!player)throw Error('封存沒有可供測試的玩家');
+ const round=Number(a.rounds?.[0]?.round_no)||1;
+ simulated={simulated:true,active:true,completed:false,tid,title:a.event.title||'',player_ids:[String(player.id)],current_round:round,source_url:'https://tcg.sfc-jpn.jp/tour.asp?tid='+tid};
+ assistUser=uid();renderTrackingCards();say('模擬家長卡片已出現。可切換配對、牌組偵察、TOP8，並模擬比賽結束。');
+ }catch(e){say(e.message);}finally{simulationBusy=false;}
 }
 function init(){
  main=live?document.querySelector('main.pairing-main'): $('historyProtectedMain');if(!main)return;
@@ -209,6 +261,7 @@ function init(){
  const list=$('pairingHistoryList');if(list)new MutationObserver(filterHistory).observe(list,{childList:true,subtree:true});
  document.addEventListener('workspace:archive-list',e=>{archiveGroups=new Map((e.detail?.archives||[]).map(a=>[String(a.tid),divisionOf(a.title)]));filterHistory();});
  }else{
+ $('workspaceSimulationLoad')?.addEventListener('click',loadSimulationEvents);$('workspaceSimulationStart')?.addEventListener('click',startSimulation);
  window.addEventListener('click',e=>{if(!assist)return;const b=e.target.closest?.('#pairingLookupButton,#pairingStopButton,#pairingStartButton,#pairingEndEventButton,#pairingTestButton,#pairingFinalTestButton,#pairingAddPlayer,#pairingExtraPlayers button');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(b.id==='pairingLookupButton')void assistLookup();else say('協助模式不能更動追蹤或通知。');},true);
  }
  const status=el('div','workspace-status');status.id='workspaceStatus';status.setAttribute('role','status');bar.append(status);main.prepend(bar);selectTab(tab,false);
@@ -217,7 +270,8 @@ function init(){
  if(key===authKey){if(live){renderTrackingCards();void loadOwnTitle();}return;}authKey=key;authEpoch++;
  if(live){
  if(assist&&(assist.user!==uid()||role()!=='admin'))returnOwn(true);
- assistRows=[];assistUser='';historyView=null;eventTitles.clear();titleCheckAt=0;
+ assistRows=[];assistUser='';historyView=null;simulated=null;dismissedAssist.clear();eventTitles.clear();titleCheckAt=0;
+ if($('workspaceSimulationTools'))$('workspaceSimulationTools').hidden=role()!=='admin';
  ownWatch=role()!=='none'&&activePairingWatch?.user_id===uid()?activePairingWatch:null;
  renderTrackingCards();if(role()==='admin')void loadAssist();else if(role()!=='none')void loadOwnTitle();
  }else{
@@ -235,6 +289,6 @@ function init(){
   window.setInterval(()=>{if(!document.hidden&&role()==='admin')void loadAssist();else if(!document.hidden&&role()!=='none')void loadOwnTitle();},15000);
  }
 }
-window.PTCGWorkspace={divisionOf,isAssist,isTab:name=>tab===name,assistContext:()=>role()==='admin'?assist:null,historyContext:()=>!assist&&historyView?.user===uid()?historyView:null,personalContext:()=>!assist?personalContext():null,noteOwnWatch,noteEvent};
+window.PTCGWorkspace={divisionOf,isAssist,isSimulation:()=>!!assist?.simulated,isTab:name=>tab===name,assistContext:()=>role()==='admin'?assist:null,historyContext:()=>!assist&&historyView?.user===uid()?historyView:null,personalContext:()=>!assist?personalContext():null,noteOwnWatch,noteEvent};
 document.addEventListener('DOMContentLoaded',init,{once:true});
 })();

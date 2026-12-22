@@ -733,8 +733,8 @@ Deno.serve(async (req: Request) => {
       const {data:admin,error:adminError}=await service.rpc("is_pairing_authorized",{target_user:user.id});
       if(adminError||admin!==true)return json({ok:false,error:"僅限最高管理者"},403);
       const {data:rows,error}=await service.from("pairing_watches")
-        .select("user_id,tid,source_url,player_id,player_ids,current_round,next_round,active,final_notified,updated_at")
-        .neq("user_id",user.id).or("active.eq.true,final_notified.eq.true")
+        .select("user_id,tid,source_url,player_id,player_ids,current_round,next_round,active,final_notified,updated_at,multi_state")
+        .neq("user_id",user.id).or("active.eq.true,final_notified.eq.true,multi_state->>completion_reason.eq.archive_completed_missing")
         .order("updated_at",{ascending:false}).limit(30);
       if(error)throw error;
       const watches=[];
@@ -742,9 +742,13 @@ Deno.serve(async (req: Request) => {
         if(!w.active&&Date.now()-Date.parse(w.updated_at)>7*86400000)continue;
         const {data:member,error:memberError}=await service.rpc("is_pairing_member",{target_user:w.user_id});
         if(memberError||member!==true)continue;
-        const {data:archive,error:archiveError}=await service.from("ptcg_match_archives").select("title").eq("tid",w.tid).maybeSingle();
+        const {data:archive,error:archiveError}=await service.from("ptcg_match_archives").select("title,status,final_seen_at").eq("tid",w.tid).maybeSingle();
         if(archiveError)throw archiveError;
-        watches.push({tid:String(w.tid),source_url:w.source_url,player_ids:trackedIds(w),current_round:w.current_round,next_round:w.next_round,active:w.active,title:archive?.title||""});
+        const completed=!w.active&&archive?.status==="completed"&&!!archive.final_seen_at&&
+          Date.now()-Date.parse(archive.final_seen_at)<24*3600000&&
+          (w.final_notified===true||w.multi_state?.completion_reason==="archive_completed_missing");
+        if(!w.active&&!completed)continue;
+        watches.push({tid:String(w.tid),source_url:w.source_url,player_ids:trackedIds(w),current_round:w.current_round,next_round:w.next_round,active:w.active,completed,title:archive?.title||""});
       }
       return json({ok:true,watches});
     }

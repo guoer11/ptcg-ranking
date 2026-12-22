@@ -14,7 +14,7 @@ console.log('PASS: workspace division classification, admin-only read path, isol
 
 assert.match(s,/createElementNS\('http:\/\/www\.w3\.org\/2000\/svg','svg'\)/);
 assert.doesNotMatch(s,/workspaceAssistSelect|workspaceAssistControls|選擇家長正在追蹤的賽事/);
-assert.match(s,/filter\(w=>w\.active===true\)/);
+assert.match(s,/w\.active===true\|\|\(w\.completed===true/);
 assert.match(s,/15000\)/);
 assert.match(css,/workspace-track-card\[data-division=Senior\]/);
 assert.match(css,/workspace-titlebar\{background:#172f4d/);
@@ -103,3 +103,21 @@ const endSource=read('pairing.js').split('async function handleEndCurrentEvent()
  event.tid='1';await end();assert.deepEqual(actions,['status','status','stop']);
  console.log('PASS: empty cards, inactive restore, safe end confirmation, unsaved guard and unrelated watch preservation');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+assert.match(backend,/archive_completed_missing/);
+assert.match(backend,/24\*3600000/);
+assert.match(read('history-knockout.js'),/const canEdit=.*!window\.PTCGWorkspace\?\.isSimulation/);
+assert.match(read('pairing-deck-scout.js'),/function validSave\(uid\)\{return !window\.PTCGWorkspace\?\.isSimulation/);
+const simSandbox={...sandbox,window:{},readCurrentPairingEvent:()=>null};
+vm.createContext(simSandbox);
+vm.runInContext(s.replace('window.PTCGWorkspace={divisionOf','window.simTest={renderTrackingCards,set:(own,rows,test)=>{ownWatch=own;assistRows=rows;simulated=test;},finishSimulation,hideAssist,key:assistKey};window.PTCGWorkspace={divisionOf'),simSandbox);
+const sim=simSandbox.window.simTest;
+sim.set(mine,[{...other,active:false,completed:true}],null);sim.renderTrackingCards();
+assert.equal(cards.children.length,2,'completed assist remains after tracking stops');
+assert.equal(cards.children[1].children[0].children[2].children[1].textContent,'已完成');
+sim.hideAssist(sim.key(other));assert.equal(cards.children.length,1);
+const fixture={...other,simulated:true};sim.set(mine,[],fixture);sim.renderTrackingCards();
+assert.equal(cards.children[1].children[0].children[2].children[1].textContent,'模擬追蹤中');
+sim.finishSimulation();assert.equal(cards.children[1].children[0].children[2].children[1].textContent,'模擬已完成');
+sim.hideAssist(sim.key(fixture),true);assert.equal(cards.children.length,1);
+console.log('PASS: completed assistance persists, simulation completion and dismissal without server writes');

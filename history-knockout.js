@@ -95,7 +95,7 @@
   let bracketWinners={},bracketBase={},bracketConflict=null,bracketDirty=false,bracketStage='qf',bracketBusy=false;
   const isLive=()=>typeof location!=='undefined'&&location.pathname.endsWith('pairing.html');
   const isAdmin=()=>typeof pairingAccessRole!=='undefined'&&pairingAccessRole==='admin';
-  const canEdit=()=>pairingAuthorized&&(isLive()||isAdmin());
+  const canEdit=()=>pairingAuthorized&&(isLive()||isAdmin())&&!window.PTCGWorkspace?.isSimulation?.();
   function bracketCount(){return bracketKeys.filter(key=>Boolean(bracketWinners[key])).length;}
   function bracketPlayer(id){
     const row=(getTop(current)||[]).find(p=>String(p.id).toLowerCase()===id);
