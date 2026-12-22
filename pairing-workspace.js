@@ -111,6 +111,40 @@ function cardData(w,personal){
  sub:(w?.simulated?'模擬家長':w?.historyView?'自己的查詢':personal?(w?.tid?'自己的追蹤':'尚未開始'):'協助家長')+(round?' · '+round:''),
  status:w?.simulated?(w.active?'模擬追蹤中':'模擬已完成'):w?.historyView?'歷史查詢':w?.active?'追蹤中':w?.completed||w?.final_notified||w?.multi_state?.completion_reason==='archive_completed_missing'?'已完成':w?.tid?'已停止':'等待設定',active:!!w?.active,title};
 }
+const OWN_RETENTION_MS=24*60*60*1000;
+// Only known completed watches expire; a manually stopped, unknown or live
+// watch must never be ended on the basis of an estimated timestamp.
+function ownExpiryAt(context){
+ if(!context||context.active)return null;
+ const completed=context.final_notified===true||['archive_completed','archive_completed_missing'].includes(context.multi_state?.completion_reason);
+ const time=context.historyView?Number(context.viewedAt):completed?Date.parse(context.updated_at||''):NaN;
+ return Number.isFinite(time)&&time>0?time+OWN_RETENTION_MS:null;
+}
+function canAutoEnd(context,watch=ownWatch,now=Date.now()){
+ if(!context?.tid||context.active||watch?.active&&String(watch.tid)===String(context.tid))return false;
+ // For real watches verify the fresh backend row, not a cached completion.
+ const verified=context.historyView?context:watch&&String(watch.tid)===String(context.tid)?watch:null;
+ const expires=ownExpiryAt(verified);
+ return expires!==null&&now>=expires;
+}
+function autoFormMatches(context){
+ // Never erase a new URL, player selection, or a field currently being edited.
+ if(document.activeElement?.matches?.('input,textarea,select,[contenteditable="true"]'))return false;
+ const raw=sourceInput()?.value?.trim();
+ if(!raw)return true;
+ try{
+  const parsed=normalizeRoundUrl(raw,Number(roundInput()?.value||1));
+  if(String(parsed.tid)!==String(context.tid))return false;
+  const expected=context.player_ids||[context.player_id].filter(Boolean);
+  return expected.length>0&&JSON.stringify(trackingIds())===JSON.stringify(expected);
+ }catch(_){return false;}
+}
+async function autoCloseOwn(){
+ if(!live||role()==='none'||document.hidden||assist||protectedChange())return;
+ const context=personalContext();
+ if(!canAutoEnd(context)||!autoFormMatches(context))return;
+ await handleEndCurrentEvent(true);
+}
 function personalContext(){
  if(role()==='none')return null;
  if(historyView?.user===uid())return historyView;
@@ -159,7 +193,7 @@ function noteHistory(detail){
  if(!/^\d{1,16}$/.test(tid)||!detail?.ranking?.is_final)return;
  const title=String(detail.pairing?.title||detail.ranking?.title||eventTitles.get(tid)||'');
  if(title)eventTitles.set(tid,title);
- historyView={tid,title,current_round:Number(parsed.round)||1,active:false,historyView:true,user:uid()};
+ historyView={tid,title,current_round:Number(parsed.round)||1,active:false,historyView:true,user:uid(),viewedAt:Date.now(),player_ids:detail.playerIds||[detail.playerId].filter(Boolean)};
  renderTrackingCards();
 }
 function noteOwnWatch(w){
@@ -285,10 +319,10 @@ function init(){
   document.addEventListener('pairing:tracking-stopped',e=>noteOwnWatch(e.detail?.watch));
   document.addEventListener('pairing:history-mode',e=>{noteHistory(e.detail);document.dispatchEvent(new CustomEvent('pairing:current-event-changed'));void loadOwnTitle();});
   document.addEventListener('pairing:current-event-ended',e=>{historyView=null;noteOwnWatch(e.detail?.remainingWatch||null);say('');selectTab('watch',false);});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role()==='admin')void loadAssist();});
-  window.setInterval(()=>{if(!document.hidden&&role()==='admin')void loadAssist();else if(!document.hidden&&role()!=='none')void loadOwnTitle();},15000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role()==='admin')void loadAssist();if(!document.hidden)void autoCloseOwn();});
+  window.setInterval(()=>{if(!document.hidden&&role()==='admin')void loadAssist();else if(!document.hidden&&role()!=='none')void loadOwnTitle();void autoCloseOwn();},15000);
  }
 }
-window.PTCGWorkspace={divisionOf,isAssist,isSimulation:()=>!!assist?.simulated,isTab:name=>tab===name,assistContext:()=>role()==='admin'?assist:null,historyContext:()=>!assist&&historyView?.user===uid()?historyView:null,personalContext:()=>!assist?personalContext():null,noteOwnWatch,noteEvent};
+window.PTCGWorkspace={divisionOf,isAssist,isSimulation:()=>!!assist?.simulated,isTab:name=>tab===name,assistContext:()=>role()==='admin'?assist:null,historyContext:()=>!assist&&historyView?.user===uid()?historyView:null,personalContext:()=>!assist?personalContext():null,canAutoEnd:(context,watch)=>!assist&&canAutoEnd(context,watch)&&autoFormMatches(context),noteOwnWatch,noteEvent};
 document.addEventListener('DOMContentLoaded',init,{once:true});
 })();

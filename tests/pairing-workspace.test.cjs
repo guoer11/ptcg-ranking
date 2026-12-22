@@ -90,17 +90,21 @@ check.history({parsed:{tid:'2458693',round:1},ranking:{is_final:true,title:'高�
 assert.equal(cards.hidden,false);assert.equal(cards.children[0].children[1].textContent,'結束本次賽事');
 check.set(null,[other]);check.select({...other,key:check.key(other)});check.renderTrackingCards();
 assert.equal(cards.children[1].children.length,1,'no end action on assisted card');
-const endSource=read('pairing.js').split('async function handleEndCurrentEvent(){')[1].split('function loadHistoricalTest()')[0];
+const endSource=read('pairing.js').split('async function handleEndCurrentEvent(automatic=false){')[1].split('function loadHistoricalTest()')[0];
 (async()=>{
  let dirty=true,confirmed=true,confirmCalls=0,alerts=0,actions=[],clears=0;
  const event={tid:'2458693'},user='owner',watch={tid:'1',user_id:user,active:true};
  const endCtx={window:{PTCGWorkspace:{personalContext:()=>event,isAssist:()=>false},PTCGTop8HasUnsaved:()=>dirty},pairingAuthorized:true,pairingSession:{user:{id:user}},lookupButton:()=>({disabled:false}),alert:()=>alerts++,confirm:()=>{confirmCalls++;return confirmed},setPairingBusy(){},authorizedWatchRequest:async action=>{actions.push(action);return {watch}},clearCurrentPairingEvent(){clears++},clearSavedPairingWatchForm(){},activePairingWatch:null,lastPairing:null,sourceInput:()=>null,roundInput:()=>null,resetDefaultTrackingPlayers(){},clearMultiResults(){},resultBox:()=>null,pairingFormEdited:false,document:{dispatchEvent(){}},CustomEvent:class{},syncPairingWatchForm(w){assert.equal(w,watch)},renderWatchStatus(){},renderCurrentEventControls(){},setPairingMessage(){},readCurrentPairingEvent:()=>null};
- vm.createContext(endCtx);vm.runInContext('async function handleEndCurrentEvent(){'+endSource,endCtx);
- const end=()=>vm.runInContext('handleEndCurrentEvent()',endCtx);
+ vm.createContext(endCtx);vm.runInContext('async function handleEndCurrentEvent(automatic=false){'+endSource,endCtx);
+ const end=(automatic=false)=>vm.runInContext('handleEndCurrentEvent('+automatic+')',endCtx);
  await end();assert.equal(alerts,1);assert.equal(confirmCalls,0);assert.equal(actions.length,0);
  dirty=false;confirmed=false;await end();assert.equal(actions.length,0);
  confirmed=true;await end();assert.deepEqual(actions,['status']);assert.equal(clears,1,'ending history must not stop another active watch');
  event.tid='1';await end();assert.deepEqual(actions,['status','status','stop']);
+ actions=[];endCtx.window.PTCGWorkspace.canAutoEnd=()=>true;const priorConfirm=confirmCalls,priorClears=clears;
+ await end(true);assert.deepEqual(actions,['status'],'automatic expiry never stops active watch');assert.equal(clears,priorClears);
+ event.tid='2458693';actions=[];await end(true);assert.deepEqual(actions,['status']);assert.equal(clears,priorClears+1);assert.equal(confirmCalls,priorConfirm);
+ dirty=true;actions=[];await end(true);assert.equal(actions.length,0,'unsaved data blocks automatic expiry');
  console.log('PASS: empty cards, inactive restore, safe end confirmation, unsaved guard and unrelated watch preservation');
 })().catch(e=>{console.error(e);process.exitCode=1});
 
@@ -121,3 +125,20 @@ assert.equal(cards.children[1].children[0].children[2].children[1].textContent,'
 sim.finishSimulation();assert.equal(cards.children[1].children[0].children[2].children[1].textContent,'模擬已完成');
 sim.hideAssist(sim.key(fixture),true);assert.equal(cards.children.length,1);
 console.log('PASS: completed assistance persists, simulation completion and dismissal without server writes');
+
+const expirySource=s.slice(s.indexOf('const OWN_RETENTION_MS='),s.indexOf('function autoFormMatches('));
+const expiryCtx={Date};vm.createContext(expiryCtx);vm.runInContext(expirySource,expiryCtx);
+const expiry=(ctx,watch,now)=>vm.runInContext('canAutoEnd(ctx,watch,now)',Object.assign(expiryCtx,{ctx,watch,now}));
+const finishedAt=Date.parse('2026-12-20T09:00:00Z'),day=86400000;
+const done={tid:'9',active:false,final_notified:true,updated_at:new Date(finishedAt).toISOString()};
+assert.equal(expiry(done,done,finishedAt+day-1),false);
+assert.equal(expiry(done,done,finishedAt+day),true);
+assert.equal(expiry(done,{...done,active:true},finishedAt+day),false);
+assert.equal(expiry(done,{...done,final_notified:false},finishedAt+day),false);
+assert.equal(expiry(done,{...done,final_notified:false,multi_state:{completion_reason:'archive_completed_missing'}},finishedAt+day),true);
+assert.equal(expiry(done,null,finishedAt+day),false);
+const hist={tid:'8',historyView:true,active:false,viewedAt:finishedAt};
+assert.equal(expiry(hist,done,finishedAt+day-1),false);
+assert.equal(expiry(hist,done,finishedAt+day),true);
+assert.equal(expiry(hist,{tid:'8',active:true},finishedAt+day),false);
+console.log('PASS: 24-hour expiry, verified completion, historical query retention, and active watch protection');
