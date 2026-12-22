@@ -337,7 +337,7 @@
     const panel=$('historyKnockoutPanel'),root=$('historyKnockoutBracket'),actions=$('historyBracketActions');
     if(!panel||!root)return;
     const changed=!!current||panel.dataset.ready==='1'||panel.dataset.empty!==message;
-    if(changed){generation++;current=null;eventId='';bracketWinners={};bracketBase={};bracketConflict=null;bracketDirty=false;panel.dataset.ready='0';panel.dataset.empty=message;panel.open=false;root.textContent=message;}
+    if(changed){generation++;current=null;eventId='';bracketWinners={};bracketBase={};bracketConflict=null;bracketDirty=false;panel.dataset.ready='0';panel.dataset.empty=message;panel.open=window.PTCGWorkspace?.isTab?.('top8')===true;root.textContent=message;}
     panel.hidden=false;if(actions)actions.hidden=true;
   }
   window.PTCGTop8HasUnsaved=()=>bracketDirty||bracketBusy;

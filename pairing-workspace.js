@@ -69,7 +69,7 @@ function returnOwn(force=false){
  const old=own,valid=old?.user===uid()&&role()!=='none';
  if(valid){sourceInput().value=old.url;roundInput().value=old.round;playerInput().value=old.ids[0]||'';restoreExtraPlayers(old.ids);}
  else{sourceInput().value='';roundInput().value='1';resetDefaultTrackingPlayers();}
- assist=null;own=null;assistBusy=false;pairingFormEdited=valid?old.edited:false;clearResult();setAssistUI();eventChanged();say('已回到自己的追蹤。');
+ assist=null;own=null;assistBusy=false;setPairingBusy(false);clearResult();setAssistUI();eventChanged();pairingFormEdited=valid?old.edited:false;say('已回到自己的追蹤。');
  if(valid)void refreshWatchStatus();
 }
 async function assistLookup(){
@@ -127,6 +127,6 @@ function init(){
  }
  });
 }
-window.PTCGWorkspace={divisionOf,isAssist,assistContext:()=>role()==='admin'?assist:null};
+window.PTCGWorkspace={divisionOf,isAssist,isTab:name=>tab===name,assistContext:()=>role()==='admin'?assist:null};
 document.addEventListener('DOMContentLoaded',init,{once:true});
 })();

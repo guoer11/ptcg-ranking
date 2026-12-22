@@ -254,7 +254,7 @@
     if(previous&&$("matchArchiveSearch"))lastSearchByTid.set(previous,$("matchArchiveSearch").value);
     activeTid=tid||$("matchArchiveEvent")?.value||"";
     if(previous!==activeTid){if($("matchArchiveSearch"))$("matchArchiveSearch").value=lastSearchByTid.get(activeTid)||"";
-      view=null; if($("matchArchiveRows"))$("matchArchiveRows").textContent="正在讀取封存資料…";if($("matchArchiveRound"))$("matchArchiveRound").replaceChildren();document.dispatchEvent(new CustomEvent("workspace:archive-empty"));}
+      view=null; if($("matchArchiveRows"))$("matchArchiveRows").textContent="正在讀取封存資料…";if($("matchArchiveRound"))$("matchArchiveRound").innerHTML="";document.dispatchEvent(new CustomEvent("workspace:archive-empty"));}
     if(activeTid)lastTidByGroup.set(archiveGroup,activeTid);
     const chosen=activeTid,request=++archiveGeneration;
     if(!chosen){
