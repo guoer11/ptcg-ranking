@@ -155,6 +155,7 @@ function clearSavedPairingWatchForm() {
 }
 
 function savePairingWatchForm() {
+  if(typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.())return;
   const userId = pairingSession?.user?.id;
   if (!pairingAuthorized || !activePairingWatch?.active || activePairingWatch.user_id !== userId) return;
   try {
@@ -219,6 +220,7 @@ function applyPairingRoundContext(parsed){
   if(previous!==parsed.tid+':'+parsed.round)document.dispatchEvent(new CustomEvent('pairing:round-context-changed',{detail:parsed}));
 }
 function syncPairingWatchForm(watch, requested=null) {
+  if(typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.())return;
   const userId = pairingSession?.user?.id;
   if (!pairingAuthorized || !userId) return;
   if (watch && watch.user_id !== userId) return;
@@ -439,6 +441,7 @@ async function currentWatchInputs() {
 }
 
 async function authorizedWatchRequest(action, extra = {}) {
+  if((typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.()) && !['status','assist-list','lookup-multi','final-multi','final'].includes(action))throw Error('協助查看模式不會變更任何追蹤或通知；請先切回自己的追蹤。');
   if (!pairingAuthorized || !pairingSession?.access_token) throw new Error('即時配對僅限授權帳號使用');
   const response = await fetch(PAIRING_WATCH_URL, {
     method: 'POST',
@@ -481,6 +484,7 @@ function showWatchRanks(watch) {
 }
 let checkingRanks = false;
 async function checkTrackedRanks() {
+  if(typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.())return;
   const watch = activePairingWatch;
   const user = pairingSession?.user?.id;
   if (checkingRanks || document.hidden || !pairingAuthorized || !user || !watch?.active ||
@@ -488,7 +492,7 @@ async function checkTrackedRanks() {
   checkingRanks = true;
   try {
     const {watch:latest} = await authorizedWatchRequest('status');
-    if (!pairingAuthorized || user !== pairingSession?.user?.id || activePairingWatch !== watch ||
+    if ((typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.()) || !pairingAuthorized || user !== pairingSession?.user?.id || activePairingWatch !== watch ||
         !latest || latest.id !== watch.id || latest.tid !== watch.tid || latest.user_id !== user) return;
     showWatchRanks(latest);
     if (latest.final_notified && !latest.active) {
@@ -500,6 +504,7 @@ async function checkTrackedRanks() {
 }
 
 function renderWatchStatus(watch) {
+  if(typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.())return;
   showWatchRanks(watch);
   const status = watchStatus();
   const copy = watchCopy();
@@ -540,6 +545,7 @@ function renderWatchStatus(watch) {
 }
 
 async function refreshWatchStatus({ reopened = false } = {}) {
+  if(typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.())return;
   if (!pairingAuthorized || !pairingSession) {
     renderWatchStatus(null);
     return;
@@ -547,7 +553,7 @@ async function refreshWatchStatus({ reopened = false } = {}) {
   const userId = pairingSession.user.id;
   try {
     const data = await authorizedWatchRequest('status');
-    if (!pairingAuthorized || pairingSession?.user?.id !== userId) return;
+    if ((typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.()) || !pairingAuthorized || pairingSession?.user?.id !== userId) return;
     if (reopened && !data.watch?.active && !readCurrentPairingEvent()) {
       if (sourceInput()) sourceInput().value = '';
       resetDefaultTrackingPlayers();clearMultiResults();
@@ -657,6 +663,7 @@ async function handleStopWatch() {
 }
 
 async function handleEndCurrentEvent(){
+  if(typeof window!=='undefined'&&window.PTCGWorkspace?.isAssist?.())return;
   if(!pairingAuthorized||!readCurrentPairingEvent())return;
   if(window.PTCGTop8HasUnsaved?.()&&!confirm('TOP8 尚有未儲存戰況，結束後未儲存的內容會清除。確定繼續？'))return;
   if(!confirm('結束本次賽事？將停止自己的配對通知並清除目前畫面，已儲存的牌組及 TOP8 紀錄都會保留。'))return;

@@ -1,0 +1,13 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+const read=p=>fs.readFileSync(p,'utf8'),s=read('pairing-workspace.js'),css=read('pairing-workspace.css'),backend=read('supabase/functions/ptcg-pairing-watch/index.ts');
+const ctx={window:{},location:{pathname:'/history.html'},document:{addEventListener(){}}};vm.runInNewContext(s,ctx);
+for(const [name,g] of [['UBL 少年組','Senior'],['高級球孩童組','Junior'],['Master League','Master'],['未知賽事','All']])assert.equal(ctx.window.PTCGWorkspace.divisionOf(name),g);
+assert.equal(ctx.window.PTCGWorkspace.isAssist(),false);
+const code=backend.slice(backend.indexOf('if(action==="assist-list")'),backend.indexOf('if (["lookup-multi"'));
+assert.match(code,/is_pairing_authorized/);assert.match(code,/admin!==true/);assert.match(code,/is_pairing_member/);assert.doesNotMatch(code,/\.update\(|\.upsert\(|\.delete\(|\.insert\(/);
+assert.match(read('pairing.js'),/協助查看模式不會變更任何追蹤或通知/);
+assert.match(s,/window\.addEventListener\('click'/);
+assert.match(s,/PTCGTop8HasUnsaved/);assert.match(s,/PTCGScoutSaving/);
+assert.match(css,/position:sticky/);
+for(const file of ['pairing.html','history.html'])assert.match(read(file),/pairing-workspace\.js\?v=3\.12\.0/);
+console.log('PASS: workspace division classification, admin-only read path, isolated watch action guard and sticky tabs');

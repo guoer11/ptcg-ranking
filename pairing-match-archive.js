@@ -8,7 +8,8 @@
   let archives=[],view=null,activeTid="",selectedRound="final";
   // Private, per-account in-memory cache only. Never persist archived player/deck
   // context in localStorage or share cached data across sign-ins.
-  const archiveCache=new Map(),lastRoundByTid=new Map();
+  const archiveCache=new Map(),lastRoundByTid=new Map(),lastTidByGroup=new Map(),lastSearchByTid=new Map();
+  let archiveGroup="All";
   const CACHE_MS=90*1000;
   const COMPLETED_CACHE_MS=5*60*1000;
   let archiveGeneration=0,loadedForUser="",refreshPromise=null;
@@ -249,7 +250,12 @@
     }catch(e){if(request===archiveGeneration)message(String(e.message||e),true);}
   }
   async function choose(tid="",force=false) {
+    const previous=activeTid;
+    if(previous&&$("matchArchiveSearch"))lastSearchByTid.set(previous,$("matchArchiveSearch").value);
     activeTid=tid||$("matchArchiveEvent")?.value||"";
+    if(previous!==activeTid){if($("matchArchiveSearch"))$("matchArchiveSearch").value=lastSearchByTid.get(activeTid)||"";
+      view=null; if($("matchArchiveRows"))$("matchArchiveRows").textContent="正在讀取封存資料…";if($("matchArchiveRound"))$("matchArchiveRound").replaceChildren();document.dispatchEvent(new CustomEvent("workspace:archive-empty"));}
+    if(activeTid)lastTidByGroup.set(archiveGroup,activeTid);
     const chosen=activeTid,request=++archiveGeneration;
     if(!chosen){
       view=null;
@@ -299,6 +305,19 @@
       useArchive(data,chosen,wanted);
     }catch(e){if(request===archiveGeneration)message("讀取封存資料失敗："+String(e.message||e),true);}
   }
+  function applyArchiveGroup(group=archiveGroup,force=false){
+    const select=$("matchArchiveEvent");if(!select)return;
+    if(activeTid)lastTidByGroup.set(archiveGroup,activeTid);
+    archiveGroup=group;
+    const filtered=archives.filter(a=>group==="All"||window.PTCGWorkspace?.divisionOf(a.title)===group);
+    const previous=lastTidByGroup.get(group);
+    const wanted=filtered.find(a=>String(a.tid)===String(previous))||filtered.find(a=>String(a.tid)===activeTid)||filtered[0];
+    select.innerHTML=filtered.map(a=>`<option value="${escape(a.tid)}">${escape(archiveTitle(a))}</option>`).join("");
+    select.value=wanted?String(wanted.tid):"";
+    $("matchArchiveLinkDay1").innerHTML='<option value="">Day 1（不設定）</option>'+archives.filter(a=>String(a.tid)!==select.value).map(a=>`<option value="${escape(a.tid)}">${escape(a.tid)} · ${escape(a.title||"賽事")}</option>`).join("");
+    document.dispatchEvent(new CustomEvent("workspace:archive-list",{detail:{archives:archives.map(a=>({tid:String(a.tid),title:a.title||""}))}}));
+    return choose(select.value,force);
+  }
   async function refresh(force=false) {
     if(!token())return;
     if(refreshPromise)return refreshPromise;
@@ -310,14 +329,7 @@
         archives=data.archives||[];
         loadedForUser=user;
         if(force)archiveCache.clear();
-        const select=$("matchArchiveEvent");
-        const current=activeTid||select.value;
-        select.innerHTML=archives.map(a=>`<option value="${escape(a.tid)}">${escape(archiveTitle(a))}</option>`).join("");
-        if(current&&archives.some(a=>a.tid===current))select.value=current;
-        else activeTid=archives[0]?.tid||"";
-        $("matchArchiveLinkDay1").innerHTML='<option value="">Day 1（不設定）</option>'+
-          archives.filter(a=>a.tid!==select.value).map(a=>`<option value="${escape(a.tid)}">${escape(a.tid)} · ${escape(a.title||"賽事")}</option>`).join("");
-        await choose(select.value||activeTid,force);
+        await applyArchiveGroup(archiveGroup,force);
       }catch(e){message("讀取封存清單失敗："+String(e.message||e),true);}
     })();
     try{return await refreshPromise;}finally{refreshPromise=null;}
@@ -361,7 +373,8 @@
       for(const key of archiveCache.keys())if(key.startsWith(prefix))archiveCache.delete(key);
     });
     if(!$("matchArchive"))return;
-    $("matchArchiveEvent")?.addEventListener("change",e=>{closeDeckEditor();activeTid=e.target.value;void choose(activeTid);});
+    $("matchArchiveEvent")?.addEventListener("change",e=>{if(window.PTCGTop8HasUnsaved?.()){e.target.value=activeTid;message("請先儲存 TOP8 戰況再切換賽事。",true);return;}closeDeckEditor();void choose(e.target.value);});
+    document.addEventListener("workspace:group",e=>{if(window.PTCGTop8HasUnsaved?.())return;closeDeckEditor();void applyArchiveGroup(e.detail?.group||"All");});
     $("matchArchiveRound")?.addEventListener("change",()=>{closeDeckEditor();void loadSelected();});
     $("matchArchiveSearch")?.addEventListener("input",renderRows);
     $("matchArchiveRows")?.addEventListener("click",event=>{const button=event.target.closest?.("[data-archive-edit-player]");if(button)void openDeckEditor(button.dataset.archiveEditPlayer);});
@@ -374,7 +387,7 @@
     document.addEventListener("pairing:auth-ready",ev=>{
       if(!ev.detail?.allowed){
         closeDeckEditor();++archiveGeneration;archiveCache.clear();lastRoundByTid.clear();
-        archives=[];view=null;activeTid="";loadedForUser="";
+        archives=[];view=null;activeTid="";loadedForUser="";lastTidByGroup.clear();lastSearchByTid.clear();archiveGroup="All";
         if($("matchArchiveRows"))$("matchArchiveRows").textContent="目前尚未載入封存賽事。";if($("matchArchiveEvent"))$("matchArchiveEvent").innerHTML="";
         return;
       }

@@ -329,7 +329,7 @@
   let liveBusy=false,liveChannel=null,liveUser='',liveTimer=null;
   function selectedLiveTid(){
     if(!isLive()||typeof readCurrentPairingEvent!=='function')return '';
-    const saved=readCurrentPairingEvent();if(!saved)return '';
+    const saved=window.PTCGWorkspace?.assistContext?.()||readCurrentPairingEvent();if(!saved)return '';
     try{const raw=$('pairingSourceUrl')?.value||'';const url=new URL(raw);return url.hostname==='tcg.sfc-jpn.jp'&&url.searchParams.get('tid')===String(saved.tid)?String(saved.tid):'';}catch(_){return '';}
   }
   function showLiveEmpty(message){
@@ -341,6 +341,7 @@
     panel.hidden=false;if(actions)actions.hidden=true;
   }
   window.PTCGTop8HasUnsaved=()=>bracketDirty||bracketBusy;
+  document.addEventListener('workspace:archive-empty',()=>{if(!isLive()){generation++;current=null;eventId='';bracketWinners={};bracketBase={};bracketDirty=false;const p=$('historyKnockoutPanel');if(p){p.hidden=true;p.dataset.ready='0';}}});
   async function refreshLive(){
     if(!pairingAuthorized||!pairingSession?.access_token)return;
     if(!isLive()&&!current?.event?.tid)return;

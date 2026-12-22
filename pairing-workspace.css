@@ -1,0 +1,41 @@
+/* Scoped workspace layout: existing feature DOM remains mounted. */
+.workspace-main{--workspace-blue:#24558d;--workspace-green:#326b51;--workspace-gold:#886019;--workspace-purple:#68539a;background:#eff3f8}
+body:has(.workspace-main){background:#eff3f8}
+.workspace-bar{position:sticky;top:0;z-index:24;padding:8px 0 10px;background:#eff3f8;display:grid;gap:7px;box-shadow:0 6px 10px #eff3f8;max-width:100%}
+.workspace-tabs,.workspace-groups{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
+.workspace-button{font:inherit;font-weight:750;color:#2e4d70;background:#fff;border:1px solid #ccd8e7;border-radius:9px;padding:9px 5px;min-width:0;cursor:pointer}
+.workspace-tabs .workspace-button{display:grid;justify-items:center;gap:2px;font-size:13px;line-height:1.25}
+.workspace-icon{font-size:19px;line-height:1.2}
+.workspace-button[aria-pressed=true]{background:#28598c;color:#fff;border-color:transparent}
+.workspace-button[data-workspace-tab=scout][aria-pressed=true],.workspace-button[data-workspace-tab=history][aria-pressed=true]{background:#326b51}
+.workspace-button[data-workspace-tab=top8][aria-pressed=true]{background:#886019}
+.workspace-button[data-workspace-tab=odds][aria-pressed=true]{background:#68539a}
+.workspace-button[data-workspace-tab=settings][aria-pressed=true]{background:#536479}
+.workspace-status{font-size:12px;color:#40566d;line-height:1.35}
+.workspace-status:empty{display:none}
+.workspace-shared-event label{display:grid;gap:3px;font-size:12px;color:#364c65}
+.workspace-shared-event select{width:100%;min-width:0}
+.workspace-assist-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px;align-items:center}
+.workspace-assist-controls select{width:100%;min-width:0;font-size:13px}
+.workspace-main [hidden]{display:none!important}
+.workspace-live .pairing-grid{display:block}
+.workspace-live .pairing-grid>section{background:#e4edf8;border-color:#c4d4e8}
+.workspace-live[data-workspace-tab=scout] .pairing-grid>section{background:#e0efe5;border-color:#c3dbcc}
+.workspace-live[data-workspace-tab=top8] .pairing-grid>section{background:#f6ebd5;border-color:#dfcca3}
+.workspace-live[data-workspace-tab=odds] .pairing-grid{display:none}
+.workspace-live #pairingOdds{background:#eee7f8;border-color:#d5c9e8}
+.workspace-live:not([data-workspace-tab=watch]) #pairingTrackingCollapse,.workspace-live:not([data-workspace-tab=scout]) #pairingDeckScout,.workspace-live:not([data-workspace-tab=top8]) #historyKnockoutPanel,.workspace-live:not([data-workspace-tab=odds]) #pairingOdds,.workspace-live:not([data-workspace-tab=settings]) #pairingAdvancedCollapse,.workspace-live:not([data-workspace-tab=settings]) .pairing-grid>aside,.workspace-live:not([data-workspace-tab=settings]) .pairing-feature-notice{display:none!important}
+.workspace-live #pairingDeckScout,.workspace-live #historyKnockoutPanel{margin:0;padding:0;border:0}
+.workspace-live[data-workspace-tab=top8] #historyKnockoutPanel>summary,.workspace-live[data-workspace-tab=scout] #pairingScoutCollapse>summary,.workspace-live[data-workspace-tab=watch] #pairingTrackingCollapse>summary,.workspace-live[data-workspace-tab=odds] #pairingOddsCollapse>summary{font-weight:800}
+.workspace-assist #pairingStopActions,.workspace-assist #pairingCurrentEventActions,.workspace-assist #pairingAddPlayer,.workspace-assist #pairingExtraPlayers button,.workspace-assist #pairingAdvancedCollapse{display:none!important}
+.workspace-history .history-panel{margin-top:10px;background:#e3edf8;border-color:#c4d4e8}
+.workspace-history[data-workspace-tab=top8] .history-panel{background:#f6ebd5;border-color:#dfcca3}
+.workspace-history[data-workspace-tab=history] .history-panel{background:#e0efe5;border-color:#c3dbcc}
+.workspace-history:not([data-workspace-tab=archive]) #matchArchive,.workspace-history:not([data-workspace-tab=top8]) #historyKnockoutPanel,.workspace-history:not([data-workspace-tab=history]) #pairingHistory,.workspace-history:not([data-workspace-tab=top8]) #workspaceTop8Empty{display:none!important}
+.workspace-history[data-workspace-tab=history] .history-panel:has(#matchArchive),.workspace-history:not([data-workspace-tab=history]) .history-panel:has(#pairingHistory){display:none!important}
+.workspace-history #historyKnockoutPanel{border:0;margin:0;padding:0}
+.workspace-history .archive-scroll{background:#f8fbff;border-radius:8px}
+.workspace-history .archive-scroll tbody tr:nth-child(even){background:#edf3fa}
+.workspace-history .pairing-history-event{background:#f6faf7}
+.workspace-top8-empty{padding:14px;color:#795b29;background:#fff8eb;border-radius:10px}
+@media(max-width:600px){.workspace-bar{padding-top:5px}.workspace-tabs{gap:3px}.workspace-tabs .workspace-button{font-size:11px;padding:6px 2px}.workspace-icon{font-size:16px}.workspace-groups .workspace-button{font-size:12px;padding:7px 3px}.workspace-assist-controls .workspace-button{font-size:12px}.workspace-live .pairing-grid>section{padding:12px}}
