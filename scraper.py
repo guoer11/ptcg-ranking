@@ -27,9 +27,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
-from tournament_listing import maintenance_hold
 from ranking_guard import (validate_page, validate_snapshot, player_key, page_index,
-                           validate_page_range, ReviewRequired)
+                           validate_page_range, ReviewRequired, ranking_maintenance_hold)
 
 BASE_URL = "https://asia.pokemon-card.com"
 LOGIN_URL = f"{BASE_URL}/tw/login/"
@@ -454,8 +453,8 @@ def finalize_season() -> bool:
 
 def main() -> int:
     current = datetime.now(TAIPEI)
-    if maintenance_hold(current):
-        print("官方公告維護期間：保留排行榜與歷史快照。")
+    if ranking_maintenance_hold(current):
+        print("官方維護或排行榜恢復尚未驗證，保留上一份快照。")
         return 0
     today = current.date()
 

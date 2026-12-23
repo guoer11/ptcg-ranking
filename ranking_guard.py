@@ -1,8 +1,20 @@
 """Fail closed before publishing a Taiwan ranking snapshot."""
 import re
 from urllib.parse import parse_qsl, urlparse
+from tournament_listing import MAINTENANCE_START, maintenance_hold
 
 GROUPS = ("Master", "Senior", "Junior")
+
+# Do not infer authenticated ranking recovery from anonymous tournament pages.
+# Only release this lock in a reviewed code change after verifying all three
+# divisions' actual first/penultimate/last-page structure and completeness.
+RANKING_RECOVERY_VERIFIED = False
+
+
+def ranking_maintenance_hold(now):
+    return maintenance_hold(now) or (
+        now >= MAINTENANCE_START and not RANKING_RECOVERY_VERIFIED
+    )
 
 
 class ReviewRequired(RuntimeError):

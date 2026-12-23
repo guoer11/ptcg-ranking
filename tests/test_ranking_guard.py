@@ -173,3 +173,18 @@ class RankingGuardTests(unittest.TestCase):
         for fake in (Fake('?pageNo=3', 1, 3), Fake('?pageNo=2', 2, 1)):
             with self.assertRaises(RuntimeError):
                 scraper.fetch_group(fake, 'Senior')
+
+    def test_ranking_recovery_requires_verified_authenticated_source(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        from ranking_guard import ranking_maintenance_hold
+        taipei = ZoneInfo("Asia/Taipei")
+        before = datetime(2026, 12, 27, 22, 59, tzinfo=taipei)
+        during = datetime(2027, 1, 3, 23, 59, tzinfo=taipei)
+        after = datetime(2027, 1, 4, 12, 0, tzinfo=taipei)
+        self.assertFalse(ranking_maintenance_hold(before))
+        self.assertTrue(ranking_maintenance_hold(during))
+        self.assertTrue(ranking_maintenance_hold(after))
+        with patch("ranking_guard.RANKING_RECOVERY_VERIFIED", True):
+            self.assertTrue(ranking_maintenance_hold(during))
+            self.assertFalse(ranking_maintenance_hold(after))
