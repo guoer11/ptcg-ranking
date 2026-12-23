@@ -35,7 +35,7 @@ const makeEl=id=>({
 const document={
   readyState:'loading',
   getElementById(id){return elements[id]||(elements[id]=makeEl(id));},
-  addEventListener(name,fn){eventCallbacks[name]=fn;}
+  addEventListener(name,fn){const previous=eventCallbacks[name];eventCallbacks[name]=previous?(event=>{previous(event);fn(event);}):fn;}
 };
 const people=Array.from({length:9},(_,i)=>({
   rank:i+1,id:'tw'+String(i+1).padStart(8,'0'),name:'選手'+(i+1)
