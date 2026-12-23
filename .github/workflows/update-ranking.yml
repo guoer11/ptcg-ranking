@@ -11,6 +11,9 @@ on:
       - main
     paths:
       - "scraper.py"
+      - "ranking_guard.py"
+      - "tournament_listing.py"
+      - "tests/test_ranking_guard.py"
       - "update_log.py"
       - "ensure_ranking_update_log.py"
       - "requirements.txt"
@@ -44,10 +47,19 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Test ranking source guards
+        run: python -m unittest discover -s tests -p 'test_ranking_guard.py'
+
+      - name: Check announced Taiwan maintenance window
+        id: maintenance
+        run: |
+          python -c "from datetime import datetime; from tournament_listing import TAIPEI, maintenance_hold; print('hold=' + str(maintenance_hold(datetime.now(TAIPEI))).lower())" >> "$GITHUB_OUTPUT"
+
       # 排行榜例行更新只抓 Pokémon Asia 官網。
       # Ivan／歷史姓名等資料不在每日排行更新時重新抓取。
       # 玩家實績徽章由賽事更新 workflow 建立，避免兩個 workflow 同時修改同一資料檔。
       - name: Fetch official ranking
+        if: steps.maintenance.outputs.hold != 'true'
         env:
           POKEMON_EMAIL: ${{ secrets.POKEMON_EMAIL }}
           POKEMON_PASSWORD: ${{ secrets.POKEMON_PASSWORD }}
@@ -66,14 +78,17 @@ jobs:
           done
 
       - name: Audit current season points (read-only)
+        if: steps.maintenance.outputs.hold != 'true'
         run: python audit_tournament_points.py
 
       - name: Build ranking update log
+        if: steps.maintenance.outputs.hold != 'true'
         run: |
           python update_log.py ranking
           python ensure_ranking_update_log.py
 
       - name: Commit data changes
+        if: steps.maintenance.outputs.hold != 'true'
         id: commit
         run: |
           # 僅提交排行榜專屬檔案，避免與賽事流程同時寫入 player_badges.json 衝突。

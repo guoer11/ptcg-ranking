@@ -79,7 +79,7 @@ jobs:
         run: python enrich_registration_windows.py
 
       - name: Audit ranking and reconcile confirmed withdrawn results
-        if: steps.maintenance.outputs.hold != 'true' && steps.listing.outputs.listing_available == 'true'
+        if: steps.maintenance.outputs.hold != 'true' && steps.listing.outputs.listing_complete == 'true'
         run: python audit_tournament_points.py --reconcile
 
       - name: Build player badge summary
@@ -113,7 +113,7 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Trigger official deck archive after results update
-        if: steps.commit.outputs.public_changed == 'true'
+        if: steps.commit.outputs.public_changed == 'true' && steps.listing.outputs.listing_complete == 'true'
         continue-on-error: true
         run: |
           # The Edge Function verifies the signed GitHub Actions OIDC token.

@@ -111,7 +111,13 @@ def search_page(session: requests.Session, csp_id: int, page_no: int) -> Beautif
               "startDate": datetime.strptime(SEASON_START, "%Y-%m-%d").strftime("%m-%d-%Y")}
     response = session.get(SEARCH_URL, params=params, timeout=30)
     response.raise_for_status()
-    return BeautifulSoup(response.text, "html.parser")
+    if urlparse(response.url).path.rstrip('/') != urlparse(SEARCH_URL).path.rstrip('/'):
+        raise ValueError("官方搜尋頁導向異常")
+    soup = BeautifulSoup(response.text, "html.parser")
+    from tournament_listing import listing_filter_matches
+    if not listing_filter_matches(soup, csp_id):
+        raise ValueError("官方聯盟篩選條件遭重設")
+    return soup
 
 
 def discover_for_csp(session: requests.Session, csp_id: int, league: str):
@@ -385,11 +391,12 @@ def write_recheck_state(state, retained):
     RECHECK_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def listing_output(available):
+def listing_output(available, complete=False):
     # A complete zero-result search is also a valid response.
     if os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
             out.write("listing_available=" + ("true" if available else "false") + "\n")
+            out.write("listing_complete=" + ("true" if complete else "false") + "\n")
 
 
 def needs_detail(old: dict | None, now: datetime, last_success: str | None,
@@ -425,7 +432,7 @@ def main() -> int:
     discovered, complete = discover_events(session)
     now_dt = datetime.now(TAIPEI)
     state = load_recheck_state()
-    listing_output(bool(discovered or complete))
+    listing_output(bool(discovered or complete), set(complete) == set(CSP_LEAGUES.values()))
     if not discovered and not complete:
         record_listing_checks(state, CSP_LEAGUES.values(), complete, now_dt)
         write_recheck_state(state, set(old_events))

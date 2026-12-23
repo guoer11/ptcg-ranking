@@ -2,6 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import {createRemoteJWKSet,jwtVerify} from "npm:jose@5.9.6";
 import {createClient} from "npm:@supabase/supabase-js@2.117.2";
 import {ORIGIN,validEvent,validCode,parseEvent,parseRecipe} from "./source.ts";
+import {maintenanceHold,verifiedEventRows,discoveryPatch} from "./source-health.ts";
 const db=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,{auth:{persistSession:false,autoRefreshToken:false}});
 const bucket=db.storage.from("official-deck-images");
 const now=()=>new Date().toISOString();
@@ -57,12 +58,12 @@ async function discover(event:any){
  if(!claim.length)return {event:event.event_id,skipped:true};
  try{
   const html=await (await get(ORIGIN+"/tw/event-search/"+event.event_id+"/")).text();
-  const rows=parseEvent(html);
+  const rows=verifiedEventRows(html,parseEvent);
   const codes=[...new Set(rows.map(r=>r.code))];
   if(codes.length)check(await db.from("official_deck_recipes").upsert(codes.map(code=>({code})),{onConflict:"code",ignoreDuplicates:true}));
   if(rows.length)check(await db.from("official_deck_entries").upsert(rows.map(r=>({...r,event_id:event.event_id})),{onConflict:"event_id,player_id",ignoreDuplicates:true}));
   // A first-result signal received during this fetch must not be cleared by an earlier claim.
-  check(await db.from("official_deck_events").update({checked_at:now(),next_check_at:later(60),result_check_pending:false}).eq("event_id",event.event_id).eq("next_check_at",claim[0].next_check_at));
+  check(await db.from("official_deck_events").update(discoveryPatch(rows.length,now(),later(rows.length?60:360))).eq("event_id",event.event_id).eq("next_check_at",claim[0].next_check_at));
   return {event:event.event_id,links:rows.length};
  }catch(e){console.warn("official deck discovery",event.event_id,String(e));return {event:event.event_id,error:String(e)};}
 }
@@ -79,7 +80,19 @@ async function capture(row:any){
  }catch(e){console.warn("official deck capture",row.code,String(e));return {code:row.code,error:String(e)};}
 }
 function officialImage(code:string){return ORIGIN+"/tw/deck-img/"+code+".png";}
+async function cleanupSourceHealthy(){
+ const candidates=check(await db.from("official_deck_events").select("event_id").not("checked_at","is",null).order("event_date",{ascending:false}).limit(3));
+ for(const event of candidates){
+  if(!validEvent(String(event.event_id)))continue;
+  try{
+   const html=await (await get(ORIGIN+"/tw/event-search/"+event.event_id+"/")).text();
+   if(verifiedEventRows(html,parseEvent).length)return true;
+  }catch(e){console.warn("official cleanup health check",String(e));}
+ }
+ return false;
+}
 async function cleanup(){
+ if(!await cleanupSourceHealthy())return [{skipped:true,reason:"official source not verified"}];
  const rows=check(await db.rpc("official_deck_image_jobs",{p_mode:"cleanup",p_limit:40}))||[];
  const results=[];
  for(let i=0;i<rows.length;i+=5){
@@ -159,6 +172,7 @@ Deno.serve(async req=>{
    if(!await githubAuthorized(req))return json({ok:false,error:"unauthorized"},403);
    const body=await req.json();
    if(body.action!=="results-sync"||! /^[a-f0-9]{40}$/.test(String(body.revision||"")))return json({ok:false,error:"invalid request"},400);
+   if(maintenanceHold())return json({ok:true,skipped:true,reason:"official maintenance"});
    const synced=await sync(body.revision);
    return json({ok:true,...synced,...await poll("","",true)});
   }
@@ -166,6 +180,8 @@ Deno.serve(async req=>{
   const secret=String(config?.cron_secret||"");
   if(!secret||req.headers.get("x-ptcg-cron-secret")!==secret)return json({ok:false,error:"unauthorized"},403);
   const body=await req.json();
+  if(!["sync","cleanup","poll"].includes(body.action))return json({ok:false,error:"invalid action"},400);
+  if(maintenanceHold())return json({ok:true,skipped:true,reason:"official maintenance"});
   if(body.action==="sync"){const synced=await sync();return json({ok:true,...synced,...await poll("","",true)});}
   if(body.action==="cleanup")return json({ok:true,cleanup:await cleanup()});
   if(body.action!=="poll")return json({ok:false,error:"invalid action"},400);

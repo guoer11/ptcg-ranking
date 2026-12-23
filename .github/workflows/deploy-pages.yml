@@ -123,6 +123,7 @@ jobs:
           node tests/deck-distribution.test.cjs
           node --check official-decks.js
           node tests/official-decks.test.cjs
+          node --experimental-strip-types tests/official-deck-source-health.test.cjs
           node tests/top8-history-links.test.cjs
           python3 -m zipfile -t /tmp/deck-distribution-test.xlsx
 

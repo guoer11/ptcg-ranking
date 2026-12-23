@@ -20,11 +20,13 @@ import re
 import sys
 from datetime import date, datetime
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, parse_qsl, urlencode, urlunparse
 from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
+from tournament_listing import maintenance_hold
+from ranking_guard import validate_page, validate_snapshot, player_key
 
 BASE_URL = "https://asia.pokemon-card.com"
 LOGIN_URL = f"{BASE_URL}/tw/login/"
@@ -132,14 +134,13 @@ def parse_rows(soup: BeautifulSoup) -> list[dict]:
 
     headers = [clean_text(x) for x in table.select(".tableHeader h4")]
     if headers and headers[:4] != ["排名", "用戶名", "區域", "得分"]:
-        print(f"警告：官方表頭與預期不同：{headers}")
+        raise RuntimeError("官方排名表頭異常，保留上一份排名")
 
     players = []
     for row in table.select(".tableRow:not(.tableHeader)"):
         cells = row_cells(row)
         if len(cells) < 4:
-            print(f"略過無法解析的資料列：{clean_text(row)}")
-            continue
+            raise RuntimeError("官方排名資料列不完整")
 
         rank_text, name, region, points_text = cells[:4]
         link = row.find("a", href=True)
@@ -172,7 +173,14 @@ def parse_rows(soup: BeautifulSoup) -> list[dict]:
             }
         )
 
-    return players
+    return validate_page(players, "official")
+
+
+def ranking_url_key(url):
+    parsed = urlparse(url)
+    params = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+              if not (k.lower() in ("page", "pageno") and v == "1")]
+    return urlunparse((parsed.scheme, parsed.netloc, parsed.path.rstrip("/") + "/", "", urlencode(sorted(params)), ""))
 
 
 def pagination_links(soup: BeautifulSoup, group: str, current_url: str) -> list[str]:
@@ -194,17 +202,19 @@ def fetch_group(session: requests.Session, group: str) -> list[dict]:
     queue = [first]
     seen = set()
     rows = []
+    player_keys = set()
 
     while queue and len(seen) < 100:
         url = queue.pop(0)
-        if url in seen:
+        key = ranking_url_key(url)
+        if key in seen:
             continue
-        seen.add(url)
+        seen.add(key)
 
         response = session.get(url, timeout=30, allow_redirects=True)
         response.raise_for_status()
-        if "/tw/login" in response.url:
-            raise RuntimeError(f"{group} 排名頁被導回登入頁，Session 已失效。")
+        if ranking_url_key(response.url) != key:
+            raise RuntimeError(f"{group} 排名頁導向非預期位置，保留上一份排名")
 
         soup = BeautifulSoup(response.text, "html.parser")
         if not soup.select_one(".rankingTable"):
@@ -224,11 +234,18 @@ def fetch_group(session: requests.Session, group: str) -> list[dict]:
                 file=sys.stderr,
                 flush=True,
             )
-        page_rows = parse_rows(soup)
+        page_rows = validate_page(parse_rows(soup), group)
+        for item in page_rows:
+            player = player_key(item)
+            if player in player_keys:
+                raise RuntimeError(f"{group} 跨頁重複玩家，無法確認完整性")
+            player_keys.add(player)
         rows.extend(page_rows)
         for link in pagination_links(soup, group, response.url):
-            if link not in seen and link not in queue:
+            if ranking_url_key(link) not in seen and all(ranking_url_key(link) != ranking_url_key(q) for q in queue):
                 queue.append(link)
+    if queue:
+        raise RuntimeError(f"{group} 達到分頁上限，尚未查詢完整")
 
     unique = []
     keys = set()
@@ -323,8 +340,7 @@ def save_if_changed(groups: dict) -> bool:
     old = load_existing()
     old_groups = old.get("groups", {})
 
-    if groups_have_players(old_groups) and not groups_have_players(groups):
-        raise RuntimeError("官方本次回傳全空榜；為避免覆蓋既有正式排名，已中止寫入。")
+    validate_snapshot(groups, old_groups if old.get("season") == SEASON else {})
 
     if old_groups == groups:
         print("排名資料無變更，不改寫檔案。")
@@ -402,7 +418,11 @@ def finalize_season() -> bool:
 
 
 def main() -> int:
-    today = datetime.now(TAIPEI).date()
+    current = datetime.now(TAIPEI)
+    if maintenance_hold(current):
+        print("官方公告維護期間：保留排行榜與歷史快照。")
+        return 0
+    today = current.date()
 
     if today < SEASON_START:
         print(f"{SEASON} 排名追蹤尚未開始（{SEASON_START.isoformat()}）。")

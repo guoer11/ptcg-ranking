@@ -34,6 +34,18 @@ def read_listing_items(soup, *, base_url, season, league, event_id_from_href,
     return items
 
 
+def listing_filter_matches(soup, csp_id):
+    """Reject explicit filter reset; older response fragments may omit the form."""
+    controls = soup.select('input[name="csps[]"][type="checkbox"], input[name="csps[]"][type="radio"]')
+    selects = soup.select('select[name="csps[]"]')
+    if not controls and not selects:
+        return True
+    chosen = {str(node.get("value", "")) for node in controls if node.has_attr("checked")}
+    for select in selects:
+        chosen.update(str(option.get("value", "")) for option in select.select("option[selected]"))
+    return chosen == {str(csp_id)}
+
+
 def collect_pages(fetch_page, read_items, max_pages, pause=lambda: None):
     """Keep positive observations; only a verified terminal page proves absence.
 
@@ -62,7 +74,7 @@ def collect_pages(fetch_page, read_items, max_pages, pause=lambda: None):
         if items:
             found.update(items)
             signatures.add(signature)
-        if total == 0 and page == 1 and not items and (pages in (None, 0, 1)):
+        if total == 0 and page == 1 and current == 1 and not items and pages in (0, 1):
             return found, True, "已確認零筆搜尋結果"
         if not items:
             return found, False, f"第 {page} 頁無可驗證賽事"

@@ -1,0 +1,27 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs');
+(async()=>{
+ const base='../supabase/functions/ptcg-official-deck-archive/';
+ const {maintenanceHold,verifiedEventRows,discoveryPatch}=await import(base+'source-health.ts');
+ const {parseEvent}=await import(base+'source.ts');
+ const code='aBcDeF-GhIjKl-MnOpQr';
+ const result=(link='')=>'<h1>2026-27 臺灣高級球聯盟賽</h1><p>2026年12月19日 10:00 - 17:00</p><p>會場</p><h2>活動結果</h2><section><div class="tableRow tableData"><div>tw12345678</div>'+link+'</div></section>';
+ assert.throws(()=>verifiedEventRows('<h1>系統維護中</h1>',parseEvent),/not verified/);
+ assert.throws(()=>verifiedEventRows('<h1>登入</h1><p>tw12345678</p>',parseEvent),/not verified/);
+ assert.deepEqual(verifiedEventRows(result(),parseEvent),[]);
+ const links=verifiedEventRows(result('<a href="/tw/deck-build/recipe/'+code+'/">Deck</a>'),parseEvent);
+ assert.equal(links.length,1);
+ assert.deepEqual(discoveryPatch(0,'new','retry'),{next_check_at:'retry'});
+ assert.deepEqual(discoveryPatch(1,'new','next'),{checked_at:'new',next_check_at:'next',result_check_pending:false});
+ assert(maintenanceHold(Date.parse('2026-12-27T23:00:00+08:00')));
+ assert(!maintenanceHold(Date.parse('2027-01-04T00:00:00+08:00')));
+ const edge=fs.readFileSync('supabase/functions/ptcg-official-deck-archive/index.ts','utf8');
+ assert.match(edge,/const rows=verifiedEventRows\(html,parseEvent\)/);
+ assert.match(edge,/update\(discoveryPatch\(rows.length,now\(\),later\(rows.length\?60:360\)\)\)/);
+ assert.match(edge,/if\(!await cleanupSourceHealthy\(\)\)return/);
+ assert.equal((edge.match(/if\(maintenanceHold\(\)\)return/g)||[]).length,2);
+ const workflow=fs.readFileSync('.github/workflows/update-tournaments.yml','utf8');
+ assert.match(workflow,/name: Audit ranking and reconcile confirmed withdrawn results\n        if: .*listing_complete == 'true'/);
+ assert.match(workflow,/name: Trigger official deck archive after results update\n        if: .*listing_complete == 'true'/);
+ console.log('PASS: deck maintenance, verified result page, empty recipe retention, cleanup and global workflow guards');
+})().catch(e=>{console.error(e);process.exitCode=1});
