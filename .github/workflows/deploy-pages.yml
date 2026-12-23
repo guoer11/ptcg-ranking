@@ -73,6 +73,7 @@ jobs:
           node --check history-knockout.js
           node tests/history-center.test.cjs
           node --experimental-strip-types tests/master-topcut.test.cjs
+          node --experimental-strip-types tests/master-live-topcut.test.cjs
           node tests/tournament-weekday.test.cjs
           node tests/pairing-collapse.test.cjs
           node tests/multi-player-watch.test.cjs

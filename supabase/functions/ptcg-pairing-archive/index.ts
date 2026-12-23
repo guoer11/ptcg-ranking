@@ -477,16 +477,17 @@ async function liveKnockout(body:any,userId:string,readOnly=false){
     if(lock.data){
       try{
         const published=await publishedRounds(tid);
-        if(ultraTop8Group(String(published.title||""))){
+        if(ultraTop8Group(String(published.title||""))||masterTitle(String(published.title||""))){
           const final=await saveFinal(tid,lock.data.expected_rounds==null?null:Number(lock.data.expected_rounds));
-          if(final.available)await db.from("ptcg_match_archives").update({title:published.title,final_seen_at:now(),poll_until:addMinutes(45),updated_at:now()}).eq("tid",tid).is("final_seen_at",null);
+          if(final.available)await db.from("ptcg_match_archives").update({title:published.title,final_seen_at:now(),updated_at:now()}).eq("tid",tid).is("final_seen_at",null);
         }
       }catch(e){console.warn("live-top8-final",tid,String(e).slice(0,120));}
       state=await currentKnockout(tid);
     }
   }
-  if(!state.event?.final_seen_at||!ultraTop8Group(String(state.event.title||"")))return {ok:true,archive:null,tid};
-  let top:any[];try{top=verifiedTop(state.final);}catch(_){return {ok:true,archive:null,tid};}
+  const title=String(state.event?.title||""),master=masterTitle(title);
+  if(!state.event?.final_seen_at||(!master&&!ultraTop8Group(title)))return {ok:true,archive:null,tid};
+  let top:any[];try{top=master?verifiedMasterTop(state.final):verifiedTop(state.final);}catch(_){return {ok:true,archive:null,tid};}
   const ids=top.map(p=>String(p.id).toLowerCase());
   const [names,decks]=await Promise.all([
     db.from("player_identities").select("player_id,real_name").in("player_id",ids),
@@ -494,14 +495,14 @@ async function liveKnockout(body:any,userId:string,readOnly=false){
   ]);
   if(names.error||decks.error)throw names.error||decks.error;
   const context={real_names:Object.fromEntries((names.data||[]).map(r=>[r.player_id,r.real_name])),decks:Object.fromEntries((decks.data||[]).map(r=>[r.player_id,{current:{deck:r.deck_name}}]))};
-  // Only Top 8 and a count sentinel are exposed by this route, not the archive center.
+  // Return only verified cut qualifiers, never the entire standings to the live route.
   const knockout=state.knockout?{...state.knockout,podium:{...state.knockout.podium}}:null;
   if(knockout?.podium?.bracket){
     const {audit,updated_by,...safe}=knockout.podium.bracket;
     if(safe.conflict){const {reported_by,...conflict}=safe.conflict;safe.conflict=conflict;}
     knockout.podium.bracket=safe;
   }
-  return {ok:true,tid,archive:{event:{tid,title:state.event.title,final_seen_at:state.event.final_seen_at},final:{standings:[...top,{rank:9}]},knockout,context}};
+  return {ok:true,tid,archive:{event:{tid,title:state.event.title,final_seen_at:state.event.final_seen_at},final:master?{standings:top,cut_size:16,player_count:state.final!.player_count,source_status:state.final!.source_status}:{standings:[...top,{rank:9}]},knockout,context}};
 }
 async function writeKnockout(tid:string,eventId:string,podium:any,existing:any){
   const revision=new Date(Math.max(Date.now(),(existing?Date.parse(existing.updated_at):0)+1)).toISOString();
@@ -540,9 +541,10 @@ function validatedMasterWinners(top:any[],raw:any){
   for(const k of MASTER_KEYS){const id=winners[k];if(id&&(!/^tw[0-9]{6,12}$/.test(id)||!participants[k].every(Boolean)||!participants[k].includes(id)))throw Error("勝者與前一輪對戰結果不相符");}
   return winners;
 }
-async function saveMasterBracket(body:any){
+async function saveMasterBracket(body:any,userId:string){
   const tid=String(body?.tid||"");
   if(!validTid(tid)||body.confirmed!==true||!(body.base_revision===null||typeof body.base_revision==="string"))throw Error("請先確認本場實際 TOP16 籤位");
+  const admin=await memberEvent(userId,tid);
   const state=await currentKnockout(tid);
   if(!state.event?.final_seen_at||!masterTitle(String(state.event.title||"")))throw Error("僅支援已有預賽最終排名的高級球大師組");
   const top=verifiedMasterTop(state.final);
@@ -552,6 +554,7 @@ async function saveMasterBracket(body:any){
   if(old?.podium?.bracket||old?.podium?.results)throw Error("本場已有不同格式的複賽資料，請先確認");
   const seeds=top.map((p:any)=>[p.rank,String(p.id).toLowerCase()]);
   const stored=old?.podium?.master_bracket;
+  if(!admin&&stored?.confirmed!==true)throw Error("須由管理者先確認本場 TOP16 籤位");
   if(stored&&JSON.stringify(stored.seeds)!==JSON.stringify(seeds))throw Error("官方預賽名次已變更，暫停覆寫已確認的複賽籤位");
   const bracket={version:1,size:16,confirmed:true,seeds,winners};
   const saved=await writeKnockout(tid,old?.event_id||"pending:"+tid,{...(old?.podium||{}),master_bracket:bracket},old);
@@ -772,6 +775,7 @@ Deno.serve(async(req:Request)=>{
     if(action==="top8-history") {const member=await requireMember(req,true);return json(await liveKnockout(body,member.id,true));}
     if(action==="top8-live") {const member=await requireMember(req,true);return json(await liveKnockout(body,member.id));}
     if(action==="save-knockout-bracket") {const member=await requireMember(req,true);return json(await saveKnockoutBracket(body,member.id));}
+    if(action==="save-master-bracket") {const member=await requireMember(req,true);return json(await saveMasterBracket(body,member.id));}
     if(action==="register-tracked") {const member=await requireMember(req,true);const tid=sourceTid(String(body?.url||""));const watch=await db.from("pairing_watches").select("source_url").eq("user_id",member.id).eq("tid",tid).maybeSingle();if(watch.error||!watch.data)throw new Error("只能封存自己的追蹤賽事");await insertArchive(tid,watch.data.source_url);return json({ok:true,tid});}
     if(action==="scout-roster") {await requireMember(req,true);return json(await scoutRoster(String(body?.tid||""),Number(body?.round)));}
     // History reads have their own narrow member authorization; all archive management remains admin-only.
@@ -792,7 +796,6 @@ Deno.serve(async(req:Request)=>{
       return json({ok:true,archive});
     }
     const member=await requireMember(req);
-    if(action==="save-master-bracket")return json(await saveMasterBracket(body));
     if(action==="register") {
       const tid=sourceTid(String(body?.url||""));
       await insertArchive(tid,String(body?.url||""));

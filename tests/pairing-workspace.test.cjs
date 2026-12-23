@@ -43,7 +43,7 @@ sandbox.pairingAccessRole='guest';api.renderTrackingCards();assert.equal(cards.c
 sandbox.pairingAccessRole='admin';api.select({...other,key:api.key(other)});api.renderTrackingCards();assert.equal(cards.children[1].children[0].attrs['aria-pressed'],'true');
 console.log('PASS: own card, conditional active parent cards, actual SVG, selected state, and guest isolation');
 
-assert.match(s,/const defs=live\?\[\['watch','配對追蹤'\],\['scout','牌組偵察'\],\['top8','TOP8'\],\['odds','晉級預估'\]\]/);
+assert.match(s,/const defs=live\?\[\['watch','配對追蹤'\],\['scout','牌組偵察'\],\['top8','複賽對戰樹'\],\['odds','晉級預估'\]\]/);
 assert.doesNotMatch(s,/selectTab\('settings'\)/);
 assert.match(css,/not\(\[data-workspace-tab=watch\]\) #pairingAdvancedCollapse/);
 const {stripTypeScriptTypes}=require('node:module');
