@@ -15,6 +15,7 @@ on:
       - "scrape_tournaments.py"
       - "tournament_listing.py"
       - "tests/test_tournament_listing.py"
+      - "tests/test_tournament_listing_integration.py"
       - "tests/test_tournament_recheck.py"
       - "audit_tournament_points.py"
       - "tests/test_audit_tournament_points.py"
@@ -57,7 +58,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_audit_tournament_points.py'
           python -m unittest discover -s tests -p 'test_tournament_recheck.py'
-          python -m unittest discover -s tests -p 'test_tournament_listing.py'
+          python -m unittest discover -s tests -p 'test_tournament_listing*.py'
 
       - name: Check announced Taiwan maintenance window
         id: maintenance
