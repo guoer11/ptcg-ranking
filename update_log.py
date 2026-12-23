@@ -16,6 +16,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from tournament_listing import has_public_change
 
 TAIPEI = ZoneInfo("Asia/Taipei")
 MAX_PER_SOURCE = 5
@@ -243,6 +244,8 @@ def tournament_entry() -> dict | None:
     new = read_json(TOURNAMENT_FILE, {})
     old_registration = registration_events(git_json(REGISTRATION_FILE, {}))
     new_registration = registration_events(read_json(REGISTRATION_FILE, {}))
+    if not has_public_change(old, new, old_registration, new_registration):
+        return None
 
     old_map = {str(item.get("event_id")): item for item in (old.get("events") or []) if item.get("event_id")}
     new_map = {str(item.get("event_id")): item for item in (new.get("events") or []) if item.get("event_id")}
@@ -262,8 +265,8 @@ def tournament_entry() -> dict | None:
             added.append(item)
             continue
 
-        old_status = before.get("official_status")
-        new_status = item.get("official_status")
+        old_status = before.get("official_status") or "active"
+        new_status = item.get("official_status") or "active"
         if old_status in ("removed", "unavailable") and new_status == "active":
             restored.append(item)
         elif old_status != new_status:

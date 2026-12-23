@@ -13,6 +13,8 @@ on:
       - main
     paths:
       - "scrape_tournaments.py"
+      - "tournament_listing.py"
+      - "tests/test_tournament_listing.py"
       - "tests/test_tournament_recheck.py"
       - "audit_tournament_points.py"
       - "tests/test_audit_tournament_points.py"
@@ -55,28 +57,47 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_audit_tournament_points.py'
           python -m unittest discover -s tests -p 'test_tournament_recheck.py'
+          python -m unittest discover -s tests -p 'test_tournament_listing.py'
+
+      - name: Check announced Taiwan maintenance window
+        id: maintenance
+        run: |
+          python -c "from datetime import datetime; from tournament_listing import TAIPEI, maintenance_hold; print('hold=' + str(maintenance_hold(datetime.now(TAIPEI))).lower())" >> "$GITHUB_OUTPUT"
 
       - name: Fetch official tournament information
+        id: listing
+        if: steps.maintenance.outputs.hold != 'true'
         run: python scrape_tournaments_safe.py
 
       - name: Backfill early-season official tournaments
+        if: steps.maintenance.outputs.hold != 'true' && steps.listing.outputs.listing_available == 'true'
         run: python backfill_early_tournaments.py
 
       - name: Fetch official registration windows
+        if: steps.maintenance.outputs.hold != 'true' && steps.listing.outputs.listing_available == 'true'
         run: python enrich_registration_windows.py
 
       - name: Audit ranking and reconcile confirmed withdrawn results
+        if: steps.maintenance.outputs.hold != 'true' && steps.listing.outputs.listing_available == 'true'
         run: python audit_tournament_points.py --reconcile
 
       - name: Build player badge summary
+        if: steps.maintenance.outputs.hold != 'true' && steps.listing.outputs.listing_available == 'true'
         run: python build_player_badges.py
 
       - name: Build tournament update log
+        if: steps.maintenance.outputs.hold != 'true' && steps.listing.outputs.listing_available == 'true'
         run: python update_log.py tournaments
 
       - name: Commit tournament changes
         id: commit
+        if: steps.maintenance.outputs.hold != 'true'
         run: |
+          if git diff --quiet -- data/update_log_tournaments.json; then
+            echo "public_changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "public_changed=true" >> "$GITHUB_OUTPUT"
+          fi
           if [[ -z "$(git status --porcelain -- data/tournaments.json data/tournament_registration.json data/update_log_tournaments.json data/player_badges.json data/tournament_recheck_state.json)" ]]; then
             echo "No tournament changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -91,6 +112,7 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Trigger official deck archive after results update
+        if: steps.commit.outputs.public_changed == 'true'
         continue-on-error: true
         run: |
           # The Edge Function verifies the signed GitHub Actions OIDC token.
@@ -109,7 +131,7 @@ jobs:
           echo
 
       - name: Notify after tournament data changes
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.public_changed == 'true'
         run: |
           # 賽事資料一旦更新，立即讓 LINE 與網站 Push 都檢查一次。
           # ptcg-line / ptcg-push 目前都以「排名＋積分簽章」判斷排行榜，

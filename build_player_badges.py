@@ -142,6 +142,11 @@ def main() -> None:
         "great_cutoff": great_cutoff.isoformat(),
         "players": dict(sorted(players.items())),
     }
+    if OUTPUT_PATH.exists():
+        previous = load_json(OUTPUT_PATH)
+        if {k: v for k, v in previous.items() if k != "generated_at"} == {k: v for k, v in output.items() if k != "generated_at"}:
+            print("player badges: unchanged")
+            return
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(

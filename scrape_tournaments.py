@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from datetime import datetime, timedelta
@@ -23,6 +24,9 @@ from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
+
+from tournament_listing import (collect_pages, read_listing_items, reconcile_events,
+                                record_listing_checks, comparable_payload, maintenance_hold)
 
 BASE_URL = "https://asia.pokemon-card.com"
 SEARCH_URL = f"{BASE_URL}/tw/event-search/search/"
@@ -110,66 +114,25 @@ def search_page(session: requests.Session, csp_id: int, page_no: int) -> Beautif
     return BeautifulSoup(response.text, "html.parser")
 
 
-def discover_for_csp(session: requests.Session, csp_id: int, league: str) -> dict[str, dict]:
-    found: dict[str, dict] = {}
-    seen_page_ids: set[tuple[str, ...]] = set()
-
-    for page_no in range(1, MAX_PAGES_PER_CSP + 1):
-        soup = search_page(session, csp_id, page_no)
-        page_items: dict[str, dict] = {}
-
-        for anchor in soup.find_all("a", href=True):
-            href = urljoin(BASE_URL, anchor.get("href"))
-            event_id = event_id_from_href(href)
-            if not event_id:
-                continue
-
-            text = clean(anchor.get_text(" ", strip=True))
-            if SEASON not in text:
-                continue
-
-            # 官方 csp[] 已限定聯盟種類，所以用篩選本身作為主要依據。
-            # 若標題中可辨識出聯盟且與篩選不同，則略過，避免混入異常項目。
-            title_league = classify_league(text)
-            if title_league and title_league != league:
-                continue
-
-            page_items[event_id] = {
-                "event_id": event_id,
-                "url": href,
-                "search_text": text,
-                "league": league,
-                "group": classify_group(text),
-            }
-
-        signature = tuple(sorted(page_items))
-        if not signature or signature in seen_page_ids:
-            break
-        seen_page_ids.add(signature)
-        found.update(page_items)
-        time.sleep(REQUEST_DELAY)
-
-    return found
+def discover_for_csp(session: requests.Session, csp_id: int, league: str):
+    return collect_pages(
+        lambda page: search_page(session, csp_id, page),
+        lambda soup: read_listing_items(
+            soup, base_url=BASE_URL, season=SEASON, league=league,
+            event_id_from_href=event_id_from_href, clean=clean,
+            classify_league=classify_league, classify_group=classify_group),
+        MAX_PAGES_PER_CSP, lambda: time.sleep(REQUEST_DELAY))
 
 
-def discover_events(session: requests.Session) -> dict[str, dict]:
-    found: dict[str, dict] = {}
-    counts: dict[str, int] = {}
-
+def discover_events(session: requests.Session):
+    found, complete = {}, set()
     for csp_id, league in CSP_LEAGUES.items():
-        try:
-            items = discover_for_csp(session, csp_id, league)
-            found.update(items)
-            counts[league] = len(items)
-        except Exception as exc:
-            counts[league] = 0
-            print(f"警告：{league}（csps[]={csp_id}）搜尋失敗：{exc}")
-
-    print(
-        f"發現 {len(found)} 個 {SEASON} 聯盟賽事候選："
-        + "、".join(f"{league} {counts.get(league, 0)}" for league in ("Great", "Ultra", "Premier", "Master"))
-    )
-    return found
+        items, ok, reason = discover_for_csp(session, csp_id, league)
+        found.update(items)
+        if ok:
+            complete.add(league)
+        print(f"{league}（csps[]={csp_id}）：{len(items)} 筆，{'完整' if ok else '不完整'}；{reason}")
+    return found, complete
 
 
 def value_after_label(soup: BeautifulSoup, label: str) -> str | None:
@@ -409,10 +372,24 @@ def load_recheck_state() -> dict:
     try:
         data = json.loads(RECHECK_FILE.read_text(encoding="utf-8"))
         if data.get("season") == SEASON and isinstance(data.get("success"), dict):
-            return data["success"]
+            return data
     except (OSError, ValueError, TypeError):
         pass
-    return {}
+    return {"season": SEASON, "success": {}}
+
+
+def write_recheck_state(state, retained):
+    state["season"] = SEASON
+    state["success"] = {k: v for k, v in sorted(state.get("success", {}).items()) if k in retained}
+    RECHECK_FILE.parent.mkdir(parents=True, exist_ok=True)
+    RECHECK_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def listing_output(available):
+    # A complete zero-result search is also a valid response.
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write("listing_available=" + ("true" if available else "false") + "\n")
 
 
 def needs_detail(old: dict | None, now: datetime, last_success: str | None,
@@ -438,116 +415,40 @@ def needs_detail(old: dict | None, now: datetime, last_success: str | None,
 
 
 def main() -> int:
+    if maintenance_hold(datetime.now(TAIPEI)):
+        listing_output(False)
+        print("官方公告維護期間：暫停查詢，保留既有資料及完整查詢時間。")
+        return 0
     session = make_session()
     old_payload = load_existing()
-    old_events = {
-        str(item.get("event_id")): item
-        for item in old_payload.get("events", [])
-        if item.get("event_id")
-    }
-
-    discovered = discover_events(session)
-    if SEASON == "2026-27":
-        discovered.setdefault("69713", {"event_id": "69713", "url": f"{BASE_URL}/tw/event-search/69713/",
-                                        "search_text": "2026-27 Taiwan Great Ball League Season 1",
-                                        "league": "Great", "group": "Open"})
-    discovered_ids = set(discovered)
+    old_events = {str(item["event_id"]): item for item in old_payload.get("events", []) if item.get("event_id")}
+    discovered, complete = discover_events(session)
     now_dt = datetime.now(TAIPEI)
-    success = load_recheck_state()
-    priority = priority_event_ids(old_payload)
-    queried = skipped = 0
-
-    # 舊資料保留，避免官方搜尋頁短暫異常時整批消失；但記錄是否已從官方清單消失。
-    for event_id, old in old_events.items():
-        if event_id not in discovered:
-            discovered[event_id] = {
-                "event_id": event_id,
-                "url": old.get("url") or f"{BASE_URL}/tw/event-search/{event_id}/",
-                "search_text": old.get("title", ""),
-                "league": old.get("league"),
-                "group": old.get("group", "Open"),
-            }
-
-    events: list[dict] = []
-    for index, (event_id, seed) in enumerate(sorted(discovered.items(), key=lambda pair: int(pair[0]))):
-        old = old_events.get(event_id)
-        listed_now = event_id in discovered_ids
-        if not needs_detail(old, now_dt, success.get(event_id), event_id in priority, listed_now):
-            events.append(dict(old))
-            skipped += 1
-            continue
-        queried += 1
-        try:
-            item = parse_event_detail(session, seed, old)
-            # Only successful, structurally valid responses satisfy the recheck interval.
-            success[event_id] = item["checked_at"]
-            # 官方清單與詳情頁都恢復正常時，立即清除下架狀態。
-            if listed_now:
-                item["official_status"] = "active"
-                item.pop("official_missing_since", None)
-                item.pop("official_missing_checks", None)
-        except requests.HTTPError as exc:
-            status_code = exc.response.status_code if exc.response is not None else None
-            print(f"警告：活動 {event_id} 詳情抓取失敗：{exc}")
-            if old:
-                item = dict(old)
-                if status_code in (404, 410) or not listed_now:
-                    missing_since = old.get("official_missing_since") or now_dt.isoformat(timespec="seconds")
-                    try:
-                        missing_dt = datetime.fromisoformat(missing_since)
-                    except ValueError:
-                        missing_dt = now_dt
-                        missing_since = now_dt.isoformat(timespec="seconds")
-                    item["official_missing_since"] = missing_since
-                    item["official_missing_checks"] = int(old.get("official_missing_checks") or 0) + 1
-                    item["official_status"] = (
-                        "removed"
-                        if now_dt - missing_dt >= timedelta(days=OFFICIAL_MISSING_DAYS)
-                        else "unavailable"
-                    )
-                    item["checked_at"] = now_dt.isoformat(timespec="seconds")
-            else:
-                continue
-        except Exception as exc:
-            print(f"警告：活動 {event_id} 詳情抓取失敗：{exc}")
-            if old:
-                item = dict(old)
-            else:
-                continue
-
-        # 若活動已從官方搜尋清單消失，即使舊網址仍回 200，也視為待確認；
-        # 連續滿 3 天後標記官方已下架，但永遠保留歷史資料。
-        if old and not listed_now and item.get("official_status") not in ("unavailable", "removed"):
-            missing_since = old.get("official_missing_since") or now_dt.isoformat(timespec="seconds")
-            try:
-                missing_dt = datetime.fromisoformat(missing_since)
-            except ValueError:
-                missing_dt = now_dt
-                missing_since = now_dt.isoformat(timespec="seconds")
-            item["official_missing_since"] = missing_since
-            item["official_missing_checks"] = int(old.get("official_missing_checks") or 0) + 1
-            item["official_status"] = (
-                "removed"
-                if now_dt - missing_dt >= timedelta(days=OFFICIAL_MISSING_DAYS)
-                else "unavailable"
-            )
-
-        # 已經舉行的活動不套用「官方頁面無法確認 / 已下架」狀態。
-        # 官方可能會移除舊活動頁，但仍需保留「等待官方成績 / 已有官方成績」流程。
-        event_date = str(item.get("date") or "")[:10]
-        today = now_dt.date().isoformat()
-        if event_date and event_date < today:
-            item["official_status"] = "active"
-            item.pop("official_missing_since", None)
-            item.pop("official_missing_checks", None)
-
-        if item.get("season") != SEASON or item.get("league") not in CSP_LEAGUES.values():
-            continue
-        if item.get("date") and not (SEASON_START <= item["date"] <= SEASON_END):
-            continue
-        events.append(item)
-        if index < len(discovered) - 1:
-            time.sleep(REQUEST_DELAY)
+    state = load_recheck_state()
+    listing_output(bool(discovered or complete))
+    if not discovered and not complete:
+        record_listing_checks(state, CSP_LEAGUES.values(), complete, now_dt)
+        write_recheck_state(state, set(old_events))
+        print("全部聯盟清單均未取得可驗證結果；保留正式資料，不繼續詳情或報名回查。")
+        return 0
+    extra_seeds = {}
+    if SEASON == "2026-27":
+        extra_seeds["69713"] = {"event_id": "69713", "url": f"{BASE_URL}/tw/event-search/69713/",
+                                "search_text": "2026-27 Taiwan Great Ball League Season 1",
+                                "league": "Great", "group": "Open"}
+    def seed_for(event_id, old):
+        return {"event_id": event_id, "url": old.get("url") or f"{BASE_URL}/tw/event-search/{event_id}/",
+                "search_text": old.get("title", ""), "league": old.get("league"),
+                "group": old.get("group", "Open")}
+    events, queried, skipped = reconcile_events(
+        discovered, complete, old_events, state, now_dt,
+        leagues=CSP_LEAGUES.values(), needs_detail=needs_detail,
+        parse_detail=lambda seed, old: parse_event_detail(session, seed, old),
+        priority=priority_event_ids(old_payload), pause=lambda: time.sleep(REQUEST_DELAY),
+        seed_for=seed_for, missing_days=OFFICIAL_MISSING_DAYS, extra_seeds=extra_seeds)
+    events = [item for item in events if item.get("season") == SEASON
+              and item.get("league") in CSP_LEAGUES.values()
+              and (not item.get("date") or SEASON_START <= item["date"] <= SEASON_END)]
 
     events.sort(
         key=lambda item: (
@@ -567,23 +468,12 @@ def main() -> int:
         "events": events,
     }
 
-    # Keep successful check times separate from public tournament content.
+    # Keep detail successes and complete league searches separate from public data.
     retained = {str(e["event_id"]) for e in events}
-    RECHECK_FILE.parent.mkdir(parents=True, exist_ok=True)
-    RECHECK_FILE.write_text(json.dumps({"season": SEASON, "success": {
-        k: v for k, v in sorted(success.items()) if k in retained
-    }}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"分級回查：詳情 {queried} 場，沿用 {skipped} 場，積分異常優先 {len(priority)} 場。")
+    write_recheck_state(state, retained)
+    print(f"分級回查：詳情 {queried} 場，沿用 {skipped} 場；完整聯盟 {len(complete)}/{len(CSP_LEAGUES)}。")
 
-    # updated_at/checked_at 不應造成每次都 commit。先比較實質內容。
-    def comparable(data: dict) -> dict:
-        clone = json.loads(json.dumps(data, ensure_ascii=False))
-        clone.pop("updated_at", None)
-        for item in clone.get("events", []):
-            item.pop("checked_at", None)
-        return clone
-
-    if comparable(old_payload) == comparable(payload):
+    if comparable_payload(old_payload) == comparable_payload(payload):
         print("賽事資料無實質變更，不改寫檔案。")
         return 0
 
