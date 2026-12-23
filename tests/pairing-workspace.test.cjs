@@ -9,7 +9,11 @@ assert.match(read('pairing.js'),/協助查看模式不會變更任何追蹤或�
 assert.match(s,/window\.addEventListener\('click'/);
 assert.match(s,/PTCGTop8HasUnsaved/);assert.match(s,/PTCGScoutSaving/);
 assert.match(css,/position:sticky/);
-for(const file of ['pairing.html','history.html'])assert.match(read(file),/pairing-workspace\.js\?v=3\.12\.1/);
+const workspaceRelease=read('site-version.js').match(/const SITE_VERSION = 'v([^']+)'/)[1];
+for(const file of ['pairing.html','history.html']){
+ const asset=read(file).match(/pairing-workspace\.js\?v=([^"]+)"/)?.[1];
+ assert(asset===workspaceRelease||asset?.startsWith(workspaceRelease+'-r'),'workspace cache key must match current release');
+}
 console.log('PASS: workspace division classification, admin-only read path, isolated watch action guard and sticky tabs');
 
 assert.match(s,/createElementNS\('http:\/\/www\.w3\.org\/2000\/svg','svg'\)/);
