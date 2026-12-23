@@ -97,6 +97,10 @@ self.addEventListener('push', event => {
 
   const tasks = [self.registration.showNotification(title, options)];
   if (tag === 'ptcg-family-pairing') tasks.push(broadcastFamilyPairingUpdate(targetUrl));
+  if(['ptcg-family-pairing','ptcg-family-test','ptcg-family-push-ready'].includes(tag))tasks.push(tasks[0].then(async()=>{
+    const sub=await self.registration.pushManager.getSubscription();
+    if(sub)await fetch('https://ceobnyikrudlxasyjukg.supabase.co/functions/v1/ptcg-family-push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'center-received',current:sub.toJSON()})});
+  }).catch(()=>{}));
   event.waitUntil(Promise.all(tasks));
 });
 

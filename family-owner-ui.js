@@ -169,7 +169,9 @@ function renderFamilyDevices(devices = []) {
     <div class="family-owner-device">
       <div>
         <strong>${familyOwnerEscape(device.device_label || '家庭裝置')}</strong>
-        <small>${familyOwnerEscape(familyPlatform(device))} · ${device.active?'已啟用':'已失效'}</small><small>接收：${familyOwnerEscape(familyFilterLabel(device))}</small><small>綁定：${familyOwnerEscape(familyOwnerFormatDate(device.created_at))}</small>
+        <small>${familyOwnerEscape(familyPlatform(device))} · ${device.active?'已啟用':'推播已失效'}</small><small>接收：${familyOwnerEscape(familyFilterLabel(device))}</small><small>綁定：${familyOwnerEscape(familyOwnerFormatDate(device.created_at))}</small>
+        ${[['最近連線',device.center_seen],['最近測試',device.center_test],['裝置回報顯示通知',device.center_received]].filter(x=>x[1]).map(([label,date])=>'<small>'+label+' '+familyOwnerEscape(familyOwnerFormatDate(date))+'</small>').join('')}
+        ${device.center_result?'<small>測試結果 '+familyOwnerEscape(device.center_result)+'</small>':''}
       </div>
       <div><button class="secondary-btn" type="button" data-family-edit="${familyOwnerEscape(device.id)}">修改設定</button><button class="secondary-btn family-owner-remove" type="button" data-family-remove="${familyOwnerEscape(device.id)}">移除</button></div>
     </div><div data-family-editor="${familyOwnerEscape(device.id)}" hidden></div>`).join('');

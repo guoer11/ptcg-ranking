@@ -104,7 +104,7 @@ async function createInvite(userId: string, label: string, settings: any) {
 
 async function listDevices(userId: string) {
   const { data, error } = await service.from("family_push_subscriptions")
-    .select("id,device_label,active,created_at,updated_at,player_filter_mode,allowed_player_ids,device_platform")
+    .select("id,device_label,active,created_at,updated_at,center_seen,center_test,center_result,center_received,player_filter_mode,allowed_player_ids,device_platform")
     .eq("owner_user_id", userId)
     .order("created_at", { ascending: true });
   if (error) throw error;
@@ -213,6 +213,63 @@ async function subscribeFamily(token: string, subscription: any, platform: strin
   return { device: saved, confirmation_sent: confirmationSent };
 }
 
+async function center(action:string,body:any){
+ const key=String(body.key||"");
+ const sub=body.current||{};
+ const auth=String(sub.keys?.auth||"");
+ const denied=()=>json({ok:false,error:"裝置未綁定或已移除，請重新邀請"},403);
+ const table=()=>service.from("family_push_subscriptions");
+ const proof=await sha256(key);
+ const fields="id,owner_user_id,device_label,player_filter_mode,allowed_player_ids,active,endpoint,auth,p256dh,center_seen,center_test";
+ let d:any=null;
+ if(/^[a-f0-9]{64}$/.test(key)){
+  const res=await table().select(fields).eq("center_hash",proof).maybeSingle();
+  if(res.error)throw res.error;
+  d=res.data;
+ }else if(action!=="center-received")return denied();
+ if(!d && (action==="center-read"||action==="center-received") && /^[A-Za-z0-9_-]{22}$/.test(auth)){
+  const res=await table().select(fields).eq("endpoint",String(sub.endpoint)).eq("auth",auth).eq("p256dh",String(sub.keys.p256dh)).maybeSingle();
+  if(res.error)throw res.error;
+  d=res.data;
+  if(d&&action==="center-read"){
+   const r=await table().update({center_hash:proof}).eq("id",d.id).eq("auth",auth);
+   if(r.error)throw r.error;
+  }
+ }
+ if(!d)return denied();
+ const now=new Date().toISOString();
+ if(action==="center-received"){
+  if(!auth||auth!==d.auth||sub.endpoint!==d.endpoint)return denied();
+  await table().update({center_received:now}).eq("id",d.id);
+  return json({ok:true});
+ }
+ const member=await service.rpc("is_pairing_member",{target_user:d.owner_user_id});
+ if(member.error)throw member.error;
+ if(!member.data)return denied();
+ const args={device:d.id,proof};
+ if(action==="center-repair"){
+  const dest=String(sub.endpoint||""),pub=String(sub.keys?.p256dh||"");
+  if(!/^https:\/\/(?:fcm\.googleapis\.com|web\.push\.apple\.com|[\w.-]+\.notify\.windows\.com|[\w.-]+\.push\.services\.mozilla\.com)\//i.test(dest)||dest.length>2048||!/^[\w-]{87}$/.test(pub)||!/^[\w-]{22}$/.test(auth))return json({ok:false,error:"訂閱格式不支援"},400);
+  const r=await service.rpc("family_repair_v1",{...args,dest,pub,secret:auth});
+  if(r.error)return json({ok:false,error:"修復失敗，請確認裝置沒有其他綁定"},409);
+  return json({ok:true});
+ }
+ if(action==="center-test"){
+  if(!d.active||d.auth!==auth||d.endpoint!==sub.endpoint)return json({ok:false,error:"請先修復通知"},409);
+  if(Date.now()-Date.parse(d.center_test)<30000)return json({ok:false,error:"測試間隔為 30 秒"},429);
+  const claimed=await table().update({center_test:now}).eq("id",d.id).eq("center_hash",proof).or("center_test.is.null,center_test.lt."+new Date(Date.now()-30000).toISOString()).select("id");
+  if(!claimed.data?.length)return json({ok:false,error:"請稍後再測試"},429);
+  let status=0;
+  try{await sendNotification({endpoint:d.endpoint,keys:{auth,p256dh:d.p256dh}},JSON.stringify({title:"家庭配對中心",body:"本機通知測試",url:"/ptcg-ranking/family-notify.html",tag:"ptcg-family-test"}),{vapidDetails:await loadVapid(),TTL:90});status=201;}catch(e:any){status=Number(e.statusCode||0);}
+  await table().update({center_result:status===201?"服務已接受":"失敗 "+status,...([404,410].includes(status)?{active:false}:{})}).eq("id",d.id).eq("auth",auth);
+  return json({ok:true,sent:status===201,status});
+ }
+ if(!d.center_seen||Date.now()-Date.parse(d.center_seen)>60000)await table().update({center_seen:now}).eq("id",d.id);
+ const r=await service.rpc("family_rounds_v1",args);
+ if(r.error)throw r.error;
+ return json({ok:true,event:r.data,device:{device_label:d.device_label,player_filter_mode:d.player_filter_mode,allowed_player_ids:d.allowed_player_ids},sameSubscription:!!auth&&sub.endpoint===d.endpoint&&auth===d.auth,healthy:d.active&&sub.endpoint===d.endpoint&&auth===d.auth});
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ ok: false, error: "method not allowed" }, 405);
@@ -220,6 +277,7 @@ Deno.serve(async (req: Request) => {
     const body = await req.json().catch(() => ({}));
     const action = String(body?.action || "");
 
+    if(["center-read","center-repair","center-test","center-received"].includes(action))return await center(action,body);
     if (action === "public-key") {
       const vapid = await loadVapid();
       return json({ ok: true, publicKey: vapid.publicKey });
@@ -273,12 +331,14 @@ Deno.serve(async (req: Request) => {
       for(const row of rows){
         try{
           await sendNotification({endpoint:row.endpoint,keys:{p256dh:row.p256dh,auth:row.auth}},JSON.stringify({title:"[測試] 家庭裝置通知",body:row.device_label+"｜"+(row.player_filter_mode==="custom"?row.allowed_player_ids.join("、"):"全部追蹤玩家"),url:"/ptcg-ranking/family-notify.html",tag:"ptcg-family-test"}),{vapidDetails:vapid,TTL:300});
+          await service.from("family_push_subscriptions").update({center_test:new Date().toISOString(),center_result:"服務已接受"}).eq("id",row.id);
           results.push({id:row.id,device_label:row.device_label,sent:true});
         }catch(e:any){
           const status=Number(e?.statusCode||0);
           if(status===404||status===410){
             await service.from("family_push_subscriptions").update({active:false}).eq("owner_user_id",user.id).eq("id",row.id);
           }
+          await service.from("family_push_subscriptions").update({center_test:new Date().toISOString(),center_result:"失敗 "+status}).eq("id",row.id);
           results.push({id:row.id,device_label:row.device_label,sent:false,status});
         }
       }

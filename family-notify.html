@@ -26,20 +26,37 @@
       display: block;
       flex: 0 0 100%;
     }
-  </style>
+  
+#familyCenter[hidden],#fcLegacy[hidden],.family-notify-card[hidden]{display:none!important}
+#familyCenter{display:grid;gap:14px;padding:16px;background:#eff6ff;border:1px solid #cbdcef;border-radius:18px;color:#163251;overflow-wrap:anywhere}
+#fcGames article{background:white;border-radius:14px;padding:15px;margin-top:12px;box-shadow:0 2px 6px #142f5010}
+#fcGames p{margin:8px 0}
+.fc-tabs{display:flex;flex-wrap:wrap;gap:7px}
+#familyCenter button{background:white;border:1px solid #b8cde5;border-radius:11px;min-height:44px;padding:8px 13px;font-weight:700;color:#174778}
+#familyCenter button[aria-pressed=true],#familyCenter #fcRefresh{background:#174778;color:white}
+.fc-actions button{flex:1}
+#fcMsg:empty{display:none}
+</style>
 </head>
 <body class="family-notify-page">
   <header class="family-notify-header">
     <div class="wrap family-notify-header-inner">
       <div>
         <p class="eyebrow">Pokémon TCG Taiwan</p>
-        <h1>家庭配對通知</h1>
-        <p>這支裝置 只會接收 Round 配對與最終排名網站推播，不需要 Google 登入，也不會增加 LINE 官方帳號訊息量。</p>
+        <h1>家庭配對中心</h1>
+        <p>開啟頁面即可跟隨最新 Round，點選輪次回看對戰。</p>
       </div>
     </div>
   </header>
 
   <main class="wrap family-notify-main">
+    <section id="familyCenter" hidden>
+      <strong id="fcHealth"></strong><div id="fcGames"></div>
+      <small id="fcTime"></small><button id="fcRefresh" type="button">重新整理配對</button>
+      <div class="fc-tabs fc-actions"><button id="fcTest" type="button">測試通知</button><button id="fcRepair" type="button">修復通知</button></div>
+      <small id="fcMsg" role="status"></small>
+    </section>
+    <details id="fcLegacy" hidden><summary>推播明細與逐輪查詢</summary>
     <section id="familyMatchSummary" class="family-match-summary" hidden>
       <div class="family-match-heading">
         <div>
@@ -72,6 +89,7 @@
       <p id="familyRoundQueryMessage" class="family-round-query-message" role="status" aria-live="polite"></p>
     </section>
 
+    </details>
     <section class="family-notify-card">
       <div class="family-notify-status-icon" aria-hidden="true">🔔</div>
       <h2 id="familyNotifyTitle">準備設定通知</h2>
@@ -117,7 +135,7 @@
     <div class="wrap">非官方網站。本頁僅協助接收公開賽事配對通知，Pokémon 相關商標屬原權利人所有。</div>
   </footer>
 
-  <script src="family-notify-2.5.0.js" defer></script>
+  <script src="family-notify-2.5.0.js?v=3.15.0" defer></script>
   <script src="player-badges-family-2.5.0.js" defer></script>
   <script>
     (() => {

@@ -50,18 +50,15 @@ let familyStatusRequest=null;
 async function familyRefreshDeviceStatus(){
   if(familyStatusRequest)return familyStatusRequest;
   familyStatusRequest=(async()=>{
-    if(!familyPushSupported())return;
+
     const info=document.getElementById('familyDevicePreferences');
     try{
-      const registration=await navigator.serviceWorker.getRegistration('./');
-      const sub=await registration?.pushManager.getSubscription();
-      if(!sub)throw Error('找不到推播訂閱，請管理者重新邀請');
-      const payload=sub.toJSON();
-      const data=await familyFunctionRequest('device-status',{endpoint:payload.endpoint,auth:payload.keys?.auth});
-      familySetPreferences(data.device,data.players);
+      const data=await fcCall('center-read');
+      familySetPreferences(data.device,data.players);fcDisplay(data);
     }catch(e){
-      if(info){info.hidden=false;document.getElementById('familyDeviceStatus').textContent=e.message||'無法讀取最新裝置設定';}
+      fc("fcTime").textContent="更新失敗，保留上次配對";if(info){info.hidden=false;document.getElementById('familyDeviceStatus').textContent=e.message||'無法讀取最新裝置設定';}
       if(/未綁定|已移除|未授權|找不到推播訂閱/.test(e.message)){
+        fc('familyCenter').hidden=fc('fcLegacy').hidden=true;familyNotifyCard().hidden=false;fcView=null;fcDraw();localStorage.removeItem('ptcgFamilyCenterKey');
         familyPrefs={revoked:true};localStorage.setItem(FAMILY_PREF_KEY,JSON.stringify(familyPrefs));
         for(const k of [FAMILY_LINKED_STORAGE_KEY,FAMILY_MATCH_STORAGE_KEY,'ptcgFamilyRoundContextV230','ptcgFamilyRoundHistoryV230'])localStorage.removeItem(k);
         familySetState('家庭通知未啟用','請管理者重新產生邀請連結。','error');
@@ -332,6 +329,7 @@ async function enableFamilyPush() {
   const payload = subscription.toJSON();
   const data = await familyFunctionRequest('subscribe', { token, subscription: payload, device_platform:familyIsIOS()?'ios':/Android/i.test(navigator.userAgent)?'android':'other' });
 
+  localStorage.removeItem('ptcgFamilyCenterKey');
   localStorage.setItem(FAMILY_LINKED_STORAGE_KEY, '1');
   localStorage.removeItem(FAMILY_INVITE_STORAGE_KEY);
   history.replaceState(null,'',window.location.pathname);
@@ -380,6 +378,7 @@ async function initFamilyNotify() {
   const queryToken = params.get('token');
   if (queryToken) localStorage.setItem(FAMILY_INVITE_STORAGE_KEY, queryToken);
 
+  if(!queryToken&&!localStorage.getItem(FAMILY_INVITE_STORAGE_KEY)&&(localStorage.getItem('ptcgFamilyCenterKey')||await fcSubscription().catch(()=>null)))localStorage.setItem(FAMILY_LINKED_STORAGE_KEY,'1');
   const alreadyLinked = localStorage.getItem(FAMILY_LINKED_STORAGE_KEY) === '1' && !queryToken;
   if(alreadyLinked)await familyRefreshDeviceStatus();
   if(alreadyLinked&&familyPrefs?.revoked)return;
@@ -400,7 +399,7 @@ async function initFamilyNotify() {
     return;
   }
 
-  if (hasMatchSummary && !token) {
+  if (hasMatchSummary && !token) {fc('fcLegacy').hidden=false;
     familySetState('配對資訊', '上方可查看最近一次通知的配對資料；資料會保留 24 小時。若這支裝置尚未綁定，請重新使用家庭邀請連結設定。');
     if (button) button.disabled = true;
     return;
@@ -431,5 +430,74 @@ async function initFamilyNotify() {
   familySetState('可以開啟通知了', '按下「開啟配對通知」，再允許手機通知權限。');
   if (button) button.disabled = false;
 }
+
+const fc=id=>document.getElementById(id);
+let fcView=null,fcSelected=0,fcTid='',fcBusy=false;
+function fcKey(){
+ let key=localStorage.getItem('ptcgFamilyCenterKey');
+ if(!key){
+  key=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+  localStorage.setItem('ptcgFamilyCenterKey',key);
+ }
+ return key;
+}
+async function fcSubscription(){
+ const reg=await navigator.serviceWorker?.getRegistration('./');
+ return await reg?.pushManager?.getSubscription();
+}
+async function fcCall(action){
+ const sub=await fcSubscription().catch(()=>null);
+ return familyFunctionRequest(action,{key:fcKey(),current:sub?.toJSON()});
+}
+function fcDraw(){
+ const event=fcView, box=fc('fcGames'),esc=familyEscape;
+ if(!event?.players?.length){box.textContent='等待管理者開始追蹤指定玩家，配對公布後會自動更新。';return;}
+ const rounds=[...new Set(event.players.flatMap(p=>(p.rounds||[]).map(x=>x.round)))].sort((a,b)=>b-a);
+ if(!rounds.includes(fcSelected))fcSelected=0;
+ const latest=rounds[0],round=fcSelected||latest;
+ const html='<b>'+esc(event.title||'賽事 '+event.tid)+'</b><p>'+(event.active?'追蹤中':'最近一次追蹤已停止')+(latest?' · 最新 Round '+latest:' · 等待配對')+'</p>'+
+ (latest?'<div class="fc-tabs"><button data-fc="0" aria-pressed="'+!fcSelected+'">跟隨最新</button>'+rounds.map(r=>'<button data-fc="'+r+'" aria-pressed="'+(fcSelected===r)+'">R'+r+'</button>').join('')+'</div>':'')+
+ event.players.map(p=>{
+ const g=p.rounds?.find(x=>x.round===round);
+ return '<article><strong>'+esc(p.id)+'</strong> '+(p.rank?' · 預賽第 '+esc(p.rank)+' 名':'')+
+ (round?'<p>Round '+round+'　'+(!g?'尚無本輪紀錄':g.kind==='bye'?'輪空':'桌號 <b>'+esc(g.table||'—')+'</b></p><div>對手　'+esc([g.name,g.opponent].filter(Boolean).join(' ')||'待確認')+'</div><p>')+'</p>':'')+'</article>';
+ }).join('');
+ if(box.dataset.view!==html){box.innerHTML=html;box.dataset.view=html;}
+}
+function fcDisplay(data){
+ const root=fc('familyCenter');root.hidden=false;familyNotifyCard().hidden=true;
+ fc('fcLegacy').hidden=false;
+ fc('fcHealth').textContent=data.healthy&&window.Notification?.permission==='granted'?'● 推播訂閱已連結':'推播需要修復，仍可查看配對';
+ if(fcTid!==data.event?.tid)fcSelected=0;
+ fcTid=data.event?.tid;fcView=data.event;
+ if(!fcView?.players?.length)delete fc('fcGames').dataset.view;
+ fcDraw();fc('fcTime').textContent='最後查詢 '+new Date().toLocaleTimeString('zh-TW')+' · 前景每 15 秒更新';
+}
+function fcPoll(){
+ if(!document.hidden&&!fcBusy&&localStorage.getItem(FAMILY_LINKED_STORAGE_KEY)==='1'&&!localStorage.getItem(FAMILY_INVITE_STORAGE_KEY))void familyRefreshDeviceStatus();
+}
+fc('familyCenter').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||fcBusy)return;
+ if(b.dataset.fc!==undefined){fcSelected=Number(b.dataset.fc);fcDraw();return;}
+ const msg=fc('fcMsg');fcBusy=true;b.disabled=true;msg.textContent='處理中…';
+ try{
+  if(b.id==='fcRepair'){
+   if(!familyPushSupported()||await Notification.requestPermission()!=='granted')throw Error('請先在瀏覽器及系統設定允許通知。');
+   await familyStatusRequest;
+   const old=await fcSubscription();
+   if(old&&(await fcCall('center-read')).sameSubscription)await old.unsubscribe();
+   await familyGetSubscription();
+   await fcCall('center-repair');msg.textContent='已修復，請按「測試通知」確認收訊。';return;
+  }
+  if(b.id==='fcRefresh')msg.textContent='';
+  else{
+   const test=await fcCall('center-test');
+   msg.textContent=test.sent?'推播服務已接受，請確認裝置是否收到。':'通知未送達（'+test.status+'），請修復通知。';
+  }
+ }catch(err){msg.textContent=err.message;}
+ finally{fcBusy=false;b.disabled=false;await familyRefreshDeviceStatus();}
+});
+setInterval(fcPoll,15000);
+window.addEventListener('online',fcPoll);
 
 document.addEventListener('DOMContentLoaded', initFamilyNotify);
