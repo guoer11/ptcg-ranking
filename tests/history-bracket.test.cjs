@@ -56,6 +56,8 @@ const context={
   window:{},document,fetch:fetchMock,console,
   pairingAuthorized:true,pairingAccessRole:'admin',pairingSession:{access_token:'mock-session'},
   Date,Set,Map,Object,Number,String,Array,
+  // The auth-ready event also starts the existing browser polling lifecycle.
+  setInterval:()=>1,clearInterval:()=>{},
 };
 vm.runInNewContext(frontend,context,{filename:'history-knockout.js'});
 eventCallbacks.DOMContentLoaded();
