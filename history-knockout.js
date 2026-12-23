@@ -112,6 +112,74 @@ function masterTitle(title){
   ];
   let bracketGames=TOP8_GAMES,bracketKeys=TOP8_GAMES.map(game=>game.key),masterMode=false,masterConfirmed=false,masterRevision=null;
   let bracketWinners={},bracketBase={},bracketConflict=null,bracketDirty=false,bracketStage='qf',bracketBusy=false;
+  // A shared presentation preference, not a second bracket or data store.
+  const VIEW_KEY='ptcg:bracket-view';
+  const desktop=window.matchMedia?.('(min-width: 901px)');
+  function readBracketView(){
+    try{return window.localStorage?.getItem(VIEW_KEY)==='detail'?'detail':'overview';}
+    catch(_){return 'overview';}
+  }
+  let bracketView=readBracketView(),temporaryDetail=false;
+  const overviewActive=()=>desktop?.matches===true&&bracketView==='overview'&&!temporaryDetail;
+  function changeBracketView(view){
+    if(!['overview','detail'].includes(view))return;
+    bracketView=view;temporaryDetail=false;
+    try{window.localStorage?.setItem(VIEW_KEY,view);}catch(_){}
+    drawBracket();
+  }
+  const fullscreenPanel=()=>$('historyKnockoutPanel');
+  function isBracketFullscreen(){return !!fullscreenPanel()&&document.fullscreenElement===fullscreenPanel();}
+  function closeBracketFullscreen(){
+    if(isBracketFullscreen()&&typeof document.exitFullscreen==='function')
+      Promise.resolve(document.exitFullscreen()).catch(()=>{});
+  }
+  async function toggleBracketFullscreen(){
+    const panel=fullscreenPanel();
+    try{
+      if(isBracketFullscreen())await document.exitFullscreen();
+      else if(panel&&typeof panel.requestFullscreen==='function'){
+        panel.open=true;await panel.requestFullscreen();
+      }
+    }catch(_){bracketStatus('瀏覽器未允許全螢幕；仍可使用一般全覽模式。',true);}
+  }
+  function bracketViewControls(){
+    if(desktop?.matches!==true)return '';
+    const overview=overviewActive();
+    const fullscreen=typeof fullscreenPanel()?.requestFullscreen==='function'&&document.fullscreenEnabled!==false;
+    return '<div class="history-bracket-view-tools" role="group" aria-label="對戰樹顯示模式">'+
+      '<button type="button" data-bracket-view="overview" aria-pressed="'+overview+'">全覽模式</button>'+
+      '<button type="button" data-bracket-view="detail" aria-pressed="'+!overview+'">詳細模式</button>'+
+      (fullscreen?'<button type="button" data-bracket-fullscreen="1">'+(isBracketFullscreen()?'離開全螢幕':'全螢幕')+'</button>':'')+'</div>';
+  }
+  function overviewOption(game,slot){
+    const player=slot.id?bracketPlayer(slot.id):null;
+    const winner=!!player&&bracketWinners[game.key]===slot.id;
+    const loser=!!player&&!!bracketWinners[game.key]&&!winner;
+    const result=winner?(game.key==='final'?'冠軍':'晉級'):loser?'淘汰':'';
+    const cls='history-overview-player'+(winner?' is-winner':loser?' is-eliminated':'')+(!player?' is-unavailable':'');
+    const name=player?player.name:'待確認';
+    const label=player?'第'+player.rank+'名':slot.hint;
+    const contents='<span class="history-overview-seed">'+escape(label)+'</span><strong class="history-overview-name">'+escape(name)+'</strong>'+
+      (result?'<span class="history-overview-result">'+result+'</span>':'');
+    if(!player)return '<div class="'+cls+'">'+contents+'</div>';
+    return '<button type="button" class="'+cls+'" data-bracket-inspect="'+game.key+'" title="'+escape(label+' · '+name+' · 查看詳細資料')+
+      '" aria-label="'+escape(label+' '+name+(result?' '+result:'')+'，查看詳細資料')+'">'+contents+'</button>';
+  }
+  function overviewTree(stages){
+    return '<div class="history-overview" data-overview-size="'+(masterMode?16:8)+'">'+stages.map(stage=>
+      '<section class="history-overview-stage" data-overview-stage="'+stage[0]+'"><h4>'+stage[1]+'</h4><div class="history-overview-matches">'+
+      bracketGames.filter(g=>g.stage===stage[0]).map(game=>
+        '<div class="history-overview-slot"><div class="history-overview-match" aria-label="'+escape(game.label)+'">'+
+        bracketSlots(game).map(slot=>overviewOption(game,slot)).join('')+'</div></div>'
+      ).join('')+'</div></section>'
+    ).join('')+'</div>';
+  }
+  function inspectBracketGame(key){
+    const game=bracketGames.find(g=>g.key===key);
+    if(!game||!current)return;
+    temporaryDetail=true;bracketStage=game.stage;drawBracket();
+    $('historyKnockoutBracket')?.querySelector?.('[data-bracket-game="'+game.key+'"]')?.scrollIntoView?.({block:'nearest'});
+  }
   const isLive=()=>typeof location!=='undefined'&&location.pathname.endsWith('pairing.html');
   const isAdmin=()=>typeof pairingAccessRole!=='undefined'&&pairingAccessRole==='admin';
   const canEdit=()=>pairingAuthorized&&(isLive()||isAdmin())&&!window.PTCGWorkspace?.isSimulation?.()&&(!masterMode||masterConfirmed);
@@ -157,7 +225,7 @@ function masterTitle(title){
   }
   function bracketMatch(game){
     const slots=bracketSlots(game),selected=bracketWinners[game.key]||'';
-    return '<div class="history-bracket-match"><div class="history-bracket-match-title"><span>'+
+    return '<div class="history-bracket-match" data-bracket-game="'+game.key+'"><div class="history-bracket-match-title"><span>'+
       escape(game.label)+'</span><span>'+(selected?'勝者已確認':'尚未確認')+'</span></div>'+
       slots.map(slot=>bracketOption(game,slot)).join('')+'</div>';
   }
@@ -171,12 +239,14 @@ function masterTitle(title){
     const stages=masterMode?[['r16','十六強'],['qf','八強'],['sf','四強'],['final','決賽']]:[['qf','八強'],['sf','四強'],['final','決賽']];
     const count=bracketCount(),winner=bracketPlayer(bracketWinners.final||'');
     root.dataset.cut=masterMode?'16':'8';
+    const overview=overviewActive();
+    root.dataset.view=overview?'overview':'detail';
     root.innerHTML=
       '<div class="history-bracket-head"><strong class="history-bracket-progress">'+escape(current.event.title||'')+' · TOP'+(masterMode?16:8)+' · 已確認 '+count+' / '+bracketKeys.length+' 場</strong>'+
-      '<span class="history-bracket-notice">'+(canEdit()?'姓名與 PTCG ID 可直接選取複製；按「選為勝者」確認戰況，再按一次取消。變更上一輪會清除不符合的後續結果。':'歷史複賽戰況（唯讀）；未登記的場次不推測勝負。')+'</span></div>'+
+      bracketViewControls()+'</div><p class="history-bracket-notice">'+(overview?'全覽模式只呈現姓名、預賽名次及晉級狀態。點選選手可查看完整牌組與戰況，或切換詳細模式登記勝負。':canEdit()?'姓名與 PTCG ID 可直接選取複製；按「選為勝者」確認戰況，再按一次取消。變更上一輪會清除不符合的後續結果。':'歷史複賽戰況（唯讀）；未登記的場次不推測勝負。')+'</p>'+
       (masterMode?'<p class="history-bracket-notice">TOP16 採預賽名次建議籤位，須比對當場官方實際複賽對戰。僅供歷史紀錄，不影響 LP 試算。</p>'+
         (isAdmin()&&!masterConfirmed?'<button type="button" class="secondary-btn" data-master-confirm="1">確認本場為 TOP16 且籤位相符</button>':(!masterConfirmed?'<p class="history-bracket-notice">籤位尚待管理者確認。</p>':'')):'')+
-      '<div class="history-bracket-tabs" aria-label="切換複賽輪次">'+stages.map(stage=>
+      (overview?overviewTree(stages):'<div class="history-bracket-tabs" aria-label="切換複賽輪次">'+stages.map(stage=>
         '<button type="button" class="history-bracket-tab'+(bracketStage===stage[0]?' active':'')+
         '" data-bracket-stage="'+stage[0]+'" aria-pressed="'+String(bracketStage===stage[0])+'">'+stage[1]+'</button>'
       ).join('')+'</div>'+
@@ -185,7 +255,7 @@ function masterTitle(title){
         '<h4>'+stage[1]+'</h4><div class="history-bracket-matches">'+
         bracketGames.filter(game=>game.stage===stage[0]).map(bracketMatch).join('')+
         '</div></section>'
-      ).join('')+'</div>'+
+      ).join('')+'</div>')+
       (winner?'<div class="history-bracket-champion">🏆 冠軍：'+escape(winner.name)+'（預賽第'+winner.rank+'名）</div>':'');
     window.PTCGOfficialDecks?.renderHistoryLinks?.(root,String(current.event.tid),String(current.event.title||''));
     const legacy=$('historyKnockoutLegacy');
@@ -267,6 +337,7 @@ function masterTitle(title){
     if(same&&(bracketBusy||bracketDirty))return;
     const priorStage=bracketStage;
     const first=!same;
+    if(first)temporaryDetail=false;
     ++generation;current=archive;eventId='';masterMode=true;bracketGames=MASTER_GAMES;bracketKeys=bracketGames.map(g=>g.key);
     const saved=archive.knockout?.podium?.master_bracket;
     const currentSeeds=getTop(archive).map(p=>[p.rank,String(p.id).toLowerCase()]);
@@ -312,6 +383,7 @@ function masterTitle(title){
       return;
     }
     const request=++generation;
+    temporaryDetail=false;
     current=archive;eventId='';if(!isLive())panel.hidden=true;panel.dataset.ready='0';
     try{
       const [sources,oldKnockout,tournaments]=isLive()?[{sources:[]},{events:{}},{events:[]}]:await Promise.all([
@@ -390,7 +462,7 @@ function masterTitle(title){
   });
   document.addEventListener('pairing:auth-ready',e=>{
     if(e.detail?.allowed&&!isAdmin()&&(!isLive()||masterMode&&current?.knockout?.podium?.master_bracket?.confirmed!==true)){bracketDirty=false;if(current){bracketWinners={...bracketBase};if(masterMode)masterConfirmed=current.knockout?.podium?.master_bracket?.confirmed===true;drawBracket();}}
-    if(!e.detail?.allowed){if(isLive())showLiveEmpty('目前尚無複賽資料');else{generation++;current=null;eventId='';
+    if(!e.detail?.allowed){closeBracketFullscreen();if(isLive())showLiveEmpty('目前尚無複賽資料');else{generation++;current=null;eventId='';
       const el=$('historyKnockoutPanel');if(el)el.hidden=true;}}
   });
   // Both pages refresh the same narrow endpoint. Realtime is backed by a 5s
@@ -406,11 +478,11 @@ function masterTitle(title){
     const panel=$('historyKnockoutPanel'),root=$('historyKnockoutBracket'),actions=$('historyBracketActions');
     if(!panel||!root)return;
     const changed=!!current||panel.dataset.ready==='1'||panel.dataset.empty!==message;
-    if(changed){generation++;current=null;eventId='';bracketWinners={};bracketBase={};bracketConflict=null;bracketDirty=false;masterMode=false;masterConfirmed=false;masterRevision=null;bracketGames=TOP8_GAMES;bracketKeys=TOP8_GAMES.map(g=>g.key);panel.dataset.ready='0';panel.dataset.empty=message;panel.open=window.PTCGWorkspace?.isTab?.('top8')===true;root.textContent=message;}
+    if(changed){closeBracketFullscreen();temporaryDetail=false;generation++;current=null;eventId='';bracketWinners={};bracketBase={};bracketConflict=null;bracketDirty=false;masterMode=false;masterConfirmed=false;masterRevision=null;bracketGames=TOP8_GAMES;bracketKeys=TOP8_GAMES.map(g=>g.key);panel.dataset.ready='0';panel.dataset.empty=message;panel.open=window.PTCGWorkspace?.isTab?.('top8')===true;root.textContent=message;}
     panel.hidden=false;if(actions)actions.hidden=true;
   }
   window.PTCGTop8HasUnsaved=()=>bracketDirty||bracketBusy;
-  document.addEventListener('workspace:archive-empty',()=>{if(!isLive()){generation++;current=null;eventId='';bracketWinners={};bracketBase={};bracketDirty=false;const p=$('historyKnockoutPanel');if(p){p.hidden=true;p.dataset.ready='0';}}});
+  document.addEventListener('workspace:archive-empty',()=>{if(!isLive()){closeBracketFullscreen();temporaryDetail=false;generation++;current=null;eventId='';bracketWinners={};bracketBase={};bracketDirty=false;const p=$('historyKnockoutPanel');if(p){p.hidden=true;p.dataset.ready='0';}}});
   async function refreshLive(){
     if(!pairingAuthorized||!pairingSession?.access_token)return;
     // Both views reuse the existing refresh lifecycle; no additional timer.
@@ -453,6 +525,8 @@ function masterTitle(title){
   document.addEventListener('pairing:current-event-ended',()=>showLiveEmpty('目前尚無複賽資料'));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshLive();});
   document.addEventListener('official-deck:changed',()=>{const root=$('historyKnockoutBracket');if(root&&current)void window.PTCGOfficialDecks?.renderHistoryLinks?.(root,String(current.event.tid),String(current.event.title||''));});
+  desktop?.addEventListener?.('change',()=>{if(current&&$('historyKnockoutPanel')?.dataset.ready==='1')drawBracket();});
+  document.addEventListener('fullscreenchange',()=>{if(current&&$('historyKnockoutPanel')?.dataset.ready==='1')drawBracket();});
   document.addEventListener('DOMContentLoaded',()=>{
     if(isLive()){
       showLiveEmpty('目前尚無複賽資料');
@@ -464,6 +538,9 @@ function masterTitle(title){
     $('historyKnockoutBracket')?.addEventListener('click',event=>{
       const button=event.target.closest('button');
       if(!button)return;
+      if(button.dataset.bracketView){changeBracketView(button.dataset.bracketView);return;}
+      if(button.dataset.bracketFullscreen){void toggleBracketFullscreen();return;}
+      if(button.dataset.bracketInspect){inspectBracketGame(button.dataset.bracketInspect);return;}
       if(button.dataset.masterConfirm&&masterMode&&isAdmin()&&pairingAuthorized&&!bracketBusy){
         masterConfirmed=true;bracketDirty=true;drawBracket();return;
       }
