@@ -200,12 +200,25 @@ function todayTaipei() {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
+// Only explicit auxiliary activity labels; a normal Day 2 tournament is not excluded.
+function auxiliaryEventKind(event) {
+  if (!['Premier','Master'].includes(event?.league)) return '';
+  const title=String(event.title||'').trim();
+  if (/^Day\s*2\s+Check[-\s]?in\s*[:：]/i.test(title)) return 'checkin';
+  if (/^Waiting\s+List\s+Entry\s*[:：]/i.test(title)) return 'waitlist';
+  return '';
+}
+function auxiliaryEndedStatus(event) {
+  const kind=auxiliaryEventKind(event),date=String(event?.date||'').slice(0,10);
+  if (!kind||eventHasResults(event)||event.results_status==='withdrawn'||event.replaced_by_event_id||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>=todayTaipei()) return '';
+  return kind+'-ended';
+}
 function eventStatus(event) {
   if (event.results_status === 'withdrawn') return 'withdrawn';
   if (event.replaced_by_event_id) return 'superseded';
   if (Array.isArray(event.results) && event.results.length) return 'results';
   const date = String(event.date || '').slice(0, 10);
-  if (date && date < todayTaipei()) return 'waiting';
+  if (date && date < todayTaipei()) return auxiliaryEndedStatus(event) || 'waiting';
   if (event?.official_status === 'removed') return 'removed';
   if (event?.official_status === 'unavailable') return 'unavailable';
   return 'upcoming';
@@ -217,6 +230,8 @@ function eventStatusLabel(status) {
   if (status === 'removed') return '官方已下架';
   if (status === 'unavailable') return '官方頁面暫時無法確認';
   if (status === 'results') return '已有官方成績';
+  if (status === 'checkin-ended') return '報到已結束';
+  if (status === 'waitlist-ended') return '候補已結束';
   if (status === 'waiting') return '等待官方成績';
   return '未舉行';
 }
@@ -318,7 +333,7 @@ function filteredTournaments() {
   const today = todayTaipei();
   return (tournamentData.events || [])
     .filter(event => tournamentLeague === 'all' || event.league === tournamentLeague)
-    .filter(event => tournamentStatus === 'all' || eventStatus(event) === tournamentStatus)
+    .filter(event => tournamentStatus === 'all' || eventStatus(event) === tournamentStatus || (tournamentStatus === 'auxiliary-ended' && Boolean(auxiliaryEndedStatus(event))))
     .filter(event => tournamentSeason === 'all' || String(event.season || tournamentData.season || '') === tournamentSeason)
     .filter(event => tournamentRegion === 'all' || event.region === tournamentRegion)
     .filter(event => !key || eventSearchTerms(event).some(value => value.includes(key)))
@@ -386,6 +401,8 @@ function renderTournamentList() {
 
     const date = formatEventDate(event.date, event.time || '');
     const status = eventStatus(event);
+    const auxiliaryEnded = status === 'checkin-ended' || status === 'waitlist-ended';
+    const auxiliaryUrl = auxiliaryEnded && /^https:\/\/asia\.pokemon-card\.com\/tw\/event-search\/\d+\/?$/.test(String(event.url||'')) ? event.url : '';
     const display = window.ptcgOfficialVenue?.(event);
     const venue = String(display?.name || event.venue || '').trim();
     const address = String(display?.address || event.address || '').trim();
@@ -393,7 +410,7 @@ function renderTournamentList() {
     const hasResults = eventHasResults(event);
     const officialStateClass = event.official_status === 'removed' ? ' tournament-card-official-removed' : (event.official_status === 'unavailable' ? ' tournament-card-official-unavailable' : '');
     return `${divider}
-      <article class="tournament-card${officialStateClass}">
+      <article class="tournament-card${officialStateClass}${auxiliaryEnded?' tournament-card-auxiliary-ended':''}">
         <div class="tournament-card-top">
           <div class="tournament-card-badges">
             <span class="league-badge ${tournamentEsc(event.league || '')}">${tournamentEsc(TOURNAMENT_LEAGUE_LABELS[event.league] || event.league || '聯盟賽')}</span>
@@ -415,6 +432,7 @@ function renderTournamentList() {
           ${venue ? `<span title="${tournamentEsc(venue)}"><i class="tournament-info-icon" aria-hidden="true">⌂</i><span>${tournamentEsc(venue)}</span></span>` : ''}
           ${address && address !== venue ? `<a class="tournament-address-link" href="${tournamentEsc(mapUrl)}" target="_blank" rel="noopener noreferrer" title="在 Google 地圖開啟：${tournamentEsc(address)}" aria-label="在 Google 地圖開啟 ${tournamentEsc(address)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Zm0-9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg><span>${tournamentEsc(address)}</span></a>` : ''}
           ${event.capacity ? `<span><i class="tournament-info-icon" aria-hidden="true">♟</i><span>${tournamentEsc(event.capacity)} 人</span></span>` : ''}
+          ${auxiliaryUrl ? `<a class="tournament-auxiliary-link" href="${tournamentEsc(auxiliaryUrl)}" target="_blank" rel="noopener noreferrer">官方活動頁 ↗</a>` : ''}
           ${event.group && event.group !== 'Open' ? `<span class="tournament-group-label">${tournamentEsc(eventGroupLabel(event.group))}</span>` : ''}
         </div>
       </article>`;
@@ -428,6 +446,8 @@ function renderTournamentList() {
 function renderTournamentResults(event) {
   const results = Array.isArray(event.results) ? event.results : [];
   if (!results.length) {
+    const auxiliary=auxiliaryEndedStatus(event);
+    if(auxiliary)return '<div class="empty-state compact-empty"><strong>'+eventStatusLabel(auxiliary)+'</strong><span>此為附屬活動，正式成績請查看同組別正式賽事。</span></div>';
     return '<div class="empty-state compact-empty"><strong>等待官方成績</strong><span>官方公布活動結果後，自動更新排程會嘗試收錄成績。</span></div>';
   }
   const showDeck=Boolean(tournamentDeckUser)&&['admin','guest'].includes(tournamentDeckRole);

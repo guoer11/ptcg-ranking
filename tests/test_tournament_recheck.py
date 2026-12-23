@@ -48,3 +48,19 @@ class RecheckTests(unittest.TestCase):
                 ranking["groups"]["Master"][0]["name"]="Restored"
                 path.write_text(json.dumps(ranking),encoding="utf-8")
                 self.assertEqual(priority_event_ids({"season":SEASON,"events":events}),{"1","2"})
+
+    def test_closed_auxiliary_weekly_not_waiting_for_results(self):
+        for league in ("Premier", "Master"):
+            for title in ("Day2 Check-in: 2026-27 league", "Day 2 Check in：league", "Waiting List Entry：league"):
+                event = self.event(40, league=league, title=title, results=[])
+                self.assertFalse(needs_detail(event,self.now,self.last(6)))
+                self.assertTrue(needs_detail(event,self.now,self.last(7)))
+                self.assertTrue(needs_detail(event,self.now,None))
+                self.assertTrue(needs_detail(event,self.now,self.last(),True))
+                self.assertTrue(needs_detail(dict(event,official_status="unavailable"),self.now,self.last()))
+                self.assertTrue(needs_detail(dict(event,date=self.now.date().isoformat()),self.now,self.last()))
+                self.assertTrue(needs_detail(dict(event,league="Ultra"),self.now,self.last()))
+        for title in ("2026-27 Taiwan Premier Ball League", "Day2 Final: 2026-27 league"):
+            self.assertTrue(needs_detail(self.event(40,league="Premier",title=title,results=[]),self.now,self.last()))
+        published=self.event(40,league="Premier",title="Day2 Check-in: league")
+        self.assertTrue(needs_detail(published,self.now,self.last(1)))

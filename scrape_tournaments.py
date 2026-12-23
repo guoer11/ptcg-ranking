@@ -399,9 +399,33 @@ def listing_output(available, complete=False):
             out.write("listing_complete=" + ("true" if complete else "false") + "\n")
 
 
+def auxiliary_event_kind(event: dict | None) -> str:
+    """Only explicit check-in/waitlist entries, never an ordinary Day 2 event."""
+    if not event or event.get("league") not in ("Premier", "Master"):
+        return ""
+    title = str(event.get("title") or "").strip()
+    if re.match(r"^Day\s*2\s+Check[-\s]?in\s*[:：]", title, re.I):
+        return "checkin"
+    if re.match(r"^Waiting\s+List\s+Entry\s*[:：]", title, re.I):
+        return "waitlist"
+    return ""
+
+
+def ended_auxiliary_event(event: dict | None, today) -> bool:
+    if not auxiliary_event_kind(event) or event.get("results"):
+        return False
+    if event.get("results_status") == "withdrawn" or event.get("replaced_by_event_id"):
+        return False
+    try:
+        return datetime.strptime(str(event.get("date") or ""), "%Y-%m-%d").date() < today
+    except (ValueError, TypeError):
+        return False
+
+
 def needs_detail(old: dict | None, now: datetime, last_success: str | None,
                  priority: bool = False, listed_now: bool = True) -> bool:
-    if (not old or priority or not old.get("results")
+    auxiliary_ended = ended_auxiliary_event(old, now.date())
+    if (not old or priority or (not old.get("results") and not auxiliary_ended)
             or old.get("results_status") not in (None, "", "published")
             or old.get("official_status") not in (None, "", "active")
             or old.get("official_missing_since") or old.get("results_missing_since")):
@@ -414,6 +438,10 @@ def needs_detail(old: dict | None, now: datetime, last_success: str | None,
         last_date = last.astimezone(TAIPEI).date()
     except (KeyError, TypeError, ValueError):
         return True
+    # Closed registration/check-in entries need only periodic metadata checks.
+    # Keep normal priority, anomalous and failed-check handling above unchanged.
+    if auxiliary_ended:
+        return (now.date() - last_date).days >= 7
     if age <= 7:
         return True
     # A disappearing old listing is normal; never discard history based on it.

@@ -1,7 +1,7 @@
 name: Taiwan archive registration offline review (no deployment)
 on:
   push:
-    branches: ["feature/tw-archive-only-v3.13.0", "feature/tw-master-topcut-v3.14.0", "feature/tw-bracket-overview-v3.14.1", "feature/tw-desktop-wide-v3.14.2"]
+    branches: ["feature/tw-archive-only-v3.13.0", "feature/tw-master-topcut-v3.14.0", "feature/tw-bracket-overview-v3.14.1", "feature/tw-desktop-wide-v3.14.2", "feature/tw-auxiliary-events-v3.14.3"]
 permissions:
   contents: read
 concurrency:
@@ -53,6 +53,8 @@ jobs:
           node --experimental-strip-types tests/master-topcut.test.cjs
           node --experimental-strip-types tests/master-live-topcut.test.cjs
           node tests/tournament-weekday.test.cjs
+          node --check tournaments.js
+          node tests/tournament-auxiliary.test.cjs
           node tests/pairing-collapse.test.cjs
           node tests/multi-player-watch.test.cjs
           node tests/multi-player-badges.test.cjs
@@ -299,9 +301,9 @@ jobs:
           cmp archive-manual-registration.js _site/archive-manual-registration.js
           cmp pairing-match-archive.js _site/pairing-match-archive-3.13.0-r1.js
           cmp pairing-match-archive.css _site/pairing-match-archive-3.13.0-r1.css
-          grep -q 'site-version.js?v=3.14.2' _site/history.html
+          grep -q 'site-version.js?v=3.14.3' _site/history.html
           cmp desktop-wide.css _site/desktop-wide.css
-          grep -q 'archive-manual-registration.js?v=3.14.2-r2' _site/history.html
+          grep -q 'archive-manual-registration.js?v=3.14.3-r2' _site/history.html
           grep -q 'pairing-match-archive-3.13.0-r2.js' _site/history.html
       - name: Test-only completion
         run: echo "No official login, scraping jobs, notifications, Supabase deployment or Pages upload invoked."

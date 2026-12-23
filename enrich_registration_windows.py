@@ -18,7 +18,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from scrape_tournaments import DATA_FILE, REQUEST_DELAY, TAIPEI, clean, make_session, value_after_label
+from scrape_tournaments import DATA_FILE, REQUEST_DELAY, TAIPEI, clean, make_session, value_after_label, ended_auxiliary_event
 
 REGISTRATION_FILE = Path("data/tournament_registration.json")
 
@@ -122,6 +122,11 @@ def main() -> int:
         if old and event_date and event_date < today:
             enriched[event_id] = old
             parsed_count += 1
+            continue
+
+        # No new registration window is needed for a past auxiliary event.
+        # Existing windows are preserved by the preceding branch.
+        if ended_auxiliary_event(event, datetime.fromisoformat(today).date()):
             continue
 
         try:

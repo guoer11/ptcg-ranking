@@ -75,6 +75,8 @@ jobs:
           node --experimental-strip-types tests/master-topcut.test.cjs
           node --experimental-strip-types tests/master-live-topcut.test.cjs
           node tests/tournament-weekday.test.cjs
+          node --check tournaments.js
+          node tests/tournament-auxiliary.test.cjs
           node tests/pairing-collapse.test.cjs
           node tests/multi-player-watch.test.cjs
           node tests/multi-player-badges.test.cjs
