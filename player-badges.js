@@ -487,8 +487,9 @@
 
   function decorateFamily() {
     const summary = document.getElementById('familyMatchSummary');
-    if (!summary || summary.hidden) return;
-    const hosts=summary.querySelectorAll('[data-family-badge-id]');
+    if (!summary) return;
+    const hosts=[...(summary.hidden?[]:summary.querySelectorAll('[data-family-badge-id]')),...(document.getElementById('fcGames')?.querySelectorAll?.('[data-family-badge-id]')||[])];
+    if(summary.hidden&&!hosts.length)return;
     if(hosts.length){
       for(const host of hosts){
         const id=normalizeId(host.dataset.familyBadgeId);

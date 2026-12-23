@@ -37,6 +37,17 @@
 .fc-actions button{flex:1}
 #fcReceipt{background:#fff;padding:12px;border-left:4px solid #3274b7;border-radius:8px;white-space:pre-line;font-size:15px}
 #fcMsg:empty{display:none}
+
+#fcGames article{background:#f7faff;border:1px solid #d6e1ef}
+.fc-head,.fc-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.fc-head>b{color:#19569e;background:#e9f2ff;border-radius:18px;padding:6px 10px;align-self:start}
+.fc-rank{background:#def6ec;color:#006143;font-weight:800;padding:12px;border-radius:10px}
+.fc-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+.fc-grid>div,.fc-deck{background:white;padding:12px;border-radius:12px}
+.fc-grid>div>span{display:block;color:#58697e;font-size:14px}
+.fc-deck{background:#edf5ff;color:#224e84;margin-bottom:10px}
+.fc-deck img{width:100%;height:auto}
+@media(max-width:600px){#familyCenter,#fcGames article,.fc-grid>div{padding:9px}.fc-grid{gap:6px}.fc-grid strong{font-size:15px}}
 </style>
 </head>
 <body class="family-notify-page">
@@ -137,8 +148,8 @@
     <div class="wrap">非官方網站。本頁僅協助接收公開賽事配對通知，Pokémon 相關商標屬原權利人所有。</div>
   </footer>
 
-  <script src="family-notify-2.5.0.js?v=3.15.0-replay" defer></script>
-  <script src="player-badges-family-2.5.0.js" defer></script>
+  <script src="family-notify-2.5.0.js?v=3.15.0-round4" defer></script>
+  <script src="player-badges-family-2.5.0.js?v=3.15.0-round4" defer></script>
   <script>
     (() => {
       function fixFamilyBadgeLegend() {
@@ -156,7 +167,7 @@
       }, { once: true });
     })();
   </script>
-  <script src="family-attention-bridge-2.5.0.js" defer></script>
+  <script src="family-attention-bridge-2.5.0.js?v=3.15.0-round4" defer></script>
   <script src="family-round-query-2.5.0.js?v=3.15.0" defer></script>
   <script src="wcs-2027-family-2.5.0.js" defer></script>
 </body>

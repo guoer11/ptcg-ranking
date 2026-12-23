@@ -454,19 +454,27 @@ function fcDraw(){
  if(!event?.players?.length){box.textContent='等待管理者開始追蹤指定玩家，配對公布後會自動更新。';return;}
  const rounds=[...new Set(event.players.flatMap(p=>(p.rounds||[]).map(x=>x.round)))].sort((a,b)=>b-a);
  if(!rounds.includes(fcSelected))fcSelected=0;
- const latest=rounds[0],round=fcSelected||latest;
- const html='<b>'+esc(event.title||'賽事 '+event.tid)+'</b><p>'+(event.replay?'測試回放 · 歷史配對，每 30 秒開放下一輪':event.active?'追蹤中':'最近一次追蹤已停止')+(latest?' · 最新 Round '+latest:' · 等待配對')+'</p>'+
- (latest?'<div class="fc-tabs"><button data-fc="0" aria-pressed="'+!fcSelected+'">跟隨最新</button>'+rounds.map(r=>'<button data-fc="'+r+'" aria-pressed="'+(fcSelected===r)+'">R'+r+'</button>').join('')+'</div>':'')+
+ const latest=rounds[0],round=fcSelected||event.requested||latest;
+ const html='<b>'+esc(event.title||'賽事 '+event.tid)+'</b><p>'+(event.requested?'指定測試 · Round '+event.requested:event.active?'追蹤中':'最近一次追蹤已停止')+(event.requested?'':latest?' · 最新 Round '+latest:' · 等待配對')+'</p>'+
+ (latest?'<div class="fc-tabs"><button data-fc="0" aria-pressed="'+!fcSelected+'">'+(event.requested?'回指定輪次':'跟隨最新')+'</button>'+rounds.map(r=>'<button data-fc="'+r+'" aria-pressed="'+(fcSelected===r)+'">R'+r+'</button>').join('')+'</div>':'')+
  event.players.map(p=>{
  const g=p.rounds?.find(x=>x.round===round);
- return '<article><strong>'+esc(p.id)+'</strong> '+(p.rank?' · 預賽第 '+esc(p.rank)+' 名':'')+
- (round?'<p>Round '+round+'　'+(!g?'尚無本輪紀錄':g.kind==='bye'?'輪空':'桌號 <b>'+esc(g.table||'—')+'</b></p><div>對手　'+esc([g.name,g.opponent].filter(Boolean).join(' ')||'待確認')+'</div><p>')+'</p>':'')+'</article>';
+ const display=(name,id)=>esc(name&&name!==id?name+' ('+id+')':id||'—');
+ const cell=(label,value,id='')=>'<div'+familyBadgeAttr(id)+'><span>'+label+'</span><strong>'+value+'</strong></div>';
+ const h=g?.history;
+ const pic=h&&/^[a-zA-Z0-9-]{6,48}$/.test(h.code)?'https://asia.pokemon-card.com/tw/deck-img/'+h.code+'.png':'';
+ const official=event.tid&&round?'<a href="https://tcg.sfc-jpn.jp/tourround.asp?tid='+encodeURIComponent(event.tid)+'&amp;kno='+round+'&amp;znt=0" target="_blank" rel="noopener">開啟官方配對</a>':'';
+ return '<article><div class="fc-head"><div'+familyBadgeAttr(p.id)+'><strong>'+display(p.name||g?.playerName,p.id)+'</strong></div><b>Round '+(round||'—')+'</b></div>'+
+ (p.rank?'<p class="fc-rank">預賽第 '+esc(p.rank)+' 名</p>':'')+
+ (!g?'<p>尚未收錄這位玩家的指定輪次配對。</p>':'<div class="fc-grid">'+cell('桌號',esc(g.table||'—'))+cell('TtlScore',esc(g.score??'—'))+cell('對手',g.kind==='bye'?'輪空':display(g.name,g.opponent),g.opponent)+cell('已記錄牌組',esc(g.deck||'尚未記錄'))+'</div>'+
+ '<section class="fc-deck"><b>歷史官方牌組</b><div>'+ (h?esc([h.name,h.date,h.title].filter(Boolean).join(' · ')):'尚無歷史牌組紀錄')+'</div>'+(pic?'<a href="'+pic+'" target="_blank" rel="noopener"><img loading="lazy" src="'+pic+'" alt="查看歷史官方牌組"></a>':'')+'</section>')+official+'</article>';
  }).join('');
- if(box.dataset.view!==html){box.innerHTML=html;box.dataset.view=html;}
+ if(box.dataset.view!==html){box.innerHTML=html;box.dataset.view=html;window.PTCGPlayerBadges?.refresh?.();}
 }
 function fcDisplay(data){
  const root=fc('familyCenter');root.hidden=false;familyNotifyCard().hidden=true;
  fc('fcLegacy').hidden=false;
+ if(!data.event?.players?.length&& !fc('familyMatchSummary').hidden)fc('fcLegacy').open=true;
  fc('fcHealth').textContent=data.healthy&&window.Notification?.permission==='granted'?'● 推播訂閱已連結':'推播需要修復，仍可查看配對';
  const receipt=fc('fcReceipt'),fmt=v=>new Date(v).toLocaleString('zh-TW');
  receipt.hidden=!data.testAt;
@@ -474,10 +482,10 @@ function fcDisplay(data){
   const after=Date.parse(data.receivedAt)>=Date.parse(data.testAt);
   receipt.textContent='最近測試　'+fmt(data.testAt)+' · '+(data.testResult||'處理中')+'\n'+
    (after?'裝置最近回報顯示通知　'+fmt(data.receivedAt):'測試後尚無裝置顯示回報。若一直沒收到，請按「修復通知」再測試。')+
-   (data.event?.replay?'\n回放由伺服器同步，不代表系統通知已送達。':data.event?.active?'\n正式追蹤中，保留目前配對。':Date.now()-Date.parse(data.testAt)<600000?'\n目前沒有可回放的配對。':'');
+   (data.event?.requested?'\n指定輪次由伺服器同步，請另行確認裝置通知。':data.event?.active?'\n正式追蹤中，保留目前配對。':'');
  }
  if(data.testAt&&fc('fcMsg').textContent.startsWith('推播服務已接受'))fc('fcMsg').textContent='';
- const view=data.event,tid=view?.replay?'test-'+data.testAt:view?.tid;
+ const view=data.event,tid=view?.requested?'test-'+data.testAt:view?.tid;
  if(fcTid!==tid)fcSelected=0;
  fcTid=tid;fcView=view;
  if(!view?.players?.length)delete fc('fcGames').dataset.view;

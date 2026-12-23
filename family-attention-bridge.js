@@ -73,7 +73,7 @@
 
   let markGeneration=0, lastHostKey='', marksTimer=0;
   function familyHostIds(){
-    return [...new Set([...document.querySelectorAll('#familyMatchSummary:not([hidden]) [data-family-badge-id]')].map(host=>String(host.dataset.familyBadgeId||'').toLowerCase()).filter(id=>/^tw\d{1,16}$/.test(id)))].sort();
+    return [...new Set([...document.querySelectorAll('#familyMatchSummary:not([hidden]) [data-family-badge-id], #fcGames [data-family-badge-id]')].map(host=>String(host.dataset.familyBadgeId||'').toLowerCase()).filter(id=>/^tw\d{1,16}$/.test(id)))].sort();
   }
   async function refreshFamilyAttention(){
     const generation=++markGeneration;
@@ -95,7 +95,7 @@
     }catch(error){clear();console.warn('家庭注意標記讀取失敗',error);}
   }
   function watchFamilyBadgeHosts(){
-    const root=document.getElementById('familyMatchSummary');if(!root)return;
+    const root=document.getElementById('familyMatchSummary')?.parentElement?.parentElement||document.getElementById('familyMatchSummary');if(!root)return;
     new MutationObserver(()=>{
       const key=familyHostIds().join(',');
       if(key===lastHostKey)return;

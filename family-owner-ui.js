@@ -403,7 +403,17 @@ async function initFamilyDeviceTest(){
   button.onclick=async()=>{
     if(!select.value)return;
     button.disabled=true;msg.textContent='正在發送測試推播…';
-    try{const data=await call('test-device',{device_id:select.value});msg.textContent=data.results.map(r=>r.device_label+'：'+(r.sent?'推播服務已接受。家庭配對中心將回放最近一場已收錄的配對，正式追蹤優先。':'發送失敗'+(r.status?' ('+r.status+')':''))).join('；');}
+    try{
+      const raw=document.getElementById('pairingSourceUrl')?.value?.trim();
+      const target={};
+      if(raw){
+        const u=new URL(raw);
+        target.tid=u.searchParams.get('tid');
+        target.round=Number(document.getElementById('pairingRound')?.value);
+        if(!/^\d+$/.test(target.tid||'')||!Number.isInteger(target.round)||target.round<1)throw Error('請確認賽事網址與 Round');
+        target.players=typeof trackingIds==='function'?trackingIds():[document.getElementById('pairingPlayerId')?.value].filter(Boolean);
+      }
+      const data=await call('test-device',{device_id:select.value,...target});msg.textContent=data.results.map(r=>r.device_label+'：'+(r.sent?(raw?'推播服務已接受，指定 TID '+target.tid+' · Round '+target.round+'，正式追蹤優先。':'已送出通知測試。指定賽事請先填入配對網址和 Round。'):'發送失敗'+(r.status?' ('+r.status+')':''))).join('；');}
     catch(e){msg.textContent=e.message;}
     finally{button.disabled=!select.value;}
   };

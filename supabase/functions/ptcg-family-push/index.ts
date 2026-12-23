@@ -257,7 +257,7 @@ async function center(action:string,body:any){
  if(action==="center-test"){
   if(!d.active||d.auth!==auth||d.endpoint!==sub.endpoint)return json({ok:false,error:"請先修復通知"},409);
   if(Date.now()-Date.parse(d.center_test)<30000)return json({ok:false,error:"測試間隔為 30 秒"},429);
-  const claimed=await table().update({center_test:now}).eq("id",d.id).eq("center_hash",proof).or("center_test.is.null,center_test.lt."+new Date(Date.now()-30000).toISOString()).select("id");
+  const claimed=await table().update({center_test:now,center_target:null}).eq("id",d.id).eq("center_hash",proof).or("center_test.is.null,center_test.lt."+new Date(Date.now()-30000).toISOString()).select("id");
   if(!claimed.data?.length)return json({ok:false,error:"請稍後再測試"},429);
   let status=0;
   try{await sendNotification({endpoint:d.endpoint,keys:{auth,p256dh:d.p256dh}},JSON.stringify({title:"家庭配對中心",body:"本機通知測試",url:"/ptcg-ranking/family-notify.html",tag:"ptcg-family-test"}),{vapidDetails:await loadVapid(),TTL:90});status=201;}catch(e:any){status=Number(e.statusCode||0);}
@@ -265,14 +265,9 @@ async function center(action:string,body:any){
   return json({ok:true,sent:status===201,status});
  }
  if(!d.center_seen||Date.now()-Date.parse(d.center_seen)>60000)await table().update({center_seen:now}).eq("id",d.id);
- const r=await service.rpc("family_rounds_v1",args);
+ const r=await service.rpc("family_center_cards",args);
  if(r.error)throw r.error;
- let event=r.data;
- if(!event?.active && d.center_result==="服務已接受" && Date.now()-Date.parse(d.center_test)<600000){
-  const replay=await service.rpc("family_test_replay",args);
-  if(replay.error)throw replay.error;
-  if(replay.data?.players?.length)event=replay.data;
- }
+ const event=r.data;
  return json({ok:true,event,testAt:d.center_test,testResult:d.center_result,receivedAt:d.center_received,device:{device_label:d.device_label,player_filter_mode:d.player_filter_mode,allowed_player_ids:d.allowed_player_ids},sameSubscription:!!auth&&sub.endpoint===d.endpoint&&auth===d.auth,healthy:d.active&&sub.endpoint===d.endpoint&&auth===d.auth});
 }
 
@@ -325,6 +320,9 @@ Deno.serve(async (req: Request) => {
       return json({ok:true,devices,players:await playerOptions(user.id,devices.flatMap((d:any)=>d.allowed_player_ids||[]))});
     }
     if(action === "test-device"){
+      const tid=String(body.tid||""),round=Number(body.round);
+      const players=Array.isArray(body.players)?body.players:[];
+      if(tid&&(!/^\d{1,12}$/.test(tid)||!Number.isInteger(round)||round<1||round>99||players.length>5||players.some((x:any)=>!/^tw\d{1,16}$/.test(x))))throw Error("賽事、輪次或玩家格式錯誤");
       const all=body?.device_id==="all", id=Number(body?.device_id);
       if(!all&&(!Number.isInteger(id)||id<1))throw new Error("裝置編號無效");
       let q=service.from("family_push_subscriptions").select("id,device_label,endpoint,p256dh,auth,player_filter_mode,allowed_player_ids").eq("owner_user_id",user.id).eq("active",true);
@@ -336,16 +334,20 @@ Deno.serve(async (req: Request) => {
       const results=[];
       for(const row of rows){
         const testStarted=new Date().toISOString();
+        const ids=row.player_filter_mode==="custom"?row.allowed_player_ids:players;
+        const center_target=tid&&ids?.length?{tid,round,players:ids}:null;
+        const saved=await service.from("family_push_subscriptions").update({center_target,center_test:testStarted,center_result:"發送中"}).eq("owner_user_id",user.id).eq("id",row.id);
+        if(saved.error)throw saved.error;
         try{
-          await sendNotification({endpoint:row.endpoint,keys:{p256dh:row.p256dh,auth:row.auth}},JSON.stringify({title:"[測試] 家庭裝置通知",body:row.device_label+"｜"+(row.player_filter_mode==="custom"?row.allowed_player_ids.join("、"):"全部追蹤玩家"),url:"/ptcg-ranking/family-notify.html",tag:"ptcg-family-test"}),{vapidDetails:vapid,TTL:300});
-          await service.from("family_push_subscriptions").update({center_test:testStarted,center_result:"服務已接受"}).eq("id",row.id);
+          await sendNotification({endpoint:row.endpoint,keys:{p256dh:row.p256dh,auth:row.auth}},JSON.stringify({title:center_target?"[測試] 家庭配對 Round "+round:"[測試] 家庭裝置通知",body:row.device_label+"｜"+(row.player_filter_mode==="custom"?row.allowed_player_ids.join("、"):"全部追蹤玩家"),url:"/ptcg-ranking/family-notify.html",tag:"ptcg-family-test"}),{vapidDetails:vapid,TTL:300});
+          await service.from("family_push_subscriptions").update({center_result:"服務已接受"}).eq("id",row.id).eq("center_test",testStarted);
           results.push({id:row.id,device_label:row.device_label,sent:true});
         }catch(e:any){
           const status=Number(e?.statusCode||0);
           if(status===404||status===410){
             await service.from("family_push_subscriptions").update({active:false}).eq("owner_user_id",user.id).eq("id",row.id);
           }
-          await service.from("family_push_subscriptions").update({center_test:new Date().toISOString(),center_result:"失敗 "+status}).eq("id",row.id);
+          await service.from("family_push_subscriptions").update({center_result:"失敗 "+status}).eq("id",row.id).eq("center_test",testStarted);
           results.push({id:row.id,device_label:row.device_label,sent:false,status});
         }
       }
