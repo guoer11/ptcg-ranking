@@ -1,0 +1,110 @@
+name: Taiwan PTCG offline review (no deployment)
+on:
+  push:
+    branches: ["fix/tw-tournament-partial-listing-offline"]
+permissions:
+  contents: read
+concurrency:
+  group: ptcg-taiwan-offline-review
+  cancel-in-progress: true
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact review commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies only
+        run: pip install -r requirements.txt
+
+      - name: Taiwan scraper offline regression tests
+        run: |
+          python -m unittest discover -s tests -p 'test_audit_tournament_points.py' -v
+          python -m unittest discover -s tests -p 'test_tournament_recheck.py' -v
+          python -m unittest discover -s tests -p 'test_tournament_listing*.py' -v
+          python -m unittest discover -s tests -p 'test_ranking_guard.py' -v
+
+      - name: Verify preliminary standings UI
+        run: |
+          node --check preliminary-ui.js
+          node --check ranking-projection.js
+          node tests/preliminary-ui.test.cjs
+          node tests/preliminary-archive-bridge.test.cjs
+          node tests/preliminary-20261121.test.cjs
+          node tests/ranking-projection.test.cjs
+          node --check pairing.js
+          node --check pairing-odds.js
+          node --check pairing-match-archive.js
+          node --check history-center.js
+          node --check pairing-workspace.js
+          node tests/pairing-workspace.test.cjs
+          node --check history-knockout.js
+          node tests/history-center.test.cjs
+          node tests/tournament-weekday.test.cjs
+          node tests/pairing-collapse.test.cjs
+          node tests/multi-player-watch.test.cjs
+          node tests/multi-player-badges.test.cjs
+          node tests/family-badges.test.cjs
+          node tests/security-hardening.test.cjs
+          node tests/family-owner-loading.test.cjs
+          node tests/guest-defaults.test.cjs
+          node --check family-owner-ui.js
+          node --check family-notify.js
+          node --check family-round-query.js
+          node tests/family-device-routing.test.cjs
+          node tests/pairing-watch-latency.test.cjs
+          node --check pairing-guest-admin.js
+          node tests/pairing-guest-access.test.cjs
+          node tests/push-pairing-preference.test.cjs
+          node tests/guest-real-names.test.cjs
+          node tests/default-tracking-players.test.cjs
+          node tests/mobile-site-nav.test.cjs
+          node tests/history-auth-stability.test.cjs
+          node tests/history-guest-readonly.test.cjs
+          node tests/history-bracket.test.cjs
+          node tests/top8-shared.test.cjs
+          node tests/top8-current-event.test.cjs
+          node tests/pairing-match-archive.test.cjs
+          node tests/archive-deck-editor.test.cjs
+          node tests/history-archive-speed.test.cjs
+          python -m unittest discover -s tests -p 'test_sync_knockout.py'
+          node tests/pairing-interim-ranking.test.cjs
+          node tests/pairing-last-round-final.test.cjs
+          node --check pairing-deck-scout.js
+          node --check player-badges.js
+          node tests/player-attention-note.test.cjs
+          node --check wcs-2027-standalone.js
+          node --check lookup-ui.js
+          node --check app.js
+          node --check baseball-3d.js
+          node tests/player-current-points.test.cjs
+          node tests/desktop-event-name.test.cjs
+          node tests/official-account-status.test.cjs
+          node tests/wcs-2027-lookup.test.cjs
+          node tests/wcs-mobile-badge.test.cjs
+          node tests/pairing-scout-safety.test.cjs
+          node tests/pairing-round-sync.test.cjs
+          node --check deck-settings-ui.js
+          node tests/deck-rename.test.cjs
+          node tests/deck-catalog-guest.test.cjs
+          node tests/deck-settings-search.test.cjs
+          node tests/scout-free-name.test.cjs
+          node --check deck-distribution.js
+          node tests/deck-distribution.test.cjs
+          node --check official-decks.js
+          node tests/official-decks.test.cjs
+          node --experimental-strip-types tests/official-deck-source-health.test.cjs
+          node --experimental-strip-types tests/official-deck-recovery.test.cjs
+          node tests/top8-history-links.test.cjs
+          python3 -m zipfile -t /tmp/deck-distribution-test.xlsx
+
+      - name: Test-only completion
+        run: echo "No official login, scraping jobs, notifications, Supabase deployment or Pages upload invoked."
