@@ -2,7 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import {createRemoteJWKSet,jwtVerify} from "npm:jose@5.9.6";
 import {createClient} from "npm:@supabase/supabase-js@2.117.2";
 import {ORIGIN,validEvent,validCode,parseEvent,parseRecipe} from "./source.ts";
-import {maintenanceHold,verifiedEventRows,discoveryPatch} from "./source-health.ts";
+import {maintenanceHold,verifiedEventRows,discoveryPatch,selectDiscoveryBatch} from "./source-health.ts";
 const db=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,{auth:{persistSession:false,autoRefreshToken:false}});
 const bucket=db.storage.from("official-deck-images");
 const now=()=>new Date().toISOString();
@@ -81,7 +81,9 @@ async function capture(row:any){
 }
 function officialImage(code:string){return ORIGIN+"/tw/deck-img/"+code+".png";}
 async function cleanupSourceHealthy(){
- const candidates=check(await db.from("official_deck_events").select("event_id").not("checked_at","is",null).order("event_date",{ascending:false}).limit(3));
+ // A previous successful check alone may have found zero recipes. Probe only
+ // events with actual stored source links, newest verified checks first.
+ const candidates=check(await db.from("official_deck_events").select("event_id,official_deck_entries!inner(event_id)").not("checked_at","is",null).order("checked_at",{ascending:false}).order("event_id").limit(3));
  for(const event of candidates){
   if(!validEvent(String(event.event_id)))continue;
   try{
@@ -128,10 +130,21 @@ async function cleanup(){
  return results;
 }
 async function discoverDue(eventId="",firstOnly=false){
- let q=db.from("official_deck_events").select("event_id,event_date,next_check_at").lte("next_check_at",now()).not("first_results_at","is",null).or("result_check_pending.eq.true,event_date.gte."+cutoff()).lte("event_date",today());
- if(eventId)q=q.eq("event_id",eventId);
- if(firstOnly)q=q.eq("result_check_pending",true);
- const events=check(await q.order("result_check_pending",{ascending:false}).order("next_check_at").order("event_date",{ascending:false}).limit(2));
+ const due=()=>db.from("official_deck_events").select("event_id,event_date,next_check_at,result_check_pending").lte("next_check_at",now()).not("first_results_at","is",null).or("result_check_pending.eq.true,event_date.gte."+cutoff()).lte("event_date",today());
+ const load=(pending:boolean)=>due().eq("result_check_pending",pending).order("next_check_at").order("event_date",{ascending:false}).order("event_id").limit(2);
+ let events:any[];
+ if(eventId){
+  let q=due().eq("event_id",eventId);
+  if(firstOnly)q=q.eq("result_check_pending",true);
+  events=check(await q.limit(1));
+ }else if(firstOnly){
+  events=selectDiscoveryBatch<any>(check(await load(true)),[],true);
+ }else{
+  const [pending,regular]=await Promise.all([load(true),load(false)]);
+  events=selectDiscoveryBatch<any>(check(pending),check(regular));
+ }
+ const lag=(e:any)=>Math.max(0,Math.floor((Date.now()-Date.parse(e.next_check_at))/60000))||0;
+ if(events.length)console.log("official deck discovery queue",JSON.stringify({selected:events.length,pending:events.filter(e=>e.result_check_pending).length,regular:events.filter(e=>!e.result_check_pending).length,max_due_minutes:Math.max(...events.map(lag))}));
  const discovery=[];
  for(const event of events)discovery.push(await discover(event));
  return discovery;

@@ -69,6 +69,12 @@ jobs:
             echo "官方排行榜抓取：第 ${attempt}/3 次"
             if python -u scraper.py; then
               exit 0
+            else
+              status=$?
+            fi
+            if [ "$status" -eq 3 ]; then
+              echo "排行榜名單異動待人工確認，本輪不發布、不建立歷史快照或通知。"
+              exit 3
             fi
             if [ "$attempt" -eq 3 ]; then
               echo "三次均失敗，保留既有排名資料並標示本次執行失敗。"

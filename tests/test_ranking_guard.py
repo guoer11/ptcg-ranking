@@ -102,3 +102,74 @@ class RankingGuardTests(unittest.TestCase):
                                       html(2, 2, 24, list(range(21, 25)), "Ultra")], "Ultra")
         self.assertTrue(complete)
         self.assertEqual(len(found), 24)
+
+    def test_same_count_replacement_and_growth_with_disappearance_held(self):
+        from ranking_guard import ReviewRequired
+        for extra in ([], [row(10, 2)]):
+            candidate = copy.deepcopy(self.groups)
+            candidate["Senior"] = [row(9)] + extra
+            with patch.object(scraper, "load_existing", return_value={"season": scraper.SEASON, "groups": self.groups}), \
+                 patch.object(scraper, "quarantine_candidate") as hold, patch.object(scraper, "write_json") as write, \
+                 patch.object(scraper, "append_history_snapshot") as history:
+                with self.assertRaises(ReviewRequired):
+                    scraper.save_if_changed(candidate)
+                hold.assert_called_once()
+                self.assertEqual(hold.call_args.args[1]["Senior"]["missing_count"], 1)
+                write.assert_not_called()
+                history.assert_not_called()
+
+    def test_quarantine_is_outside_repo_and_summary_excludes_ids(self):
+        import json, os, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as directory:
+            summary = Path(directory) / "summary.md"
+            changes = {"Senior": {"previous_count": 1, "candidate_count": 1, "missing_count": 1, "added_count": 1}}
+            with patch.dict(os.environ, {"RUNNER_TEMP": directory, "GITHUB_STEP_SUMMARY": str(summary)}):
+                path = scraper.quarantine_candidate(self.groups, changes)
+            self.assertEqual(path.parent, Path(directory))
+            self.assertEqual(json.loads(path.read_text())["groups"], self.groups)
+            self.assertNotIn("tw2", summary.read_text())
+            self.assertIn("missing_count", summary.read_text())
+
+    def test_duplicate_across_groups_and_missing_id_rejected(self):
+        candidate = copy.deepcopy(self.groups)
+        candidate["Senior"] = candidate["Master"]
+        with self.assertRaises(RuntimeError):
+            validate_snapshot(candidate, self.groups)
+        candidate = copy.deepcopy(self.groups)
+        candidate["Senior"][0]["player_id"] = None
+        with self.assertRaises(RuntimeError):
+            validate_snapshot(candidate, self.groups)
+
+    def test_numeric_page_coverage_and_unknown_layout(self):
+        from ranking_guard import page_index, validate_page_range
+        root = scraper.BASE_URL + "/tw/mypage/ranking/Senior/"
+        self.assertEqual(page_index(root, "Senior"), 1)
+        self.assertEqual(page_index(root + "?pageNo=3", "Senior"), 3)
+        self.assertEqual(page_index(root + "2/", "Senior"), 2)
+        self.assertIsNone(page_index(root + "?cursor=abc", "Senior"))
+        self.assertTrue(validate_page_range([1, 3, 2], "Senior"))
+        self.assertFalse(validate_page_range([1, None], "Senior"))
+        for indices in ([1, 3], [1, 2, 2], [1, 1, None]):
+            with self.assertRaises(RuntimeError):
+                validate_page_range(indices, "Senior")
+        with self.assertRaises(RuntimeError):
+            page_index(root + "?page=2&pageNo=3", "Senior")
+
+    def test_actual_fetch_rejects_skipped_page_and_cross_page_order(self):
+        root = scraper.BASE_URL + "/tw/mypage/ranking/Senior/"
+        def page(rank, id_, link=''):
+            return ('<div class="rankingTable"><div class="tableRow">'
+                    f'<p>{rank}</p><p>player{id_} tw{id_}</p><p>TW</p><p>10</p></div></div>'
+                    + (f'<div class="myPaginationBlock"><a href="{link}">next</a></div>' if link else ''))
+        class Fake:
+            def __init__(self, link, first_rank, last_rank):
+                self.link, self.first_rank, self.last_rank = link, first_rank, last_rank
+            def get(self, url, **kwargs):
+                r = requests.Response()
+                r.url, r.status_code, r.encoding = url, 200, "utf-8"
+                r._content = (page(self.first_rank, 1, self.link) if url == root else page(self.last_rank, 2)).encode()
+                return r
+        for fake in (Fake('?pageNo=3', 1, 3), Fake('?pageNo=2', 2, 1)):
+            with self.assertRaises(RuntimeError):
+                scraper.fetch_group(fake, 'Senior')

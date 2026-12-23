@@ -22,3 +22,16 @@ export function discoveryPatch(linkCount:number, stamp:string, next:string) {
   ? {checked_at:stamp,next_check_at:next,result_check_pending:false}
   : {next_check_at:next};
 }
+
+// Keep the previous limit of two requests per poll; reserve one slot for
+// ordinary recent-event rechecks when both queues have work.
+export function selectDiscoveryBatch<T extends {event_id:string}>(pending:T[],regular:T[],firstOnly=false):T[] {
+ const order=firstOnly?pending:[pending[0],regular[0],...pending.slice(1),...regular.slice(1)];
+ const seen=new Set<string>(),out:T[]=[];
+ for(const row of order){
+  if(!row||seen.has(row.event_id))continue;
+  seen.add(row.event_id);out.push(row);
+  if(out.length===2)break;
+ }
+ return out;
+}

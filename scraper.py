@@ -17,6 +17,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import hashlib
+import tempfile
 import sys
 from datetime import date, datetime
 from pathlib import Path
@@ -26,7 +28,8 @@ from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 from tournament_listing import maintenance_hold
-from ranking_guard import validate_page, validate_snapshot, player_key
+from ranking_guard import (validate_page, validate_snapshot, player_key, page_index,
+                           validate_page_range, ReviewRequired)
 
 BASE_URL = "https://asia.pokemon-card.com"
 LOGIN_URL = f"{BASE_URL}/tw/login/"
@@ -203,6 +206,8 @@ def fetch_group(session: requests.Session, group: str) -> list[dict]:
     seen = set()
     rows = []
     player_keys = set()
+    indices = []
+    bounds = {}
 
     while queue and len(seen) < 100:
         url = queue.pop(0)
@@ -210,6 +215,8 @@ def fetch_group(session: requests.Session, group: str) -> list[dict]:
         if key in seen:
             continue
         seen.add(key)
+        index = page_index(url, group)
+        indices.append(index)
 
         response = session.get(url, timeout=30, allow_redirects=True)
         response.raise_for_status()
@@ -235,6 +242,8 @@ def fetch_group(session: requests.Session, group: str) -> list[dict]:
                 flush=True,
             )
         page_rows = validate_page(parse_rows(soup), group)
+        if index is not None:
+            bounds[index] = (page_rows[0]["rank"], page_rows[-1]["rank"])
         for item in page_rows:
             player = player_key(item)
             if player in player_keys:
@@ -247,6 +256,10 @@ def fetch_group(session: requests.Session, group: str) -> list[dict]:
     if queue:
         raise RuntimeError(f"{group} 達到分頁上限，尚未查詢完整")
 
+    if validate_page_range(indices, group):
+        for left, right in zip(sorted(bounds), sorted(bounds)[1:]):
+            if bounds[left][1] > bounds[right][0]:
+                raise RuntimeError(f"{group} 排名跨頁順序異常")
     unique = []
     keys = set()
     for item in rows:
@@ -336,11 +349,33 @@ def append_history_snapshot(payload: dict) -> None:
     print(f"歷史排名快照已更新：保留最近 {len(snapshots)} 次有效變動。")
 
 
+def quarantine_candidate(groups, changes):
+    # Keep raw candidate out of the public repository, artifact and web root.
+    root = Path(os.environ.get("RUNNER_TEMP") or tempfile.gettempdir())
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=root,
+                                     prefix="ptcg-ranking-review-", suffix=".json", delete=False) as out:
+        json.dump({"season": SEASON, "checked_at": datetime.now(TAIPEI).isoformat(timespec="seconds"),
+                   "changes": changes, "groups": groups}, out, ensure_ascii=False)
+        path = Path(out.name)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    report = {"season": SEASON, "candidate_sha256": digest, "groups": changes}
+    # Log counts/digest only; no raw player names or IDs from an unverified fetch.
+    print("排行榜待確認：" + json.dumps(report, ensure_ascii=False), file=sys.stderr)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+            out.write("\n### Taiwan ranking candidate withheld\n\n```json\n" + json.dumps(report, ensure_ascii=False, indent=2) + "\n```\n")
+    return path
+
+
 def save_if_changed(groups: dict) -> bool:
     old = load_existing()
     old_groups = old.get("groups", {})
 
-    validate_snapshot(groups, old_groups if old.get("season") == SEASON else {})
+    try:
+        validate_snapshot(groups, old_groups if old.get("season") == SEASON else {})
+    except ReviewRequired as exc:
+        quarantine_candidate(groups, exc.changes)
+        raise
 
     if old_groups == groups:
         print("排名資料無變更，不改寫檔案。")
@@ -446,7 +481,10 @@ def main() -> int:
     for group in GROUPS:
         groups[group] = fetch_group(session, group)
 
-    save_if_changed(groups)
+    try:
+        save_if_changed(groups)
+    except ReviewRequired:
+        return 3  # Valid candidate requiring review, not a transient request failure.
     return 0
 
 
