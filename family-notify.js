@@ -476,6 +476,8 @@ function fcDisplay(data){
 function fcPoll(){
  if(!document.hidden&&!fcBusy&&localStorage.getItem(FAMILY_LINKED_STORAGE_KEY)==='1'&&!localStorage.getItem(FAMILY_INVITE_STORAGE_KEY))void familyRefreshDeviceStatus();
 }
+document.addEventListener('DOMContentLoaded',()=>{
+if(!fc('familyCenter'))return;
 fc('familyCenter').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||fcBusy)return;
  if(b.dataset.fc!==undefined){fcSelected=Number(b.dataset.fc);fcDraw();return;}
@@ -499,5 +501,6 @@ fc('familyCenter').addEventListener('click',async e=>{
 });
 setInterval(fcPoll,15000);
 window.addEventListener('online',fcPoll);
+});
 
 document.addEventListener('DOMContentLoaded', initFamilyNotify);
