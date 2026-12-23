@@ -1,5 +1,5 @@
 (() => {
-  const SITE_VERSION = 'v3.14.1';
+  const SITE_VERSION = 'v3.14.2';
   window.PTCG_SITE_VERSION = SITE_VERSION;
 
   // Snapshot deferred page assets before optional modules inject their own scripts.

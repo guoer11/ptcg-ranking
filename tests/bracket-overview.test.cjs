@@ -46,6 +46,7 @@ function browser({desktop=true,stored=null,role='admin',live=false}={}){
  const winner=browser();const a=winner.archive(8);a.knockout={podium:{bracket:{winners:{qf1:ids(1)}}}};await winner.render(a);assert.match(winner.html(),/history-overview-player is-winner/);assert.match(winner.html(),/history-overview-player is-eliminated/);
  assert.match(css,/history-overview-stage:not\(:last-child\).*::before/);
  assert.match(css,/#historyKnockoutPanel:fullscreen/);
- for(const p of ['pairing.html','history.html']){const h=fs.readFileSync(p,'utf8');assert.match(h,/history-knockout\.js\?v=3\.14\.1/);assert.match(h,/history-center\.css\?v=3\.14\.1/);}
+ const release=fs.readFileSync('site-version.js','utf8').match(/const SITE_VERSION = 'v([^']+)'/)[1];
+ for(const p of ['pairing.html','history.html']){const h=fs.readFileSync(p,'utf8');for(const asset of ['history-knockout.js','history-center.css'])assert(h.includes(asset+'?v='+release),'bracket asset must match site version');}
  console.log('PASS: desktop overview for all three divisions, match counts, safe escaped names, detail inspection, saved preference, fullscreen, responsive mobile, guest read-only, unchanged winner state and no writes');
 })().catch(e=>{console.error(e);process.exitCode=1;});

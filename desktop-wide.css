@@ -1,0 +1,9 @@
+/* PC wide layout only. Keep all original mobile/tablet styles unchanged. */
+@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+  body.site-bottom-nav-page .wrap {
+    width: min(1800px, calc(100% - clamp(32px, 4vw, 96px)));
+  }
+  body.site-bottom-nav-page .history-center-main {
+    max-width: 1800px;
+  }
+}
