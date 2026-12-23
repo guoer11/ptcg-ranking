@@ -71,12 +71,12 @@
     renderRows();
     if(data)document.dispatchEvent(new CustomEvent("archive:loaded",{detail:{archive:data,tid}}));
     message(data?.event?.last_error
-      ?"部分備份曾讀取失敗；已取得的資料仍保留。"
-      :"顯示本站封存資料（不需官方網站仍開放）。");
+      ?"部分封存讀取失敗："+String(data.event.last_error)+"；已取得的資料仍保留。"
+      :"顯示本站封存資料（不需官方網站仍開放）。",Boolean(data?.event?.last_error));
   }
   const message=(text,error=false)=>{if($("matchArchiveStatus")){$("matchArchiveStatus").textContent=text;$("matchArchiveStatus").dataset.error=error?"1":"0";}};
   const archiveTitle=a=>(a.title||"TCG Meister")+" · TID "+a.tid+
-    (a.parent_tid?" (Day 2)":"")+" · "+(a.final_seen_at?"最終排名已封存":a.interim_round?"Round "+a.interim_round+" 暫定排名已封存":a.last_round?"Round "+a.last_round:"等待官方資料");
+    (a.parent_tid?" (Day 2)":"")+" · "+(a.final_seen_at?"最終排名已封存":a.interim_round?"Round "+a.interim_round+" 暫定排名已封存":a.last_round?"Round "+a.last_round:a.last_error?"抓取異常・持續回查":a.status==="expired"?"已停止回查":"尚未取得官方資料");
   const normalizedId=p=>String(p?.id||"").toLowerCase();
   const realName=p=>view?.context?.real_names?.[normalizedId(p)]||"";
   const deckInfo=p=>view?.context?.decks?.[normalizedId(p)]||{};
@@ -323,7 +323,10 @@
       lastRoundByTid.set(chosen,wanted);
       if(!wanted){
         view=data;
-        $("matchArchiveRows").innerHTML='<p class="archive-empty">已建立封存，正在等待首輪配對公布。</p>';
+        const error=data.event.last_error;
+        const expired=data.event.status==="expired";
+        $("matchArchiveRows").textContent=expired?"已停止回查，尚未取得官方對戰資料。":"已建立封存，尚未取得官方對戰資料，系統將持續回查。";
+        message(error?"官方資料抓取異常："+String(error):expired?"已停止自動回查。":"尚未取得有效的封存資料。",Boolean(error));
         return;
       }
       // A missing/changed preferred round should never display the wrong rows.

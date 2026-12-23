@@ -171,14 +171,20 @@ async function pollEvent(event:any) {
     let final:any={available:false};
     try {final=await saveFinal(tid,event.expected_rounds==null?null:Number(event.expected_rounds));}catch(e){detail.final_error=String((e as Error).message||e).slice(0,180);}
     detail.final=final.available;
+    for(const r of detail.rounds)if(r.available)savedRounds.add(r.round);
+    const errors=[...detail.rounds.filter((r:any)=>r.error).map((r:any)=>"Round "+r.round+"："+r.error),
+      ...(detail.interim_error?["暫定排名："+detail.interim_error]:[]),
+      ...(detail.final_error?["最終排名："+detail.final_error]:[])];
+    const roundsReady=highest>0&&Array.from({length:highest},(_,i)=>i+1).every(r=>savedRounds.has(r));
     const finalized=Boolean(event.final_seen_at||final.available);
     const firstFinal=final.available && !event.final_seen_at;
-    const completed=finalized && event.final_seen_at
+    const completed=finalized && roundsReady && !errors.length && event.final_seen_at
       && Date.now()-new Date(event.final_seen_at).getTime()>=30*60_000;
     const {error}=await db.from("ptcg_match_archives").update({
       title, last_round:savedRound,status:completed?"completed":"collecting",
-      last_success_at:now(),last_error:null,updated_at:now(),
-      ...(firstFinal?{final_seen_at:now(),poll_until:addMinutes(45)}:{})
+      ...(detail.rounds.some((r:any)=>r.available)||detail.interim?.available||final.available||!errors.length?{last_success_at:now()}:{}),
+      last_error:errors.length?errors.join("；").slice(0,300):null,updated_at:now(),
+      ...(firstFinal?{final_seen_at:now(),...(roundsReady&&!errors.length?{poll_until:addMinutes(45)}:{})}:{})
     }).eq("tid",tid);
     if(error)throw error;
     if(completed) {

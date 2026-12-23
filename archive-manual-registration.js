@@ -19,7 +19,7 @@
     if(event?.last_error)return '封存中・部分查詢異常';
     if(event?.final_seen_at)return '已取得最終排名・確認中';
     if(event?.last_round)return '封存中・已取得 Round '+event.last_round;
-    return '封存中・等待官方資料';
+    return '封存中・尚未取得官方資料';
   }
   function visibleRows(events){
     const rows=Array.isArray(events)?events:[];

@@ -74,23 +74,42 @@ function pageCount(raw:string,tid:string,round:number) {
   if(max>LIMIT_PAGES)throw new Error("頁數超過備份上限，拒絕不完整備份");
   return max;
 }
+// Meister can reveal more page numbers only after navigating deeper into
+// its pagination window. Discover the entire bounded range before saving.
 async function allPages(tid:string,round:number,standings=false) {
   const first=await load(pageUrl(tid,round,1,standings));
-  const max=pageCount(first.raw,tid,round);
-  const pages=Array.from({length:max},()=>null as Awaited<ReturnType<typeof load>>|null);
-  pages[0]=first;
+  let max=pageCount(first.raw,tid,round);
+  const pages=[first];
   let next=2;
-  await Promise.all(Array.from({length:Math.min(3,max-1)},async()=>{
-    while(next<=max) {
-      const page=next++;
-      pages[page-1]=await load(pageUrl(tid,round,page,standings));
+  while(next<=max){
+    const batch=Array.from({length:Math.min(3,max-next+1)},()=>next++);
+    const loaded=await Promise.all(batch.map(page=>load(pageUrl(tid,round,page,standings))));
+    for(let i=0;i<loaded.length;i++){
+      const page=loaded[i];
+      // pageCount enforces the existing 80-page ceiling on every response.
+      max=Math.max(max,pageCount(page.raw,tid,round));
+      pages[batch[i]-1]=page;
     }
-  }));
-  if(pages.some(p=>!p))throw new Error("官方分頁無法完整讀取");
-  for(const page of pages) {
-    if(pageCount(page!.raw,tid,round)>max)throw new Error("擷取期間官方頁數改變");
   }
-  return {rows:pages.flatMap(p=>p!.rows),title:first.title,page_count:max};
+  if(pages.length!==max||pages.some(p=>!p))throw Error("官方分頁無法完整讀取");
+  // A duplicated or empty data page can mean a redirected, stale or
+  // incomplete page, not a valid finished archive. Pairing opponents may
+  // appear on adjacent pages, but the primary player row must not repeat.
+  const primaryPage=new Map<string,number>();
+  for(let i=0;i<pages.length;i++){
+    const players=pages[i].rows.flatMap(cells=>{
+      const first=clean(cells[0]);
+      if(!(/^\d{1,5}$/.test(first)||(!standings&&/^(?:bye|輪空)$/i.test(first))))return [];
+      const id=idOf(cells.slice(1).find(c=>idOf(c))||"");
+      return id?[id]:[];
+    });
+    if(max>1&&!players.length)throw Error("官方分頁 "+(i+1)+" 無有效選手資料");
+    for(const id of new Set(players)){
+      if(primaryPage.has(id)&&primaryPage.get(id)!==i)throw Error("官方分頁出現重複選手，拒絕不完整封存");
+      primaryPage.set(id,i);
+    }
+  }
+  return {rows:pages.flatMap(p=>p.rows),title:first.title,page_count:max};
 }
 function parseRows(rows:string[][]) {
   const tables=new Map<string,Map<string,{id:string;name:string;record:{points:number}|null;opponent:string;opponentRecord:{points:number}|null}>>();
