@@ -1,8 +1,8 @@
 {
   "season": "2026-27",
-  "generated_at": "2026-12-23T05:28:22+08:00",
+  "generated_at": "2026-12-24T00:06:52+08:00",
   "great_window_days": 60,
-  "great_cutoff": "2026-10-25",
+  "great_cutoff": "2026-10-26",
   "players": {
     "tw00057543": {
       "wcs_2026": true,
@@ -69,12 +69,6 @@
         "champion_count": 1,
         "runner_up_count": 0,
         "latest_date": "2026-09-12"
-      },
-      "great": {
-        "best_rank": 1,
-        "champion_count": 1,
-        "runner_up_count": 0,
-        "latest_date": "2026-10-25"
       },
       "premier": {
         "best_rank": 2,
@@ -334,14 +328,6 @@
         "latest_date": "2026-12-13"
       }
     },
-    "tw27088222": {
-      "great": {
-        "best_rank": 1,
-        "champion_count": 1,
-        "runner_up_count": 0,
-        "latest_date": "2026-10-25"
-      }
-    },
     "tw27419844": {
       "great": {
         "best_rank": 1,
@@ -365,13 +351,7 @@
       "wcs_2026": true
     },
     "tw29404493": {
-      "wcs_2026": true,
-      "great": {
-        "best_rank": 2,
-        "champion_count": 0,
-        "runner_up_count": 1,
-        "latest_date": "2026-10-25"
-      }
+      "wcs_2026": true
     },
     "tw32020032": {
       "great": {
@@ -415,13 +395,7 @@
       }
     },
     "tw36759052": {
-      "wcs_2026": true,
-      "great": {
-        "best_rank": 1,
-        "champion_count": 1,
-        "runner_up_count": 0,
-        "latest_date": "2026-10-25"
-      }
+      "wcs_2026": true
     },
     "tw37153671": {
       "great": {
@@ -540,7 +514,7 @@
       "wcs_2026": true,
       "great": {
         "best_rank": 1,
-        "champion_count": 4,
+        "champion_count": 3,
         "runner_up_count": 0,
         "latest_date": "2026-12-06"
       }
@@ -550,7 +524,7 @@
       "great": {
         "best_rank": 2,
         "champion_count": 0,
-        "runner_up_count": 2,
+        "runner_up_count": 1,
         "latest_date": "2026-12-13"
       }
     },
@@ -839,12 +813,6 @@
       }
     },
     "tw65322738": {
-      "great": {
-        "best_rank": 2,
-        "champion_count": 0,
-        "runner_up_count": 1,
-        "latest_date": "2026-10-25"
-      },
       "premier": {
         "best_rank": 1,
         "champion_count": 2,
@@ -1216,13 +1184,7 @@
       "wcs_2026": true
     },
     "tw91677599": {
-      "wcs_2026": true,
-      "great": {
-        "best_rank": 2,
-        "champion_count": 0,
-        "runner_up_count": 1,
-        "latest_date": "2026-10-25"
-      }
+      "wcs_2026": true
     },
     "tw92151258": {
       "great": {
