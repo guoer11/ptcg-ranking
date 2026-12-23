@@ -385,6 +385,21 @@ async function initFamilyDeviceTest(){
     const result=await response.json();if(!response.ok||!result.ok)throw Error(result.error||'家庭通知服務失敗');return result;
   }
   let devices=[];
+  let session=null,queue=Promise.resolve();
+  function syncHistory(){
+    const h=window.PTCGWorkspace?.historyContext?.(),s=session;
+    if(!h||!s||String(h.tid)!==s.tid||Date.now()>s.until)return;
+    const round=Number(h.current_round);
+    if(!Number.isInteger(round)||round<1||round===s.round)return;
+    s.round=round;
+    queue=queue.then(async()=>{
+      if(session!==s||round!==s.round)return;
+      const results=await Promise.all(s.rows.map(row=>call('sync-test-round',{device_id:row.id,started:row.started,tid:s.tid,round})));
+      if(session===s&&round===s.round)msg.textContent=results.every(r=>r.synced)?'已同步指定測試 Round '+round+'，不重複發送通知。':'測試已變更，請重新發送測試。';
+    }).catch(()=>{if(session===s){s.round=null;msg.textContent='輪次同步失敗，請重新發送測試。';}});
+  }
+  document.addEventListener('pairing:history-mode',()=>queueMicrotask(syncHistory));
+  for(const type of ['pairing:current-event-ended','pairing:tracking-started'])document.addEventListener(type,()=>{session=null;});
   async function load(){
     button.disabled=true;
     try{
@@ -406,14 +421,22 @@ async function initFamilyDeviceTest(){
     try{
       const raw=document.getElementById('pairingSourceUrl')?.value?.trim();
       const target={};
-      if(raw){
+      const history=window.PTCGWorkspace?.historyContext?.();
+      if(history?.tid&&history.current_round){
+        target.tid=String(history.tid);
+        target.round=Number(history.current_round);
+        target.players=history.player_ids;
+      }else if(raw){
         const u=new URL(raw);
         target.tid=u.searchParams.get('tid');
         target.round=Number(document.getElementById('pairingRound')?.value);
         if(!/^\d+$/.test(target.tid||'')||!Number.isInteger(target.round)||target.round<1)throw Error('請確認賽事網址與 Round');
         target.players=typeof trackingIds==='function'?trackingIds():[document.getElementById('pairingPlayerId')?.value].filter(Boolean);
       }
-      const data=await call('test-device',{device_id:select.value,...target});msg.textContent=data.results.map(r=>r.device_label+'：'+(r.sent?(raw?'推播服務已接受，指定 TID '+target.tid+' · Round '+target.round+'，正式追蹤優先。':'已送出通知測試。指定賽事請先填入配對網址和 Round。'):'發送失敗'+(r.status?' ('+r.status+')':''))).join('；');}
+      const data=await call('test-device',{device_id:select.value,...target});
+      session=target.tid?{...target,until:Date.now()+600000,rows:data.results.filter(r=>r.sent&&r.started)}:null;
+      if(session?.rows.length)syncHistory();else session=null;
+      msg.textContent=data.results.map(r=>r.device_label+'：'+(r.sent?(target.tid?'推播服務已接受，指定 TID '+target.tid+' · Round '+target.round+'，正式追蹤優先。':'已送出通知測試。指定賽事請先填入配對網址和 Round。'):'發送失敗'+(r.status?' ('+r.status+')':''))).join('；');}
     catch(e){msg.textContent=e.message;}
     finally{button.disabled=!select.value;}
   };

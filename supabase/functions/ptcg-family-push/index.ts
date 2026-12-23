@@ -319,6 +319,19 @@ Deno.serve(async (req: Request) => {
       const devices=await listDevices(user.id);
       return json({ok:true,devices,players:await playerOptions(user.id,devices.flatMap((d:any)=>d.allowed_player_ids||[]))});
     }
+    if(action==="sync-test-round"){
+      const id=Number(body.device_id),round=Number(body.round),tid=String(body.tid||""),started=String(body.started||"");
+      const ms=Date.parse(started);
+      if(!Number.isInteger(id)||!Number.isInteger(round)||round<1||round>99||!/^\d{1,12}$/.test(tid)||!Number.isFinite(ms)||Date.now()-ms>=600000||ms>Date.now())throw Error("測試已過期或輪次無效");
+      const table=()=>service.from("family_push_subscriptions");
+      const filter=(q:any)=>q.eq("owner_user_id",user.id).eq("id",id).eq("center_test",new Date(ms).toISOString()).eq("center_target->>tid",tid);
+      const read=await filter(table().select("center_target")).maybeSingle();
+      if(read.error)throw read.error;
+      if(!read.data)return json({ok:true,synced:false});
+      const result=await filter(table().update({center_target:{...read.data.center_target,round}})).select("id");
+      if(result.error)throw result.error;
+      return json({ok:true,synced:!!result.data?.length});
+    }
     if(action === "test-device"){
       const tid=String(body.tid||""),round=Number(body.round);
       const players=Array.isArray(body.players)?body.players:[];
@@ -341,7 +354,7 @@ Deno.serve(async (req: Request) => {
         try{
           await sendNotification({endpoint:row.endpoint,keys:{p256dh:row.p256dh,auth:row.auth}},JSON.stringify({title:center_target?"[測試] 家庭配對 Round "+round:"[測試] 家庭裝置通知",body:row.device_label+"｜"+(row.player_filter_mode==="custom"?row.allowed_player_ids.join("、"):"全部追蹤玩家"),url:"/ptcg-ranking/family-notify.html",tag:"ptcg-family-test"}),{vapidDetails:vapid,TTL:300});
           await service.from("family_push_subscriptions").update({center_result:"服務已接受"}).eq("id",row.id).eq("center_test",testStarted);
-          results.push({id:row.id,device_label:row.device_label,sent:true});
+          results.push({id:row.id,started:testStarted,device_label:row.device_label,sent:true});
         }catch(e:any){
           const status=Number(e?.statusCode||0);
           if(status===404||status===410){

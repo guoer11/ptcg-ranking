@@ -485,7 +485,7 @@ function fcDisplay(data){
    (data.event?.requested?'\n指定輪次由伺服器同步，請另行確認裝置通知。':data.event?.active?'\n正式追蹤中，保留目前配對。':'');
  }
  if(data.testAt&&fc('fcMsg').textContent.startsWith('推播服務已接受'))fc('fcMsg').textContent='';
- const view=data.event,tid=view?.requested?'test-'+data.testAt:view?.tid;
+ const view=data.event,tid=view?.requested?'test-'+data.testAt+'-'+view.tid+'-'+view.requested:view?.tid;
  if(fcTid!==tid)fcSelected=0;
  fcTid=tid;fcView=view;
  if(!view?.players?.length)delete fc('fcGames').dataset.view;
