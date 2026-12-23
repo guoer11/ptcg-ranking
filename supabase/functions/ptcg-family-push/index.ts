@@ -220,7 +220,7 @@ async function center(action:string,body:any){
  const denied=()=>json({ok:false,error:"裝置未綁定或已移除，請重新邀請"},403);
  const table=()=>service.from("family_push_subscriptions");
  const proof=await sha256(key);
- const fields="id,owner_user_id,device_label,player_filter_mode,allowed_player_ids,active,endpoint,auth,p256dh,center_seen,center_test";
+ const fields="id,owner_user_id,device_label,player_filter_mode,allowed_player_ids,active,endpoint,auth,p256dh,center_seen,center_test,center_received,center_result";
  let d:any=null;
  if(/^[a-f0-9]{64}$/.test(key)){
   const res=await table().select(fields).eq("center_hash",proof).maybeSingle();
@@ -267,7 +267,7 @@ async function center(action:string,body:any){
  if(!d.center_seen||Date.now()-Date.parse(d.center_seen)>60000)await table().update({center_seen:now}).eq("id",d.id);
  const r=await service.rpc("family_rounds_v1",args);
  if(r.error)throw r.error;
- return json({ok:true,event:r.data,device:{device_label:d.device_label,player_filter_mode:d.player_filter_mode,allowed_player_ids:d.allowed_player_ids},sameSubscription:!!auth&&sub.endpoint===d.endpoint&&auth===d.auth,healthy:d.active&&sub.endpoint===d.endpoint&&auth===d.auth});
+ return json({ok:true,event:r.data,testAt:d.center_test,testResult:d.center_result,receivedAt:d.center_received,device:{device_label:d.device_label,player_filter_mode:d.player_filter_mode,allowed_player_ids:d.allowed_player_ids},sameSubscription:!!auth&&sub.endpoint===d.endpoint&&auth===d.auth,healthy:d.active&&sub.endpoint===d.endpoint&&auth===d.auth});
 }
 
 Deno.serve(async (req: Request) => {

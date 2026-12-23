@@ -58,7 +58,7 @@ async function familyRefreshDeviceStatus(){
     }catch(e){
       fc("fcTime").textContent="更新失敗，保留上次配對";if(info){info.hidden=false;document.getElementById('familyDeviceStatus').textContent=e.message||'無法讀取最新裝置設定';}
       if(/未綁定|已移除|未授權|找不到推播訂閱/.test(e.message)){
-        fc('familyCenter').hidden=fc('fcLegacy').hidden=true;familyNotifyCard().hidden=false;fcView=null;fcDraw();localStorage.removeItem('ptcgFamilyCenterKey');
+        fc('familyCenter').hidden=fc('fcLegacy').hidden=true;familyNotifyCard().hidden=false;fcView=null;fcLastData=null;fcDemoStart=0;fcDraw();localStorage.removeItem('ptcgFamilyCenterKey');
         familyPrefs={revoked:true};localStorage.setItem(FAMILY_PREF_KEY,JSON.stringify(familyPrefs));
         for(const k of [FAMILY_LINKED_STORAGE_KEY,FAMILY_MATCH_STORAGE_KEY,'ptcgFamilyRoundContextV230','ptcgFamilyRoundHistoryV230'])localStorage.removeItem(k);
         familySetState('家庭通知未啟用','請管理者重新產生邀請連結。','error');
@@ -464,14 +464,38 @@ function fcDraw(){
  }).join('');
  if(box.dataset.view!==html){box.innerHTML=html;box.dataset.view=html;}
 }
+let fcDemoStart=0,fcLastData=null;
+function fcRenderEvent(){
+ const data=fcLastData;
+ if(!data)return;
+ const demo=fc('fcDemo');
+ if(data.event?.players?.length)fcDemoStart=0;
+ demo.hidden=!!data.event?.players?.length;
+ demo.textContent=fcDemoStart?'結束模擬，回到實際追蹤':'模擬配對（不發推播）';
+ let view=data.event;
+ if(fcDemoStart){
+  const count=Math.min(3,1+Math.floor((Date.now()-fcDemoStart)/15000));
+  view={tid:'demo',title:'模擬賽事 · 每 15 秒新增一輪，共 3 輪',active:true,players:[{id:'模擬玩家',rounds:[1,2,3].slice(0,count).map(round=>({round,table:600+round,name:'模擬對手 '+round}))}]};
+ }
+ if(fcTid!==view?.tid)fcSelected=0;
+ fcTid=view?.tid;fcView=view;
+ if(!fcView?.players?.length)delete fc('fcGames').dataset.view;
+ fcDraw();
+}
 function fcDisplay(data){
  const root=fc('familyCenter');root.hidden=false;familyNotifyCard().hidden=true;
  fc('fcLegacy').hidden=false;
  fc('fcHealth').textContent=data.healthy&&window.Notification?.permission==='granted'?'● 推播訂閱已連結':'推播需要修復，仍可查看配對';
- if(fcTid!==data.event?.tid)fcSelected=0;
- fcTid=data.event?.tid;fcView=data.event;
- if(!fcView?.players?.length)delete fc('fcGames').dataset.view;
- fcDraw();fc('fcTime').textContent='最後查詢 '+new Date().toLocaleTimeString('zh-TW')+' · 前景每 15 秒更新';
+ const receipt=fc('fcReceipt'),fmt=v=>new Date(v).toLocaleString('zh-TW');
+ receipt.hidden=!data.testAt;
+ if(data.testAt){
+  const after=Date.parse(data.receivedAt)>=Date.parse(data.testAt);
+  receipt.textContent='最近測試　'+fmt(data.testAt)+' · '+(data.testResult||'處理中')+'\n'+
+   (after?'裝置最近回報顯示通知　'+fmt(data.receivedAt):'測試後尚無裝置顯示回報。若一直沒收到，請按「修復通知」再測試。')+
+   '\n測試推播不會建立賽事。';
+ }
+ if(data.testAt&&fc('fcMsg').textContent.startsWith('推播服務已接受'))fc('fcMsg').textContent='';
+ fcLastData=data;fcRenderEvent();fc('fcTime').textContent='最後查詢 '+new Date().toLocaleTimeString('zh-TW')+' · 前景每 15 秒更新';
 }
 function fcPoll(){
  if(!document.hidden&&!fcBusy&&localStorage.getItem(FAMILY_LINKED_STORAGE_KEY)==='1'&&!localStorage.getItem(FAMILY_INVITE_STORAGE_KEY))void familyRefreshDeviceStatus();
@@ -480,6 +504,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 if(!fc('familyCenter'))return;
 fc('familyCenter').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||fcBusy)return;
+ if(b.id==='fcDemo'){fcDemoStart=fcDemoStart?0:Date.now();fcRenderEvent();return;}
  if(b.dataset.fc!==undefined){fcSelected=Number(b.dataset.fc);fcDraw();return;}
  const msg=fc('fcMsg');fcBusy=true;b.disabled=true;msg.textContent='處理中…';
  try{
@@ -500,6 +525,7 @@ fc('familyCenter').addEventListener('click',async e=>{
  finally{fcBusy=false;b.disabled=false;await familyRefreshDeviceStatus();}
 });
 setInterval(fcPoll,15000);
+setInterval(()=>{if(fcDemoStart&&!document.hidden)fcRenderEvent();},1000);
 window.addEventListener('online',fcPoll);
 });
 

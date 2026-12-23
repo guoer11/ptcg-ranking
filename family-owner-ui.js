@@ -403,7 +403,7 @@ async function initFamilyDeviceTest(){
   button.onclick=async()=>{
     if(!select.value)return;
     button.disabled=true;msg.textContent='正在發送測試推播…';
-    try{const data=await call('test-device',{device_id:select.value});msg.textContent=data.results.map(r=>r.device_label+'：'+(r.sent?'推播服務已接受（請確認手機）':'發送失敗'+(r.status?' ('+r.status+')':''))).join('；');}
+    try{const data=await call('test-device',{device_id:select.value});msg.textContent=data.results.map(r=>r.device_label+'：'+(r.sent?'推播服務已接受，請到家庭配對中心確認裝置回報。測試通知不會建立賽事。':'發送失敗'+(r.status?' ('+r.status+')':''))).join('；');}
     catch(e){msg.textContent=e.message;}
     finally{button.disabled=!select.value;}
   };
