@@ -267,7 +267,13 @@ async function center(action:string,body:any){
  if(!d.center_seen||Date.now()-Date.parse(d.center_seen)>60000)await table().update({center_seen:now}).eq("id",d.id);
  const r=await service.rpc("family_rounds_v1",args);
  if(r.error)throw r.error;
- return json({ok:true,event:r.data,testAt:d.center_test,testResult:d.center_result,receivedAt:d.center_received,device:{device_label:d.device_label,player_filter_mode:d.player_filter_mode,allowed_player_ids:d.allowed_player_ids},sameSubscription:!!auth&&sub.endpoint===d.endpoint&&auth===d.auth,healthy:d.active&&sub.endpoint===d.endpoint&&auth===d.auth});
+ let event=r.data;
+ if(!event?.active && d.center_result==="服務已接受" && Date.now()-Date.parse(d.center_test)<600000){
+  const replay=await service.rpc("family_test_replay",args);
+  if(replay.error)throw replay.error;
+  if(replay.data?.players?.length)event=replay.data;
+ }
+ return json({ok:true,event,testAt:d.center_test,testResult:d.center_result,receivedAt:d.center_received,device:{device_label:d.device_label,player_filter_mode:d.player_filter_mode,allowed_player_ids:d.allowed_player_ids},sameSubscription:!!auth&&sub.endpoint===d.endpoint&&auth===d.auth,healthy:d.active&&sub.endpoint===d.endpoint&&auth===d.auth});
 }
 
 Deno.serve(async (req: Request) => {
@@ -329,9 +335,10 @@ Deno.serve(async (req: Request) => {
       const vapid=await loadVapid();
       const results=[];
       for(const row of rows){
+        const testStarted=new Date().toISOString();
         try{
           await sendNotification({endpoint:row.endpoint,keys:{p256dh:row.p256dh,auth:row.auth}},JSON.stringify({title:"[測試] 家庭裝置通知",body:row.device_label+"｜"+(row.player_filter_mode==="custom"?row.allowed_player_ids.join("、"):"全部追蹤玩家"),url:"/ptcg-ranking/family-notify.html",tag:"ptcg-family-test"}),{vapidDetails:vapid,TTL:300});
-          await service.from("family_push_subscriptions").update({center_test:new Date().toISOString(),center_result:"服務已接受"}).eq("id",row.id);
+          await service.from("family_push_subscriptions").update({center_test:testStarted,center_result:"服務已接受"}).eq("id",row.id);
           results.push({id:row.id,device_label:row.device_label,sent:true});
         }catch(e:any){
           const status=Number(e?.statusCode||0);
