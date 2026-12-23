@@ -73,7 +73,7 @@ const read=p=>fs.readFileSync(p,'utf8');
  tc.tournamentDeckRole='none';assert.doesNotMatch(vm.runInContext('renderTournamentResults(event)',tc),/官方牌組|data-official-player/);
  tc.tournamentDeckRole='admin';assert.match(vm.runInContext('renderTournamentResults(event)',tc),/data-official-player="tw22222222"/);
  assert.match(edge,/\.not\("first_results_at","is",null\)/);
- assert.match(edge,/\.gte\("first_results_at",automaticWindowStart\(clock\)\)/);
+ assert.match(edge,/else q=q\.lte\("next_check_at",stamp\)/);
  assert.match(edge,/\.is\("first_results_at",null\)/);
  assert.match(edge,/nextDeckCheck\(event.first_results_at,stamp\)/);
  assert.match(edge,/eligibleLeague\(e.league\)/);

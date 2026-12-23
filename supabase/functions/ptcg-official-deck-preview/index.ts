@@ -38,7 +38,13 @@ Deno.serve(async req=>{
   const clock=Date.now();
   if(clock>=Date.parse("2026-12-27T23:00:00+08:00")&&clock<Date.parse("2027-01-04T00:00:00+08:00"))return json({ok:true,skipped:"official maintenance"});
   const jobs=check(await db.rpc("official_deck_image_jobs",{p_mode:"preview",p_limit:200}))||[];
-  const rows=code?jobs.filter((r:any)=>r.code===code).slice(0,1):jobs.slice(0,1);
+  const candidates=code?jobs.filter((r:any)=>r.code===code):jobs;
+  const allowed=new Set<string>();
+  for(let i=0;i<candidates.length;i+=100){
+   const links=check(await db.from("official_deck_entries").select("code,official_deck_events!inner(league)").in("code",candidates.slice(i,i+100).map((r:any)=>r.code)).in("official_deck_events.league",["Ultra","Premier","Master"]));
+   for(const link of links)allowed.add(link.code);
+  }
+  const rows=candidates.filter((r:any)=>allowed.has(r.code)).slice(0,1);
   if(!rows.length)return json({ok:true,pending:false});
   const row=rows[0],path=row.code+".jpg";
   const claimed=check(await db.from("official_deck_recipes").update({preview_next_attempt_at:later(60)}).eq("code",row.code).eq("preview_next_attempt_at",row.preview_next_attempt_at).is("preview_path",null).select("code"));
@@ -54,11 +60,11 @@ Deno.serve(async req=>{
   const start=Date.now();
   const old=row.image_path===row.code+".png"?await bucket.download(row.image_path):null;
   let source=old?.data;
-  if(!source){
-   const response=await fetch("https://asia.pokemon-card.com/tw/deck-img/"+row.code+".png",{redirect:"error",signal:AbortSignal.timeout(16000)});
-   if(!response.ok)throw Error("official source HTTP "+response.status);
-   source=await response.blob();
-  }
+  // This path needs its own official image evidence. A cached PNG is not
+  // evidence that the official image endpoint has recovered.
+  const response=await fetch("https://asia.pokemon-card.com/tw/deck-img/"+row.code+".png",{method:source?"HEAD":"GET",redirect:"error",signal:AbortSignal.timeout(16000)});
+  if(!response.ok||!(response.headers.get("content-type")||"").toLowerCase().startsWith("image/png"))throw Error("official image source not verified: HTTP "+response.status);
+  if(!source)source=await response.blob();
   if(source.size>8388608)throw Error("original too large");
   const bytes=new Uint8Array(await source.arrayBuffer());
   const result=preview(bytes);

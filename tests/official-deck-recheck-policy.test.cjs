@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 (async()=>{
- const {DECK_LEAGUES,eligibleLeague,automaticWindowStart,nextDeckCheck,RECHECK_DAYS}=await import('../supabase/functions/ptcg-official-deck-archive/recheck-policy.ts');
+ const {DECK_LEAGUES,eligibleLeague,automaticWindowStart,nextDeckCheck,RECHECK_DAYS,AUTO_COMPLETE_AT}=await import('../supabase/functions/ptcg-official-deck-archive/recheck-policy.ts');
  assert.deepEqual([...DECK_LEAGUES],['Ultra','Premier','Master']);
  for(const value of DECK_LEAGUES)assert(eligibleLeague(value));
  for(const value of ['Great','Open','',null])assert(!eligibleLeague(value));
@@ -13,12 +13,12 @@ const assert=require('node:assert/strict');
   assert.equal(next,start+n*day,'checkpoint '+n);
   now=next+60000;
  }
- assert.equal(Date.parse(nextDeckCheck(first,now)),start+181*day);
+ assert.equal(nextDeckCheck(first,now),AUTO_COMPLETE_AT);
  assert.equal(Date.parse(automaticWindowStart(start+180*day+23*3600000)),start);
  assert.equal(Date.parse(automaticWindowStart(start+181*day)),start+day);
  assert.equal(Date.parse(nextDeckCheck(first,start+60*day)),start+63*day);
- assert.equal(Date.parse(nextDeckCheck(first,start+181*day)),start+181*day+20*60000);
+ assert.equal(nextDeckCheck(first,start+181*day),AUTO_COMPLETE_AT);
  assert.throws(()=>nextDeckCheck('bad',now));
  assert.throws(()=>nextDeckCheck(first,start));
- console.log('PASS: league allowlist, 21 exact checkpoints, Taipei 180-day window, late first scan, explicit recheck cooldown');
+ console.log('PASS: league allowlist, 21 exact checkpoints, Taipei 180-day window, late first scan, durable terminal checkpoint');
 })().catch(e=>{console.error(e);process.exitCode=1;});

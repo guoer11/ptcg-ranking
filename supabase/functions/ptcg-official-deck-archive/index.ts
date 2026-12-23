@@ -3,7 +3,7 @@ import {createRemoteJWKSet,jwtVerify} from "npm:jose@5.9.6";
 import {createClient} from "npm:@supabase/supabase-js@2.117.2";
 import {ORIGIN,validEvent,validCode,parseEvent,parseRecipe} from "./source.ts";
 import {maintenanceHold,verifiedEventRows,discoveryPatch,selectDiscoveryBatch} from "./source-health.ts";
-import {DECK_LEAGUES,eligibleLeague,automaticWindowStart,nextDeckCheck} from "./recheck-policy.ts";
+import {DECK_LEAGUES,eligibleLeague,AUTO_COMPLETE_AT,nextDeckCheck} from "./recheck-policy.ts";
 const db=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,{auth:{persistSession:false,autoRefreshToken:false}});
 const bucket=db.storage.from("official-deck-images");
 const now=()=>new Date().toISOString();
@@ -55,6 +55,7 @@ async function sync(revision="main"){
 }
 async function discover(event:any){
  if(!eligibleLeague(event.league)||!event.first_results_at)return {event:event.event_id,skipped:true};
+ const terminal=Date.parse(event.next_check_at)===Date.parse(AUTO_COMPLETE_AT);
  const claim=check(await db.from("official_deck_events").update({next_check_at:later(20)}).eq("event_id",event.event_id).eq("next_check_at",event.next_check_at).select("event_id,next_check_at"));
  if(!claim.length)return {event:event.event_id,skipped:true};
  try{
@@ -76,8 +77,12 @@ async function discover(event:any){
   // more later. Zero links never clear pending or last successful deck check.
   const stamp=Date.now();
   check(await db.from("official_deck_events").update(discoveryPatch(rows.length,new Date(stamp).toISOString(),nextDeckCheck(event.first_results_at,stamp))).eq("event_id",event.event_id).eq("next_check_at",claim[0].next_check_at));
-  return {event:event.event_id,links:rows.length,added:additions.length,conflicts};
- }catch(e){console.warn("official deck discovery",event.event_id,String(e));return {event:event.event_id,error:String(e)};}
+  return {event:event.event_id,links:rows.length,added:additions.length,conflicts,source_verified:true};
+ }catch(e){
+  // A manual recheck of a closed event must not silently reopen automatic polling.
+  if(terminal)check(await db.from("official_deck_events").update({next_check_at:AUTO_COMPLETE_AT}).eq("event_id",event.event_id).eq("next_check_at",claim[0].next_check_at));
+  console.warn("official deck discovery",event.event_id,String(e));return {event:event.event_id,error:String(e)};
+ }
 }
 async function capture(row:any){
  if(!validCode(row.code))return {error:"invalid code"};
@@ -92,10 +97,10 @@ async function capture(row:any){
  }catch(e){console.warn("official deck capture",row.code,String(e));return {code:row.code,error:String(e)};}
 }
 function officialImage(code:string){return ORIGIN+"/tw/deck-img/"+code+".png";}
-async function cleanupSourceHealthy(){
+async function cleanupSourceHealthy(limit=3){
  // A previous successful check alone may have found zero recipes. Probe only
  // events with actual stored source links, newest verified checks first.
- const candidates=check(await db.from("official_deck_events").select("event_id,official_deck_entries!inner(event_id)").in("league",[...DECK_LEAGUES]).not("checked_at","is",null).order("checked_at",{ascending:false}).order("event_id").limit(3));
+ const candidates=check(await db.from("official_deck_events").select("event_id,official_deck_entries!inner(event_id)").in("league",[...DECK_LEAGUES]).not("checked_at","is",null).order("checked_at",{ascending:false}).order("event_id").limit(limit));
  for(const event of candidates){
   if(!validEvent(String(event.event_id)))continue;
   try{
@@ -107,7 +112,9 @@ async function cleanupSourceHealthy(){
 }
 async function cleanup(){
  if(!await cleanupSourceHealthy())return [{skipped:true,reason:"official source not verified"}];
- const rows=check(await db.rpc("official_deck_image_jobs",{p_mode:"cleanup",p_limit:40}))||[];
+ const jobs=check(await db.rpc("official_deck_image_jobs",{p_mode:"cleanup",p_limit:40}))||[];
+ const allowed=await eligibleCodes(jobs.map((r:any)=>r.code));
+ const rows=jobs.filter((r:any)=>allowed.has(r.code));
  const results=[];
  for(let i=0;i<rows.length;i+=5){
   results.push(...await Promise.all(rows.slice(i,i+5).map(async (row:any)=>{
@@ -144,10 +151,11 @@ async function cleanup(){
 async function discoverDue(eventId="",firstOnly=false){
  const due=()=>{
   const clock=Date.now(),stamp=new Date(clock).toISOString();
-  let q=db.from("official_deck_events").select("event_id,event_date,league,first_results_at,next_check_at,result_check_pending").in("league",[...DECK_LEAGUES]).lte("next_check_at",stamp).not("first_results_at","is",null).lte("first_results_at",stamp).lte("event_date",today());
-  // Only a secret-authorized targeted poll may bypass the 180-day window;
-  // it still honors next_check_at, league eligibility, and source health.
-  if(!eventId||firstOnly)q=q.gte("first_results_at",automaticWindowStart(clock));
+  let q=db.from("official_deck_events").select("event_id,event_date,league,first_results_at,next_check_at,result_check_pending").in("league",[...DECK_LEAGUES]).not("first_results_at","is",null).lte("first_results_at",stamp).lte("event_date",today());
+  // Due timestamps survive an outage or missed cron. Only a verified final
+  // check closes the schedule, so an overdue event gets one terminal catch-up.
+  if(eventId&&!firstOnly)q=q.or("next_check_at.lte."+stamp+",next_check_at.eq."+AUTO_COMPLETE_AT);
+  else q=q.lte("next_check_at",stamp);
   return q;
  };
  const load=(pending:boolean)=>due().eq("result_check_pending",pending).order("next_check_at").order("event_date",{ascending:false}).order("event_id").limit(2);
@@ -168,12 +176,23 @@ async function discoverDue(eventId="",firstOnly=false){
  for(const event of events)discovery.push(await discover(event));
  return discovery;
 }
+async function eligibleCodes(codes:string[]){
+ const allowed=new Set<string>();
+ const unique=[...new Set(codes.filter(validCode))];
+ for(let i=0;i<unique.length;i+=100){
+  const links=check(await db.from("official_deck_entries").select("code,official_deck_events!inner(league)").in("code",unique.slice(i,i+100)).in("official_deck_events.league",[...DECK_LEAGUES]));
+  for(const row of links)allowed.add(row.code);
+ }
+ return allowed;
+}
 async function poll(eventId:string,recipeCode:string,firstOnly=false){
  const discovery=await discoverDue(eventId,firstOnly);
  const batchSize=firstOnly?3:8;
  const newEvents=discovery.filter((x:any)=>x.added>0).map((x:any)=>x.event);
  if(firstOnly&&!newEvents.length)return {discovery,captures:[]};
- const due=()=>db.from("official_deck_recipes").select("code,attempts,next_attempt_at,cards").is("captured_at",null).lte("next_attempt_at",now());
+ // Require at least one qualifying linked event BEFORE the limit, including
+ // explicit-code requests and the old general backlog.
+ const due=()=>db.from("official_deck_recipes").select("code,attempts,next_attempt_at,cards,official_deck_entries!inner(official_deck_events!inner(league))").in("official_deck_entries.official_deck_events.league",[...DECK_LEAGUES]).is("captured_at",null).lte("next_attempt_at",now());
  let recipes:any[]=[];
  if(recipeCode)recipes=check(await due().eq("code",recipeCode).limit(1));
  else{
@@ -194,7 +213,21 @@ async function poll(eventId:string,recipeCode:string,firstOnly=false){
   }
  }
  const captures=[];
- for(let i=0;i<recipes.length;i+=3)captures.push(...await Promise.all(recipes.slice(i,i+3).map(row=>capture(row))));
+ if(!recipes.length)return {discovery,captures};
+ // Do not drain old recipes during an ongoing maintenance/outage. Reuse a
+ // verified discovery in this batch; otherwise probe at most one known event.
+ const healthy=discovery.some((x:any)=>x.source_verified===true)||
+  (!discovery.some((x:any)=>x.error)&&await cleanupSourceHealthy(1));
+ if(!healthy)return {discovery,captures,skipped:"official deck event source not verified"};
+ // The first actual recipe must independently validate (60 cards). A failure
+ // stops the batch; do not fan out across the rest of the old backlog.
+ const first=await capture(recipes[0]);captures.push(first);
+ if(first.saved!==true)return {discovery,captures,skipped:"recipe source not verified"};
+ for(let i=1;i<recipes.length;i+=3){
+  const batch=await Promise.all(recipes.slice(i,i+3).map(row=>capture(row)));
+  captures.push(...batch);
+  if(batch.some(r=>r.error))break;
+ }
  return {discovery,captures};
 }
 Deno.serve(async req=>{

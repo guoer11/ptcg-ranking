@@ -6,7 +6,7 @@ const base='../supabase/functions/ptcg-official-deck-archive/';
 (async()=>{
  const {ORIGIN,validEvent,parseEvent}=await import(base+'source.ts');
  const {verifiedEventRows,discoveryPatch,selectDiscoveryBatch}=await import(base+'source-health.ts');
- const {DECK_LEAGUES,eligibleLeague,automaticWindowStart,nextDeckCheck}=await import(base+'recheck-policy.ts');
+ const {DECK_LEAGUES,eligibleLeague,AUTO_COMPLETE_AT,nextDeckCheck}=await import(base+'recheck-policy.ts');
  const edge=fs.readFileSync('supabase/functions/ptcg-official-deck-archive/index.ts','utf8');
  const extract=(name,next)=>{
   const from=edge.indexOf('async function '+name+'('),to=edge.indexOf(next,from);
@@ -34,6 +34,7 @@ const base='../supabase/functions/ptcg-official-deck-archive/';
   not(k,op,v){assert.equal(op,'is');assert.equal(v,null);this.filters.push(r=>r[k]!=null);return this;}
   in(k,values){this.filters.push(r=>values.includes(r[k]));return this;}
   gte(k,v){this.filters.push(r=>r[k]!=null&&r[k]>=v);return this;}
+  or(expr){const [a,b]=expr.split(',');const limit=a.slice('next_check_at.lte.'.length),terminal=b.slice('next_check_at.eq.'.length);this.filters.push(r=>r.next_check_at<=limit||r.next_check_at===terminal);return this;}
   order(k,options={}){this.orders.push([k,options.ascending!==false]);return this;}
   limit(n){this.cap=n;return this;}
   then(resolve,reject){return Promise.resolve().then(()=>this.run()).then(resolve,reject);}
@@ -52,7 +53,7 @@ const base='../supabase/functions/ptcg-official-deck-archive/';
  const db={from:table=>new Query(table)};
  const ctx=vm.createContext({db,now,later,today:()=>new Date(clock+8*3600000).toISOString().slice(0,10),
   check:r=>{if(r.error)throw Error(r.error);return r.data;},
-  ORIGIN,validEvent,parseEvent,verifiedEventRows,discoveryPatch,selectDiscoveryBatch,DECK_LEAGUES,eligibleLeague,automaticWindowStart,nextDeckCheck,
+  ORIGIN,validEvent,parseEvent,verifiedEventRows,discoveryPatch,selectDiscoveryBatch,DECK_LEAGUES,eligibleLeague,AUTO_COMPLETE_AT,nextDeckCheck,
   get:async url=>{const id=url.match(/\/event-search\/(\d+)\//)?.[1];assert(id);requests.push(id);const html=responses[id];if(html instanceof Error)throw html;return {text:async()=>html||validHTML()};},
   console:{warn(){},log(){}},Date:class extends Date{static now(){return clock;}}});
  vm.runInContext(stripTypeScriptTypes(code)+'\n;globalThis.api={discover,discoverDue,cleanupSourceHealthy};',ctx);
@@ -81,9 +82,15 @@ const base='../supabase/functions/ptcg-official-deck-archive/';
  reset([{...row(1),league:'Great'}, {...row(2),league:'Premier'}, {...row(3),league:'Master'}]);
  await api.discoverDue();assert.deepEqual(requests,['2','3']);
  requests=[];await api.discoverDue('1');assert.deepEqual(requests,[]);
+ // Old finite due work is recovered once, even when the final checkpoint
+ // collided with maintenance; a successful zero-link result closes it too.
  reset([{...row(1),first_results_at:'2026-06-01T00:00:00Z'}]);
- await api.discoverDue();assert.deepEqual(requests,[]);
- await api.discoverDue('1');assert.deepEqual(requests,['1']);
+ responses['1']=Error('HTTP 503');
+ await api.discoverDue();assert.deepEqual(requests,['1']);assert.equal(events[0].next_check_at,later(20));
+ clock+=21*60000;responses['1']=validHTML();
+ await api.discoverDue();assert.deepEqual(requests,['1','1']);assert.equal(events[0].next_check_at,AUTO_COMPLETE_AT);
+ clock+=24*3600000;await api.discoverDue();assert.deepEqual(requests,['1','1']);
+ responses['1']=Error('HTTP 503');await api.discoverDue('1');assert.deepEqual(requests,['1','1','1']);assert.equal(events[0].next_check_at,AUTO_COMPLETE_AT);
  reset([row(1),row(2),row(3),row(4)]);events.forEach((r,i)=>{r.checked_at=`2026-12-${String(27-i).padStart(2,'0')}T12:00:00Z`;});
  assert.equal(await api.cleanupSourceHealthy(),false);assert.deepEqual(requests,[]);
  entries.push({event_id:'4',code:deckCode});responses['4']=withDeck;
