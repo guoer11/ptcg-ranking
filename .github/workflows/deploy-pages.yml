@@ -126,6 +126,7 @@ jobs:
           node --experimental-strip-types tests/official-deck-source-health.test.cjs
           node --experimental-strip-types tests/official-deck-recovery.test.cjs
           node --experimental-strip-types tests/official-deck-recheck-policy.test.cjs
+          node --experimental-strip-types tests/official-deck-outage-queue.test.cjs
           node tests/top8-history-links.test.cjs
           python3 -m zipfile -t /tmp/deck-distribution-test.xlsx
 
