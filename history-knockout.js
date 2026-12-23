@@ -40,6 +40,7 @@
     if(!Array.isArray(rows)||rows.length<size+1)return null;
     const top=rows.filter(row=>Number.isInteger(row.rank)&&row.rank>=1&&row.rank<=size)
       .sort((a,b)=>a.rank-b.rank);
+    if(size===16&&(Number(archive.final.player_count)!==rows.length||!['official_final','completed_last_round'].includes(String(archive.final.source_status))))return null;
     if(top.length!==size||new Set(top.map(p=>p.rank)).size!==size
       ||new Set(top.map(p=>String(p.id).toLowerCase())).size!==size
       ||(size===16&&top.some(p=>!/^tw\d{6,12}$/i.test(String(p.id)))))return null;
@@ -263,6 +264,15 @@ function masterTitle(title){
     if(current?.event?.tid===tid&&panel.dataset.ready==='1'&&(bracketBusy||bracketDirty))return;
     ++generation;current=archive;eventId='';masterMode=true;bracketGames=MASTER_GAMES;bracketKeys=bracketGames.map(g=>g.key);
     const saved=archive.knockout?.podium?.master_bracket;
+    const currentSeeds=getTop(archive).map(p=>[p.rank,String(p.id).toLowerCase()]);
+    if(saved&&JSON.stringify(saved.seeds)!==JSON.stringify(currentSeeds)){
+      masterConfirmed=false;bracketWinners={};bracketBase={};bracketDirty=false;bracketBusy=false;
+      panel.dataset.ready='0';panel.hidden=false;
+      $('historyKnockoutBracket').textContent='官方預賽名次已變更，既有 TOP16 戰況已保留；暫停編輯，請先確認原始籤位。';
+      if($('historyBracketSave'))$('historyBracketSave').hidden=true;
+      if($('historyKnockoutLegacy'))$('historyKnockoutLegacy').hidden=true;
+      bracketStatus('籤位不一致，未覆寫任何歷史結果。',true);return;
+    }
     masterConfirmed=saved?.confirmed===true;
     masterRevision=archive.knockout?.updated_at||null;
     bracketWinners=Object.fromEntries(bracketKeys.map(k=>[k,String(saved?.winners?.[k]||'').toLowerCase()]));
