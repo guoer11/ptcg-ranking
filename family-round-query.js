@@ -473,7 +473,7 @@
 
     document.addEventListener('ptcg-family-preferences-updated',()=>refreshFromCurrentState({autoFill:true}));
     const version = document.querySelector('.family-notify-version strong');
-    if (version) version.textContent = '目前版本 v2.5.0';
+    if (version) version.textContent = '目前版本 v3.15.0';
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true });
