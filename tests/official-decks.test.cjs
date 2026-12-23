@@ -74,7 +74,7 @@ const read=p=>fs.readFileSync(p,'utf8');
  tc.tournamentDeckRole='admin';assert.match(vm.runInContext('renderTournamentResults(event)',tc),/data-official-player="tw22222222"/);
  assert.match(edge,/\.not\("first_results_at","is",null\)\.or\("result_check_pending.eq.true,event_date.gte."\+cutoff\(\)\)/);
  assert.match(edge,/\.is\("first_results_at",null\)/);
- assert.match(edge,/next_check_at:later\(60\)/);
+ assert.match(edge,/discoveryPatch\(rows.length,now\(\),later\(rows.length\?60:360\)\)/);
  assert.match(edge,/7\*86400000/);
  assert.match(edge,/if\(!await githubAuthorized\(req\)\)/);
  assert.match(edge,/repository_id==="1360869476"/);

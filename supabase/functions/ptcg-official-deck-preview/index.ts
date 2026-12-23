@@ -34,6 +34,9 @@ Deno.serve(async req=>{
   if(!secret||req.headers.get("x-ptcg-cron-secret")!==secret)return json({ok:false},403);
   const body=await req.json(),code=String(body.code||"");
   if(code&&!/^[A-Za-z0-9]{6}-[A-Za-z0-9]{6}-[A-Za-z0-9]{6}$/.test(code))return json({ok:false},400);
+  // Match the archive hold window; after Jan 4 only a valid PNG can succeed.
+  const clock=Date.now();
+  if(clock>=Date.parse("2026-12-27T23:00:00+08:00")&&clock<Date.parse("2027-01-04T00:00:00+08:00"))return json({ok:true,skipped:"official maintenance"});
   const jobs=check(await db.rpc("official_deck_image_jobs",{p_mode:"preview",p_limit:200}))||[];
   const rows=code?jobs.filter((r:any)=>r.code===code).slice(0,1):jobs.slice(0,1);
   if(!rows.length)return json({ok:true,pending:false});
