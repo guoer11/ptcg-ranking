@@ -1,0 +1,296 @@
+name: Taiwan archive registration offline review (no deployment)
+on:
+  push:
+    branches: ["feature/tw-archive-only-v3.13.0"]
+permissions:
+  contents: read
+concurrency:
+  group: ptcg-taiwan-archive-offline-review
+  cancel-in-progress: true
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact review commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies only
+        run: pip install -r requirements.txt
+
+      - name: Taiwan scraper offline regression tests
+        run: |
+          python -m unittest discover -s tests -p 'test_audit_tournament_points.py' -v
+          python -m unittest discover -s tests -p 'test_tournament_recheck.py' -v
+          python -m unittest discover -s tests -p 'test_tournament_listing*.py' -v
+          python -m unittest discover -s tests -p 'test_ranking_guard.py' -v
+
+      - name: Verify preliminary standings UI
+        run: |
+          node --check preliminary-ui.js
+          node --check ranking-projection.js
+          node tests/preliminary-ui.test.cjs
+          node tests/preliminary-archive-bridge.test.cjs
+          node tests/preliminary-20261121.test.cjs
+          node tests/ranking-projection.test.cjs
+          node --check pairing.js
+          node --check pairing-odds.js
+          node --check pairing-match-archive.js
+          node --check archive-manual-registration.js
+          node tests/archive-manual-registration.test.cjs
+          node --check history-center.js
+          node --check pairing-workspace.js
+          node tests/pairing-workspace.test.cjs
+          node --check history-knockout.js
+          node tests/history-center.test.cjs
+          node tests/tournament-weekday.test.cjs
+          node tests/pairing-collapse.test.cjs
+          node tests/multi-player-watch.test.cjs
+          node tests/multi-player-badges.test.cjs
+          node tests/family-badges.test.cjs
+          node tests/security-hardening.test.cjs
+          node tests/family-owner-loading.test.cjs
+          node tests/guest-defaults.test.cjs
+          node --check family-owner-ui.js
+          node --check family-notify.js
+          node --check family-round-query.js
+          node tests/family-device-routing.test.cjs
+          node tests/pairing-watch-latency.test.cjs
+          node --check pairing-guest-admin.js
+          node tests/pairing-guest-access.test.cjs
+          node tests/push-pairing-preference.test.cjs
+          node tests/guest-real-names.test.cjs
+          node tests/default-tracking-players.test.cjs
+          node tests/mobile-site-nav.test.cjs
+          node tests/history-auth-stability.test.cjs
+          node tests/history-guest-readonly.test.cjs
+          node tests/history-bracket.test.cjs
+          node tests/top8-shared.test.cjs
+          node tests/top8-current-event.test.cjs
+          node tests/pairing-match-archive.test.cjs
+          node tests/archive-deck-editor.test.cjs
+          node tests/history-archive-speed.test.cjs
+          python -m unittest discover -s tests -p 'test_sync_knockout.py'
+          node tests/pairing-interim-ranking.test.cjs
+          node tests/pairing-last-round-final.test.cjs
+          node --check pairing-deck-scout.js
+          node --check player-badges.js
+          node tests/player-attention-note.test.cjs
+          node --check wcs-2027-standalone.js
+          node --check lookup-ui.js
+          node --check app.js
+          node --check baseball-3d.js
+          node tests/player-current-points.test.cjs
+          node tests/desktop-event-name.test.cjs
+          node tests/official-account-status.test.cjs
+          node tests/wcs-2027-lookup.test.cjs
+          node tests/wcs-mobile-badge.test.cjs
+          node tests/pairing-scout-safety.test.cjs
+          node tests/pairing-round-sync.test.cjs
+          node --check deck-settings-ui.js
+          node tests/deck-rename.test.cjs
+          node tests/deck-catalog-guest.test.cjs
+          node tests/deck-settings-search.test.cjs
+          node tests/scout-free-name.test.cjs
+          node --check deck-distribution.js
+          node tests/deck-distribution.test.cjs
+          node --check official-decks.js
+          node tests/official-decks.test.cjs
+          node --experimental-strip-types tests/official-deck-source-health.test.cjs
+          node --experimental-strip-types tests/official-deck-recovery.test.cjs
+          node --experimental-strip-types tests/official-deck-recheck-policy.test.cjs
+          node --experimental-strip-types tests/official-deck-outage-queue.test.cjs
+          node tests/top8-history-links.test.cjs
+          python3 -m zipfile -t /tmp/deck-distribution-test.xlsx
+
+      - name: Build public site artifact
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/data _site/data/players _site/data/seasons _site/assets/q-icons
+          cp deck-distribution.js deck-distribution.css official-decks.js official-decks.css top8-deck.html pairing-workspace.js pairing-workspace.css archive-manual-registration.js _site/
+          cp index.html tournaments.html pairing.html history.html history-center.js history-center.css history-knockout.js family-notify.html pun-game.html baseball-game.html baseball-roster.html manifest.webmanifest sw.js app.js preliminary-ui.js ranking-projection.js identity-ui.js auth-ui.js auth-ui.css lookup-ui.js lookup-ui.css ranking-season-ui.js ranking-season-ui.css tournaments.js tournaments.css pairing.js pairing.css pairing-auth-stability.js pairing-odds.js pairing-odds-engine.js pairing-odds-worker.js pairing-odds.css pairing-quick-lookup.js pairing-quick-lookup.css pairing-deck-scout.js pairing-deck-scout.css pairing-history.js pairing-history.css pairing-hotfix-v2.2.2.js pairing-v222-r4.js deck-settings-ui.js deck-settings-ui.css update-log-ui.js update-log-ui.css site-version.js site-nav.css styles.css summary-compact.css push-ui.js push-ui.css push-fix.js line-ui.js site-account-ui.js account-hub-v2.js account-hub-v2.css family-owner-ui.js family-owner-ui.css family-notify.js family-notify.css family-round-query.js player-badges.js player-badges.css family-attention-bridge.js wcs-2027-standalone.js wcs-2027-standalone.css pairing-match-archive.js pairing-match-archive.css pairing-guest-admin.js _site/
+          # Publish uniquely named copies for history clients that retain old assets.
+          cp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r1.js
+          cp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r1.css
+          cmp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r1.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r1.css
+          # Keep previous URLs available to installed PWAs while publishing the new revision.
+          cp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r2.js
+          cp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r2.css
+          cmp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r2.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r2.css
+          cp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r3.js
+          cp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r3.css
+          cmp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r3.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r3.css
+          cp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r4.js
+          cp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r4.css
+          cmp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r4.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r4.css
+          # Fresh document URL for installed clients retaining a cached history.html.
+          cp history.html _site/history-2.17.2-r4.html
+          cmp history.html _site/history-2.17.2-r4.html
+          cp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r5.js
+          cp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r5.css
+          cmp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r5.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r5.css
+          cp history.html _site/history-2.17.2-r5.html
+          cmp history.html _site/history-2.17.2-r5.html
+          cp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r6.js
+          cp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r6.css
+          cmp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r6.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r6.css
+          cp history.html _site/history-2.17.2-r6.html
+          cmp history.html _site/history-2.17.2-r6.html
+          cp pairing-match-archive.js _site/pairing-match-archive-3.4.0-r1.js
+          cp pairing-match-archive.css _site/pairing-match-archive-3.4.0-r1.css
+          cp pairing-match-archive.js _site/pairing-match-archive-3.9.0-r5.js
+          cp pairing-match-archive.css _site/pairing-match-archive-3.9.0-r5.css
+          cp pairing-match-archive.js _site/pairing-match-archive-3.10.3.js
+          cmp pairing-match-archive.js _site/pairing-match-archive-3.10.3.js
+          cp pairing-match-archive.js _site/pairing-match-archive-3.13.0-r1.js
+          cp pairing-match-archive.css _site/pairing-match-archive-3.13.0-r1.css
+          cmp pairing-match-archive.js _site/pairing-match-archive-3.13.0-r1.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-3.13.0-r1.css
+          cp pairing-match-archive.js _site/pairing-match-archive-3.12.1-r2.js
+          cp pairing-match-archive.css _site/pairing-match-archive-3.12.1-r2.css
+          cmp pairing-match-archive.js _site/pairing-match-archive-3.12.1-r2.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-3.12.1-r2.css
+          cp pairing-match-archive.js _site/pairing-match-archive-3.10.3-r1.js
+          cp pairing-match-archive.css _site/pairing-match-archive-3.10.3-r1.css
+          cmp pairing-match-archive.js _site/pairing-match-archive-3.10.3-r1.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-3.10.3-r1.css
+          cmp pairing-match-archive.js _site/pairing-match-archive-3.9.0-r5.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-3.9.0-r5.css
+          cp pairing-match-archive.js _site/pairing-match-archive-3.3.0-r1.js
+          cp pairing-match-archive.css _site/pairing-match-archive-3.3.0-r1.css
+          cp pairing-match-archive.js _site/pairing-match-archive-3.2.1-r4.js
+          cp pairing-match-archive.css _site/pairing-match-archive-3.2.1-r4.css
+          cp pairing-match-archive.js _site/pairing-match-archive-3.2.1-r3.js
+          cp pairing-match-archive.css _site/pairing-match-archive-3.2.1-r3.css
+          cp pairing-match-archive.js _site/pairing-match-archive-3.2.1-r2.js
+          cp pairing-match-archive.css _site/pairing-match-archive-3.2.1-r2.css
+          cp pairing-match-archive.js _site/pairing-match-archive-3.2.1-r1.js
+          cp pairing-match-archive.css _site/pairing-match-archive-3.2.1-r1.css
+          cp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r7.js
+          cp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r7.css
+          cmp pairing-match-archive.js _site/pairing-match-archive-2.17.2-r7.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-2.17.2-r7.css
+          cp history.html _site/history-2.17.2-r7.html
+          cmp history.html _site/history-2.17.2-r7.html
+          cp history.html _site/history-2.17.3.html
+          cmp history.html _site/history-2.17.3.html
+          cp history.html _site/history-2.17.3-r1.html
+          cmp history.html _site/history-2.17.3-r1.html
+          cp pairing.html _site/pairing-2.17.4.html
+          cmp pairing.html _site/pairing-2.17.4.html
+          cp pairing.html _site/pairing-2.18.0.html
+          cmp pairing.html _site/pairing-2.18.0.html
+          cp pairing.js _site/pairing-2.18.1.js
+          cmp pairing.js _site/pairing-2.18.1.js
+          cp player-badges.js _site/player-badges-2.18.1.js
+          cmp player-badges.js _site/player-badges-2.18.1.js
+          cp pairing.html _site/pairing-2.18.1.html
+          cmp pairing.html _site/pairing-2.18.1.html
+          cp pairing.js _site/pairing-2.18.1-r1.js
+          cmp pairing.js _site/pairing-2.18.1-r1.js
+          cp pairing.js _site/pairing-2.19.1.js
+          cmp pairing.js _site/pairing-2.19.1.js
+          cp pairing.js _site/pairing-3.0.0.js
+          cmp pairing.js _site/pairing-3.0.0.js
+          cp pairing.html _site/pairing-2.18.1-r1.html
+          cmp pairing.html _site/pairing-2.18.1-r1.html
+          cp family-notify.js _site/family-notify-2.4.1.js
+          cmp family-notify.js _site/family-notify-2.4.1.js
+          cp family-round-query.js _site/family-round-query-2.4.1.js
+          cmp family-round-query.js _site/family-round-query-2.4.1.js
+          cp family-attention-bridge.js _site/family-attention-bridge-2.4.1.js
+          cmp family-attention-bridge.js _site/family-attention-bridge-2.4.1.js
+          cp player-badges.js _site/player-badges-family-2.4.1.js
+          cmp player-badges.js _site/player-badges-family-2.4.1.js
+          cp family-notify.css _site/family-notify-2.4.1.css
+          cmp family-notify.css _site/family-notify-2.4.1.css
+          cp wcs-2027-standalone.js _site/wcs-2027-family-2.4.1.js
+          cmp wcs-2027-standalone.js _site/wcs-2027-family-2.4.1.js
+          cp family-notify.js _site/family-notify-2.5.0.js
+          cmp family-notify.js _site/family-notify-2.5.0.js
+          cp family-round-query.js _site/family-round-query-2.5.0.js
+          cmp family-round-query.js _site/family-round-query-2.5.0.js
+          cp family-attention-bridge.js _site/family-attention-bridge-2.5.0.js
+          cmp family-attention-bridge.js _site/family-attention-bridge-2.5.0.js
+          cp player-badges.js _site/player-badges-family-2.5.0.js
+          cmp player-badges.js _site/player-badges-family-2.5.0.js
+          cp family-notify.css _site/family-notify-2.5.0.css
+          cmp family-notify.css _site/family-notify-2.5.0.css
+          cp wcs-2027-standalone.js _site/wcs-2027-family-2.5.0.js
+          cmp wcs-2027-standalone.js _site/wcs-2027-family-2.5.0.js
+          cp baseball-reference-ui.css baseball-3d.css baseball-3d.js baseball-online.html _site/
+          cp -R pitching-app _site/pitching-app
+          cp assets/q-icons/*.webp _site/assets/q-icons/
+          cp data/pairing-odds-3000442*.json _site/data/
+          cp data/wcs_2027_invites.json _site/data/wcs_2027_invites.json
+          cp data/ranking.json _site/data/ranking.json
+          cp data/preliminary_results.json _site/data/preliminary_results.json
+          # This source map is used by the private history Top8 editor to
+          # link archived TID to the official event ID.
+          cp data/preliminary_sources.json _site/data/preliminary_sources.json
+          test -s _site/data/preliminary_sources.json
+          cp data/knockout_results.json _site/data/knockout_results.json
+          cp data/ranking_history.json _site/data/ranking_history.json
+          if [ -f data/season_2025_26.json ]; then
+            cp data/season_2025_26.json _site/data/season_2025_26.json
+          else
+            printf '%s\n' '{"season":"2025-26","updated_at":null,"players":{}}' > _site/data/season_2025_26.json
+          fi
+          cp data/tournaments.json _site/data/tournaments.json
+          if [ -f data/player_badges.json ]; then
+            cp data/player_badges.json _site/data/player_badges.json
+          else
+            printf '%s\n' '{"season":"2026-27","generated_at":null,"great_window_days":60,"players":{}}' > _site/data/player_badges.json
+          fi
+          cp data/update_log_ranking.json _site/data/update_log_ranking.json
+          cp data/update_log_tournaments.json _site/data/update_log_tournaments.json
+          if [ -f data/cpbl_batting_2026.json ]; then
+            cp data/cpbl_batting_2026.json _site/data/cpbl_batting_2026.json
+          else
+            printf '%s\n' '{"year":2026,"updated_at":null,"count":0,"players":{}}' > _site/data/cpbl_batting_2026.json
+          fi
+          if [ -f data/cpbl_pitching_2026.json ]; then
+            cp data/cpbl_pitching_2026.json _site/data/cpbl_pitching_2026.json
+          else
+            printf '%s\n' '{"year":2026,"updated_at":null,"count":0,"pitchers":{}}' > _site/data/cpbl_pitching_2026.json
+          fi
+          if [ -f data/tournament_registration.json ]; then
+            cp data/tournament_registration.json _site/data/tournament_registration.json
+          else
+            printf '%s\n' '{"updated_at":null,"events":{}}' > _site/data/tournament_registration.json
+          fi
+          cp -R data/players/. _site/data/players/
+          cp -R data/seasons/. _site/data/seasons/
+          python -m pip install --disable-pip-version-check --quiet pillow
+          python generate_pwa_icons.py _site
+          touch _site/.nojekyll
+          if find _site -type f -name 'player_identity*.json' | grep -q .; then
+            echo "Identity database must never be included in the public Pages artifact."
+            exit 1
+          fi
+
+      - name: Verify built archive entrypoint
+        run: |
+          test -s _site/archive-manual-registration.js
+          cmp archive-manual-registration.js _site/archive-manual-registration.js
+          cmp pairing-match-archive.js _site/pairing-match-archive-3.13.0-r1.js
+          cmp pairing-match-archive.css _site/pairing-match-archive-3.13.0-r1.css
+          grep -q 'site-version.js?v=3.13.0' _site/history.html
+          grep -q 'archive-manual-registration.js?v=3.13.0' _site/history.html
+          grep -q 'pairing-match-archive-3.13.0-r1.js' _site/history.html
+      - name: Test-only completion
+        run: echo "No official login, scraping jobs, notifications, Supabase deployment or Pages upload invoked."

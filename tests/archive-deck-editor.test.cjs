@@ -42,7 +42,10 @@ search.value='ｂｏｘ';ctx.applyArchiveDeckSearch(catalog,search,select,count)
 search.value='';ctx.applyArchiveDeckSearch(catalog,search,select,count);assert.match(count.textContent,/4 \/ 4/);
 assert.match(source,/search\.addEventListener\("input",filter\)/);
 assert.match(source,/search\.addEventListener\("compositionend",filter\)/);
-assert.match(fs.readFileSync('history.html','utf8'),/pairing-match-archive-3\.12\.1-r2\.js/);
+const archivePage=fs.readFileSync('history.html','utf8');
+const archiveAsset=archivePage.match(/src="(pairing-match-archive-\d+\.\d+\.\d+-r\d+\.js)"/)?.[1];
+assert(archiveAsset,'history must load a uniquely versioned archive script');
+assert(fs.readFileSync('.github/workflows/deploy-pages.yml','utf8').includes('cp pairing-match-archive.js _site/'+archiveAsset),'published archive alias must use current source');
 console.log('PASS: archive deck search, selection preservation, unmatched options, full-width and IME filtering');
 
 assert.equal(ctx.archiveDeckSaveName(catalog,'水牛螃蟹袋獸',''),'水牛螃蟹袋獸');

@@ -13,7 +13,7 @@
   <!-- 歷史賽事牌組分布共用即時配對的甜甜圈圖版型，必須先載入基礎 CSS -->
   <link rel="stylesheet" href="pairing-deck-scout.css?v=2.12.1-r1">
   <link rel="stylesheet" href="pairing-history.css?v=2.6.0-r1">
-  <link rel="stylesheet" href="pairing-match-archive-3.12.1-r2.css">
+  <link rel="stylesheet" href="pairing-match-archive-3.13.0-r1.css">
   <link rel="stylesheet" href="history-center.css?v=3.11.0-r2">
   <style id="archiveFitCritical">
     #matchArchive .archive-scroll { max-width:100%; min-width:0; }
@@ -42,7 +42,7 @@
   </style>
 <link rel="stylesheet" href="deck-distribution.css?v=3.3.1">
 <style>[data-history-admin-only][hidden],#historyBracketSave[hidden]{display:none!important}@media(max-width:600px){#historyProtectedMain[data-history-role="guest"] #matchArchive .archive-standings-table th:nth-child(3){padding-right:3px!important}}</style>
-<link rel="stylesheet" href="pairing-workspace.css?v=3.12.2-r3">
+<link rel="stylesheet" href="pairing-workspace.css?v=3.13.0-r3">
 </head>
 <body class="site-bottom-nav-page">
 <header class="site-header pairing-header">
@@ -62,7 +62,21 @@
 <section class="panel history-panel">
           <details id="matchArchive" class="pairing-history-panel" open>
             <summary>官方對戰與排名封存</summary>
-            <p class="archive-note">開始追蹤時自動登記整場賽事，後端每 5 分鐘保存已公布的各輪配對；官方暫定排名與正式最終排名分開封存，避免誤認為賽事已完成。官方網站關閉後，仍可讀取已成功封存的資料；尚未擷取到的輪次無法事後補回。</p>
+            <p class="archive-note">開始追蹤時自動登記整場賽事；管理者亦可單獨登記封存。後端每 5 分鐘保存已公布的各輪配對；官方暫定排名與正式最終排名分開封存，避免誤認為賽事已完成。官方網站關閉後，仍可讀取已成功封存的資料；尚未擷取到的輪次無法事後補回。</p>
+            <details id="matchArchiveRegisterPanel" class="archive-register-panel" data-history-admin-only hidden>
+              <summary>新增賽事封存（不追蹤玩家）</summary>
+              <p class="archive-note">只需貼上各組的活動或 Round 網址。可同時登記大師、少年、孩童組，不需要玩家 ID、不占個人配對追蹤名額，也不發送配對通知。關閉網頁後，後端仍按既有排程封存。</p>
+              <form id="matchArchiveRegisterForm" class="archive-register-form">
+                <label for="matchArchiveRegisterUrl">官方賽事網址
+                  <input id="matchArchiveRegisterUrl" class="search-input" type="url" maxlength="2048" required autocomplete="off" placeholder="https://tcg.sfc-jpn.jp/tour.asp?tid=…" />
+                </label>
+                <button id="matchArchiveRegisterButton" type="submit" class="primary-btn" disabled>開始封存賽事</button>
+              </form>
+              <div id="matchArchiveRegisterStatus" role="status" aria-live="polite"></div>
+              <p class="archive-note">請於比賽開始時登記，以免官方關閉早期輪次。預設回查期限 72 小時；如需確認總輪數，可選擇該賽事後使用下方既有設定。重複登記不會覆蓋歷史或重新啟動逾期賽事。按「更新封存清單」可取得最新進度。</p>
+              <h3 class="archive-register-heading">封存狀態（進行中及最近五場其他賽事）</h3>
+              <ul id="matchArchiveRegisterList" class="archive-register-list" aria-label="封存狀態"></ul>
+            </details>
             <div class="archive-controls">
               <label>歷史賽事<select id="matchArchiveEvent" class="search-input" aria-label="歷史賽事"></select></label>
               <label>對戰輪次<select id="matchArchiveRound" class="search-input" aria-label="封存輪次"></select></label>
@@ -117,16 +131,17 @@
 <a class="primary-btn" href="index.html">回玩家排行登入</a></section></main>
 <footer class="footer"><div class="wrap">賽事封存資料僅限授權帳號存取，正式名次與積分仍依 Pokémon Asia 公告。</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-<script src="site-version.js?v=3.12.2" defer></script>
+<script src="site-version.js?v=3.13.0" defer></script>
   <script src="site-nav-viewport.js?v=3.5.5" defer></script>
   <script src="official-decks.js?v=3.8.0-r5-3.11.0" defer></script>
 <script src="history-center.js?v=3.3.0" defer></script>
 <script src="deck-distribution.js?v=3.5.3" defer></script>
-<script src="pairing-history.js?v=3.12.2" defer></script>
-<script src="pairing-match-archive-3.12.1-r2.js" defer></script>
-<script src="history-knockout.js?v=3.12.2-r3" defer></script>
-<script src="site-account-ui.js?v=3.12.2" defer></script>
-<script src="pairing-guest-admin.js?v=3.12.2" defer></script>
+<script src="pairing-history.js?v=3.13.0" defer></script>
+<script src="archive-manual-registration.js?v=3.13.0" defer></script>
+<script src="pairing-match-archive-3.13.0-r1.js" defer></script>
+<script src="history-knockout.js?v=3.13.0-r3" defer></script>
+<script src="site-account-ui.js?v=3.13.0" defer></script>
+<script src="pairing-guest-admin.js?v=3.13.0" defer></script>
 <script id="historyFreshNavigation">
 /* Only explicit navigation to history bypasses a cached document.
    Keep existing href attributes for the authorization selectors. */
@@ -140,6 +155,6 @@ document.addEventListener('click', function(event) {
   window.location.assign(url.href);
 });
 </script>
-<script src="pairing-workspace.js?v=3.12.2-r4" defer></script>
+<script src="pairing-workspace.js?v=3.13.0-r4" defer></script>
 </body>
 </html>

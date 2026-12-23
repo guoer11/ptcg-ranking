@@ -13,6 +13,7 @@
   const CACHE_MS=90*1000;
   const COMPLETED_CACHE_MS=5*60*1000;
   let archiveGeneration=0,loadedForUser="",refreshPromise=null;
+  let manualArchiveController=null;
   const token=()=>typeof pairingSession!=="undefined"&&pairingAuthorized?pairingSession?.access_token:null;
   // Resolve the current SDK session rather than reusing a stale in-memory token
   // after iOS restores the page. Retry only read requests, never mutations.
@@ -359,6 +360,7 @@
         if(!token()||accountId()!==user)return;
         archives=data.archives||[];
         loadedForUser=user;
+        manualArchiveController?.render(archives);
         if(force)archiveCache.clear();
         await applyArchiveGroup(archiveGroup,force);
       }catch(e){if(!token())return;message("讀取封存清單失敗："+String(e.message||e),true);if(!loadedForUser&&$("matchArchiveRows"))$("matchArchiveRows").textContent="封存清單尚未成功載入，並非沒有封存資料。請按更新封存清單重試。";}
@@ -394,6 +396,22 @@
     try {await api("link",{tid:activeTid,day1_tid:parent});message("已將目前 TID 設為 Day 2，並與 Day 1 封存關聯。");await refresh();}
     catch(e){message(String(e.message||e),true);}
   }
+  function manualArchives(){return loadedForUser===accountId()&&token()?archives:[];}
+  async function inspectManualArchive(tid){
+    if(!pairingAuthorized||pairingAccessRole!=="admin")throw Error("僅管理者可管理賽事封存");
+    if(window.PTCGTop8HasUnsaved?.())throw Error("請先儲存 TOP8 戰況，再切換賽事。");
+    const item=manualArchives().find(a=>String(a.tid)===String(tid));
+    if(!item)throw Error("封存清單尚未更新，請先更新清單。");
+    const select=$("matchArchiveEvent");
+    if(!select)throw Error("封存賽事選單未載入");
+    if(!Array.from(select.options).some(o=>o.value===String(tid))){
+      document.querySelector('[data-workspace-group="All"]')?.click();
+    }
+    if(!Array.from(select.options).some(o=>o.value===String(tid)))throw Error("請切換至「全部」組別後選擇賽事。");
+    closeDeckEditor();
+    select.value=String(tid);
+    await choose(String(tid));
+  }
   function init() {
     document.addEventListener("pairing:tracking-started",registerFromTracking);
     // A private knockout save must invalidate its cached podium immediately.
@@ -404,6 +422,11 @@
       for(const key of archiveCache.keys())if(key.startsWith(prefix))archiveCache.delete(key);
     });
     if(!$("matchArchive"))return;
+    manualArchiveController=window.PTCGManualArchive?.mount({doc:document,request:api,currentUser:accountId,
+      isAdmin:()=>pairingAuthorized&&pairingAccessRole==="admin",getArchives:manualArchives,
+      hasUnsaved:()=>Boolean(window.PTCGTop8HasUnsaved?.()),inspect:inspectManualArchive,
+      reload:async()=>{if(refreshPromise)await refreshPromise;if(window.PTCGTop8HasUnsaved?.())return null;await refresh(true);return manualArchives();}})||null;
+    manualArchiveController?.render(manualArchives());
     $("matchArchiveEvent")?.addEventListener("change",e=>{if(window.PTCGTop8HasUnsaved?.()){e.target.value=activeTid;message("請先儲存 TOP8 戰況再切換賽事。",true);return;}closeDeckEditor();void choose(e.target.value);});
     document.addEventListener("workspace:group",e=>{if(window.PTCGTop8HasUnsaved?.())return;closeDeckEditor();const group=e.detail?.group||"All";if(loadedForUser!==accountId()||!loadedForUser){archiveGroup=group;void refresh();return;}void applyArchiveGroup(group);});
     $("matchArchiveRound")?.addEventListener("change",()=>{closeDeckEditor();void loadSelected();});
@@ -419,10 +442,12 @@
       if(!ev.detail?.allowed){
         closeDeckEditor();++archiveGeneration;archiveCache.clear();lastRoundByTid.clear();
         archives=[];view=null;activeTid="";loadedForUser="";lastTidByGroup.clear();lastSearchByTid.clear();archiveGroup="All";
+        manualArchiveController?.render([]);
         if($("matchArchiveRows"))$("matchArchiveRows").textContent="目前尚未載入封存賽事。";if($("matchArchiveEvent"))$("matchArchiveEvent").innerHTML="";
         return;
       }
       if(pairingAccessRole!=="admin")closeDeckEditor();
+      manualArchiveController?.render(manualArchives());
       if(view)renderRows();
       if($("matchArchive")?.open&&(!archives.length||loadedForUser!==accountId()))void refresh();
     });
