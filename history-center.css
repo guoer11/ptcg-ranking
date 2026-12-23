@@ -72,3 +72,7 @@
 .history-bracket-history{display:block;min-width:0;font-size:12px;line-height:1.4}
 .history-bracket-history .history-bracket-deck-link{display:inline-block;width:auto;max-width:100%;min-height:0;margin:0;padding:3px 0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#225e9c;font:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
 .history-bracket-deck-link:focus-visible{outline:2px solid #225e9c;outline-offset:2px}
+
+/* Master TOP16: four stages; compact stage tabs on smaller screens. */
+@media(min-width:1101px){.history-bracket[data-cut="16"] .history-bracket-columns{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+@media(max-width:1100px){.history-bracket[data-cut="16"] .history-bracket-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}.history-bracket[data-cut="16"] .history-bracket-columns{display:block}.history-bracket[data-cut="16"] .history-bracket-stage{display:none}.history-bracket[data-cut="16"] .history-bracket-stage.is-mobile-active{display:flex}}

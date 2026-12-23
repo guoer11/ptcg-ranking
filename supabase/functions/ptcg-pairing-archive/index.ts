@@ -516,6 +516,49 @@ async function writeKnockout(tid:string,eventId:string,podium:any,existing:any){
   if(r.error)throw r.error;
   return r.data;
 }
+const MASTER_PAIRS=[[1,16],[8,9],[4,13],[5,12],[3,14],[6,11],[7,10],[2,15]];
+const MASTER_KEYS=[...Array.from({length:8},(_,i)=>"r16"+(i+1)),...BRACKET_KEYS];
+function masterTitle(title:string){
+  return /(?:UBL|高級球|Ultra)/i.test(title)&&/(?:大師組|Master)/i.test(title)&&!/(?:孩童|Junior|少年|Senior)/i.test(title);
+}
+function verifiedMasterTop(final:any){
+  const all=final?.standings;
+  if(!Array.isArray(all)||all.length<17||Number(final.player_count)!==all.length||!["official_final","completed_last_round"].includes(String(final.source_status)))throw Error("完整預賽最終排名尚未封存");
+  const top=all.filter((p:any)=>Number.isInteger(p.rank)&&p.rank>=1&&p.rank<=16).sort((a:any,b:any)=>a.rank-b.rank);
+  if(top.length!==16||new Set(top.map((p:any)=>p.rank)).size!==16||new Set(top.map((p:any)=>String(p.id).toLowerCase())).size!==16||top.some((p:any)=>!/^tw[0-9]{6,12}$/.test(String(p.id).toLowerCase())))throw Error("無法確認完整且不重複的預賽前十六名");
+  return top;
+}
+function validatedMasterWinners(top:any[],raw:any){
+  if(!raw||typeof raw!=="object"||Array.isArray(raw)||Object.keys(raw).some(k=>!MASTER_KEYS.includes(k)))throw Error("TOP16 勝負資料格式不正確");
+  const winners:Record<string,string>={};
+  const ranked=new Map<number,string>(top.map(p=>[p.rank,String(p.id).toLowerCase()]));
+  for(const k of MASTER_KEYS)winners[k]=String(raw[k]||"").trim().toLowerCase();
+  const participants:Record<string,(string|undefined)[]>={};
+  MASTER_PAIRS.forEach((seeds,i)=>{participants["r16"+(i+1)]=seeds.map(n=>ranked.get(n));});
+  for(let i=0;i<4;i++)participants["qf"+(i+1)]=[winners["r16"+(2*i+1)],winners["r16"+(2*i+2)]];
+  participants.sf1=[winners.qf1,winners.qf2];participants.sf2=[winners.qf3,winners.qf4];participants.final=[winners.sf1,winners.sf2];
+  for(const k of MASTER_KEYS){const id=winners[k];if(id&&(!/^tw[0-9]{6,12}$/.test(id)||!participants[k].every(Boolean)||!participants[k].includes(id)))throw Error("勝者與前一輪對戰結果不相符");}
+  return winners;
+}
+async function saveMasterBracket(body:any){
+  const tid=String(body?.tid||"");
+  if(!validTid(tid)||body.confirmed!==true||!(body.base_revision===null||typeof body.base_revision==="string"))throw Error("請先確認本場實際 TOP16 籤位");
+  const state=await currentKnockout(tid);
+  if(!state.event?.final_seen_at||!masterTitle(String(state.event.title||"")))throw Error("僅支援已有預賽最終排名的高級球大師組");
+  const top=verifiedMasterTop(state.final);
+  const winners=validatedMasterWinners(top,body.winners);
+  const old=state.knockout;
+  if((old?.updated_at||null)!==body.base_revision)throw Error("其他裝置已變更戰況，請重新整理後再儲存");
+  if(old?.podium?.bracket||old?.podium?.results)throw Error("本場已有不同格式的複賽資料，請先確認");
+  const seeds=top.map((p:any)=>[p.rank,String(p.id).toLowerCase()]);
+  const stored=old?.podium?.master_bracket;
+  if(stored&&JSON.stringify(stored.seeds)!==JSON.stringify(seeds))throw Error("官方預賽名次已變更，暫停覆寫已確認的複賽籤位");
+  const bracket={version:1,size:16,confirmed:true,seeds,winners};
+  const saved=await writeKnockout(tid,old?.event_id||"pending:"+tid,{...(old?.podium||{}),master_bracket:bracket},old);
+  if(!saved)throw Error("其他裝置正在儲存，請重新整理後再試");
+  return {ok:true,tid,revision:saved.updated_at,bracket,winners,confirmed_games:MASTER_KEYS.filter(k=>winners[k]).length};
+}
+
 async function mappedTop8Event(tid:string){
   const {data:event,error}=await db.from("ptcg_match_archives").select("title").eq("tid",tid).maybeSingle();
   if(error)throw error;
@@ -749,6 +792,7 @@ Deno.serve(async(req:Request)=>{
       return json({ok:true,archive});
     }
     const member=await requireMember(req);
+    if(action==="save-master-bracket")return json(await saveMasterBracket(body));
     if(action==="register") {
       const tid=sourceTid(String(body?.url||""));
       await insertArchive(tid,String(body?.url||""));

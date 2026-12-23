@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="pairing-deck-scout.css?v=2.12.1-r1">
   <link rel="stylesheet" href="pairing-history.css?v=2.6.0-r1">
   <link rel="stylesheet" href="pairing-match-archive-3.13.0-r2.css">
-  <link rel="stylesheet" href="history-center.css?v=3.11.0-r2">
+  <link rel="stylesheet" href="history-center.css?v=3.14.0">
   <style id="archiveFitCritical">
     #matchArchive .archive-scroll { max-width:100%; min-width:0; }
     #matchArchive .archive-standings-scroll { max-width:min(100%,760px); margin-inline:0 auto; }
@@ -42,7 +42,7 @@
   </style>
 <link rel="stylesheet" href="deck-distribution.css?v=3.3.1">
 <style>[data-history-admin-only][hidden],#historyBracketSave[hidden]{display:none!important}@media(max-width:600px){#historyProtectedMain[data-history-role="guest"] #matchArchive .archive-standings-table th:nth-child(3){padding-right:3px!important}}</style>
-<link rel="stylesheet" href="pairing-workspace.css?v=3.13.0-r3">
+<link rel="stylesheet" href="pairing-workspace.css?v=3.14.0-r3">
 </head>
 <body class="site-bottom-nav-page">
 <header class="site-header pairing-header">
@@ -54,7 +54,7 @@
 <a href="history.html" class="active" aria-current="page" hidden aria-label="賽事歷史"><span class="site-desktop-label">賽事歷史</span><span class="site-mobile-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 11a9 9 0 1 1 2 6m-2-6V4m0 7h7m2-5v6l4 2"/></svg></span><span class="site-mobile-label" aria-hidden="true">歷史</span></a>
 </nav>
 <div class="header-inner"><div><p class="eyebrow">Pokémon TCG Taiwan</p>
-<h1>賽事歷史中心</h1><p class="subtitle">封存對戰與排名、查詢歷史牌組、設定高級球八強複賽成績</p>
+<h1>賽事歷史中心</h1><p class="subtitle">封存對戰與排名、查詢歷史牌組、記錄高級球複賽對戰</p>
 </div></div>
 </div></header>
 <main class="wrap pairing-main history-center-main" id="historyProtectedMain" hidden>
@@ -102,8 +102,8 @@
             </div>
           </details>
 <details id="historyKnockoutPanel" class="history-knockout pairing-history-panel" hidden>
-  <summary>TOP8 複賽對戰樹</summary>
-  <p class="archive-note">依預賽名次自動排列八強：1 對 8、4 對 5、3 對 6、2 對 7。官方通常不公布複賽勝負，請逐場手動確認。未記錄的比賽不會推測誰贏。</p>
+  <summary>複賽對戰樹</summary>
+  <p class="archive-note">孩童／少年組 TOP8；大師組 TOP16。依預賽名次提供籤位，實際賽制及對戰以官方現場為準。逐場手動確認勝負，不推測未登記的結果。</p>
   <div id="historyKnockoutBracket" class="history-bracket"></div>
   <div class="history-bracket-actions"><button type="button" class="primary-btn" id="historyBracketSave" data-history-admin-only hidden>儲存目前戰況</button><span id="historyBracketStatus" role="status" aria-live="polite"></span></div>
   <details id="historyKnockoutLegacy" class="history-knockout-legacy" data-history-admin-only hidden>
@@ -131,17 +131,17 @@
 <a class="primary-btn" href="index.html">回玩家排行登入</a></section></main>
 <footer class="footer"><div class="wrap">賽事封存資料僅限授權帳號存取，正式名次與積分仍依 Pokémon Asia 公告。</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-<script src="site-version.js?v=3.13.0" defer></script>
+<script src="site-version.js?v=3.14.0" defer></script>
   <script src="site-nav-viewport.js?v=3.5.5" defer></script>
   <script src="official-decks.js?v=3.8.0-r5-3.11.0" defer></script>
 <script src="history-center.js?v=3.3.0" defer></script>
 <script src="deck-distribution.js?v=3.5.3" defer></script>
-<script src="pairing-history.js?v=3.13.0" defer></script>
-<script src="archive-manual-registration.js?v=3.13.0-r2" defer></script>
+<script src="pairing-history.js?v=3.14.0" defer></script>
+<script src="archive-manual-registration.js?v=3.14.0-r2" defer></script>
 <script src="pairing-match-archive-3.13.0-r2.js" defer></script>
-<script src="history-knockout.js?v=3.13.0-r3" defer></script>
-<script src="site-account-ui.js?v=3.13.0" defer></script>
-<script src="pairing-guest-admin.js?v=3.13.0" defer></script>
+<script src="history-knockout.js?v=3.14.0-r3" defer></script>
+<script src="site-account-ui.js?v=3.14.0" defer></script>
+<script src="pairing-guest-admin.js?v=3.14.0" defer></script>
 <script id="historyFreshNavigation">
 /* Only explicit navigation to history bypasses a cached document.
    Keep existing href attributes for the authorization selectors. */
@@ -155,6 +155,6 @@ document.addEventListener('click', function(event) {
   window.location.assign(url.href);
 });
 </script>
-<script src="pairing-workspace.js?v=3.13.0-r4" defer></script>
+<script src="pairing-workspace.js?v=3.14.0-r4" defer></script>
 </body>
 </html>

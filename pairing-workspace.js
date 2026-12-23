@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id), live=location.pathname.endsWith('pairing.html');
 const groups={All:'全部',Junior:'孩童組',Senior:'少年組',Master:'大師組'};
 const divisionOf=title=>{const s=String(title||'');if(/孩童|兒童|junior|\bJR\b/i.test(s))return 'Junior';if(/少年|senior|\bSR\b/i.test(s))return 'Senior';if(/大師|masters?|\bMA\b/i.test(s))return 'Master';return 'All';};
-const defs=live?[['watch','配對追蹤'],['scout','牌組偵察'],['top8','TOP8'],['odds','晉級預估']]:[['archive','對戰封存'],['top8','TOP8 複賽'],['history','歷史賽事']];
+const defs=live?[['watch','配對追蹤'],['scout','牌組偵察'],['top8','TOP8'],['odds','晉級預估']]:[['archive','對戰封存'],['top8','複賽對戰樹'],['history','歷史賽事']];
 const shapes={
  watch:'<circle cx="12" cy="12" r="2"/><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/>',
  scout:'<path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><circle cx="11" cy="11" r="4"/><path d="m14 14 3 3"/>',
@@ -291,7 +291,7 @@ function init(){
  if(!live){
  const row=el('div','workspace-groups');row.setAttribute('aria-label','組別篩選');for(const [id,name] of Object.entries(groups)){const b=button(name,()=>setGroup(id));b.dataset.workspaceGroup=id;b.setAttribute('aria-pressed',String(id===group));row.append(b);}bar.append(row);
  shared=el('div','workspace-shared-event');const event=$('matchArchiveEvent');if(event?.parentElement)shared.append(event.parentElement);bar.append(shared);
- const empty=el('div','workspace-top8-empty','此賽事尚無 TOP8 資料，請選擇已有預賽最終排名的高級球孩童／少年組。');empty.id='workspaceTop8Empty';empty.hidden=true;const p=$('historyKnockoutPanel');p?.before(empty);if(p)new MutationObserver(syncEmpty).observe(p,{attributes:true,attributeFilter:['hidden']});
+ const empty=el('div','workspace-top8-empty','此賽事尚無複賽資料，請選擇已封存預賽最終排名的高級球賽事。');empty.id='workspaceTop8Empty';empty.hidden=true;const p=$('historyKnockoutPanel');p?.before(empty);if(p)new MutationObserver(syncEmpty).observe(p,{attributes:true,attributeFilter:['hidden']});
  const list=$('pairingHistoryList');if(list)new MutationObserver(filterHistory).observe(list,{childList:true,subtree:true});
  document.addEventListener('workspace:archive-list',e=>{archiveGroups=new Map((e.detail?.archives||[]).map(a=>[String(a.tid),divisionOf(a.title)]));filterHistory();});
  }else{

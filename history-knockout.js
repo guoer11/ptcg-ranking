@@ -36,11 +36,13 @@
   }
   function getTop(archive){
     const rows=archive?.final?.standings;
-    if(!Array.isArray(rows)||rows.length<9)return null;
-    const top=rows.filter(row=>Number.isInteger(row.rank)&&row.rank>=1&&row.rank<=8)
+    const size=!isLive()&&masterTitle(String(archive?.event?.title||''))?16:8;
+    if(!Array.isArray(rows)||rows.length<size+1)return null;
+    const top=rows.filter(row=>Number.isInteger(row.rank)&&row.rank>=1&&row.rank<=size)
       .sort((a,b)=>a.rank-b.rank);
-    if(top.length!==8||new Set(top.map(p=>p.rank)).size!==8
-      ||new Set(top.map(p=>String(p.id).toLowerCase())).size!==8)return null;
+    if(top.length!==size||new Set(top.map(p=>p.rank)).size!==size
+      ||new Set(top.map(p=>String(p.id).toLowerCase())).size!==size
+      ||(size===16&&top.some(p=>!/^tw\d{6,12}$/i.test(String(p.id)))))return null;
     return top;
   }
   function labelFor(row){
@@ -82,7 +84,22 @@
     return [champion,runner,...semis];
   }
   // 七場固定籤位；不從既有冠亞軍名次反向猜測個別對戰勝負。
-  const bracketGames=[
+// A separate historical TOP16 bracket, never used by the existing TOP8 LP workflow.
+// This is a conventional seeded proposal; actual first-round pairs must be
+// confirmed by the administrator for this specific TID before recording wins.
+const MASTER_PAIRS=[[1,16],[8,9],[4,13],[5,12],[3,14],[6,11],[7,10],[2,15]];
+const MASTER_GAMES=[
+  ...MASTER_PAIRS.map((seeds,i)=>({key:'r16'+(i+1),stage:'r16',label:'十六強 '+(i+1),seeds})),
+  ...Array.from({length:4},(_,i)=>({key:'qf'+(i+1),stage:'qf',label:'八強 '+(i+1),from:['r16'+(2*i+1),'r16'+(2*i+2)]})),
+  {key:'sf1',stage:'sf',label:'四強 ①',from:['qf1','qf2']},
+  {key:'sf2',stage:'sf',label:'四強 ②',from:['qf3','qf4']},
+  {key:'final',stage:'final',label:'冠軍決賽',from:['sf1','sf2']}
+];
+function masterTitle(title){
+  return /(?:UBL|高級球|Ultra)/i.test(title)&&/(?:大師組|Master)/i.test(title)&&!/(?:孩童|Junior|少年|Senior)/i.test(title);
+}
+
+  const TOP8_GAMES=[
     {key:'qf1',stage:'qf',label:'八強 ①',seeds:[1,8]},
     {key:'qf2',stage:'qf',label:'八強 ②',seeds:[4,5]},
     {key:'qf3',stage:'qf',label:'八強 ③',seeds:[3,6]},
@@ -91,11 +108,11 @@
     {key:'sf2',stage:'sf',label:'四強 ②',from:['qf3','qf4']},
     {key:'final',stage:'final',label:'冠軍決賽',from:['sf1','sf2']}
   ];
-  const bracketKeys=bracketGames.map(game=>game.key);
+  let bracketGames=TOP8_GAMES,bracketKeys=TOP8_GAMES.map(game=>game.key),masterMode=false,masterConfirmed=false,masterRevision=null;
   let bracketWinners={},bracketBase={},bracketConflict=null,bracketDirty=false,bracketStage='qf',bracketBusy=false;
   const isLive=()=>typeof location!=='undefined'&&location.pathname.endsWith('pairing.html');
   const isAdmin=()=>typeof pairingAccessRole!=='undefined'&&pairingAccessRole==='admin';
-  const canEdit=()=>pairingAuthorized&&(isLive()||isAdmin())&&!window.PTCGWorkspace?.isSimulation?.();
+  const canEdit=()=>pairingAuthorized&&(isLive()||isAdmin())&&!window.PTCGWorkspace?.isSimulation?.()&&(!masterMode||masterConfirmed);
   function bracketCount(){return bracketKeys.filter(key=>Boolean(bracketWinners[key])).length;}
   function bracketPlayer(id){
     const row=(getTop(current)||[]).find(p=>String(p.id).toLowerCase()===id);
@@ -113,7 +130,7 @@
       });
     }
     return game.from.map((from,i)=>({id:bracketWinners[from]||'',
-      hint:({qf1:'八強①',qf2:'八強②',qf3:'八強③',qf4:'八強④',sf1:'四強①',sf2:'四強②'}[from]||from)+' 勝者'}));
+      hint:(bracketGames.find(g=>g.key===from)?.label||from)+' 勝者'}));
   }
   function bracketOption(game,slot) {
     const player=slot.id?bracketPlayer(slot.id):null;
@@ -149,11 +166,14 @@
   function drawBracket(){
     const root=$('historyKnockoutBracket'),saveBtn=$('historyBracketSave');
     if(!root||!current)return;
-    const stages=[['qf','八強'],['sf','四強'],['final','決賽']];
+    const stages=masterMode?[['r16','十六強'],['qf','八強'],['sf','四強'],['final','決賽']]:[['qf','八強'],['sf','四強'],['final','決賽']];
     const count=bracketCount(),winner=bracketPlayer(bracketWinners.final||'');
+    root.dataset.cut=masterMode?'16':'8';
     root.innerHTML=
-      '<div class="history-bracket-head"><strong class="history-bracket-progress">'+escape(current.event.title||'')+' · 已確認 '+count+' / 7 場</strong>'+
+      '<div class="history-bracket-head"><strong class="history-bracket-progress">'+escape(current.event.title||'')+' · TOP'+(masterMode?16:8)+' · 已確認 '+count+' / '+bracketKeys.length+' 場</strong>'+
       '<span class="history-bracket-notice">'+(canEdit()?'姓名與 PTCG ID 可直接選取複製；按「選為勝者」確認戰況，再按一次取消。變更上一輪會清除不符合的後續結果。':'歷史複賽戰況（唯讀）；未登記的場次不推測勝負。')+'</span></div>'+
+      (masterMode?'<p class="history-bracket-notice">TOP16 採預賽名次建議籤位，須比對當場官方實際複賽對戰。僅供歷史紀錄，不影響 LP 試算。</p>'+
+        (isAdmin()&&!masterConfirmed?'<button type="button" class="secondary-btn" data-master-confirm="1">確認本場為 TOP16 且籤位相符</button>':(!masterConfirmed?'<p class="history-bracket-notice">籤位尚待管理者確認。</p>':'')):'')+
       '<div class="history-bracket-tabs" aria-label="切換複賽輪次">'+stages.map(stage=>
         '<button type="button" class="history-bracket-tab'+(bracketStage===stage[0]?' active':'')+
         '" data-bracket-stage="'+stage[0]+'" aria-pressed="'+String(bracketStage===stage[0])+'">'+stage[1]+'</button>'
@@ -167,14 +187,15 @@
       (winner?'<div class="history-bracket-champion">🏆 冠軍：'+escape(winner.name)+'（預賽第'+winner.rank+'名）</div>':'');
     window.PTCGOfficialDecks?.renderHistoryLinks?.(root,String(current.event.tid),String(current.event.title||''));
     const legacy=$('historyKnockoutLegacy');
-    if(legacy)legacy.hidden=!isAdmin()||count>0||!!current?.knockout?.podium?.bracket||isLive()||!eventId;
+    if(legacy)legacy.hidden=masterMode||!isAdmin()||count>0||!!current?.knockout?.podium?.bracket||isLive()||!eventId;
     if(bracketConflict){
       const names=bracketConflict.games.map(key=>bracketGames.find(g=>g.key===key)?.label||key);
       root.innerHTML+='<div class="history-bracket-champion" role="alert">戰況衝突：'+escape(names.join('、'))+'。暫停 LP 更新。'+(isAdmin()?'<p>現有紀錄與另一份登記均已保存，請選擇採用的完整戰況。</p><div>'+bracketConflict.games.map(key=>escape((bracketGames.find(g=>g.key===key)?.label||key)+'：現有 '+(bracketPlayer(bracketConflict.stored[key])?.name||'未確認')+' ／另一份 '+(bracketPlayer(bracketConflict.incoming[key])?.name||'未確認'))).join('<br>')+'</div><button type="button" class="secondary-btn" data-bracket-resolve="keep">保留現有戰況</button> <button type="button" class="secondary-btn" data-bracket-resolve="adopt">採用另一份戰況</button>':' 等待管理者裁決。')+'</div>';
     }
     if(saveBtn){saveBtn.hidden=!canEdit();saveBtn.disabled=!canEdit()||bracketBusy||!bracketDirty||!!bracketConflict;saveBtn.textContent=bracketBusy?'儲存中…':'儲存目前戰況';}
-    if(bracketDirty&&$('historyBracketStatus')?.dataset.error!=='1')bracketStatus(count===7
-      ?'尚未儲存：七場已填完，儲存後會同步冠亞軍、四強與 LP。'
+    if(bracketDirty&&$('historyBracketStatus')?.dataset.error!=='1')bracketStatus(masterMode
+      ?'尚未儲存：已確認 '+count+' / 15 場；只記錄實際戰況，不更新 LP。'
+      :count===7?'尚未儲存：七場已填完，儲存後會同步冠亞軍、四強與 LP。'
       :'尚未儲存：已確認 '+count+' / 7 場；不完整戰況只會保存，不會更新 LP。');
   }
   function updateBracketWinner(key,id){
@@ -182,7 +203,7 @@
     if(!canEdit()||!game||bracketBusy||bracketConflict||!id||!bracketSlots(game).some(slot=>slot.id===id))return;
     bracketWinners[key]=bracketWinners[key]===id?'':id;
     // 上游勝者改變時，只清空受影響的四強或決賽結果。
-    for(const later of bracketGames.slice(4)){
+    for(const later of bracketGames.filter(g=>g.from)){
       const slots=bracketSlots(later).map(slot=>slot.id);
       if(bracketWinners[later.key]&&!slots.includes(bracketWinners[later.key]))
         bracketWinners[later.key]='';
@@ -192,6 +213,7 @@
     drawBracket();
   }
   async function saveBracket(resolve=''){
+    if(masterMode){if(!resolve)await saveMaster();return;}
     if(!canEdit()||bracketBusy||(!bracketDirty&&!resolve)||(!resolve&&bracketConflict)||!pairingAuthorized||!pairingSession?.access_token||!current)return;
     if(resolve&&(!isAdmin()||!bracketConflict))return;
     const targetTid=String(current.event.tid),targetEvent=eventId;
@@ -220,6 +242,34 @@
     finally{bracketBusy=false;drawBracket();}
   }
 
+  async function saveMaster(){
+    if(!masterMode||!canEdit()||!bracketDirty||bracketBusy||!current||!pairingSession?.access_token)return;
+    const tid=String(current.event.tid),user=pairingSession.user?.id;
+    bracketBusy=true;drawBracket();bracketStatus('正在儲存大師組複賽戰況…');
+    try{
+      const response=await fetch(ENDPOINT,{method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+pairingSession.access_token,'Content-Type':'application/json'},
+        body:JSON.stringify({action:'save-master-bracket',tid,confirmed:true,base_revision:masterRevision,winners:Object.fromEntries(bracketKeys.map(k=>[k,bracketWinners[k]||'']))})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok||!data.ok)throw Error(data.error||'儲存失敗');
+      if(!pairingAuthorized||pairingSession?.user?.id!==user||String(current?.event?.tid)!==tid)return;
+      masterRevision=data.revision;bracketWinners=data.winners;bracketBase={...data.winners};bracketDirty=false;
+      current.knockout={...(current.knockout||{}),updated_at:data.revision,podium:{...(current.knockout?.podium||{}),master_bracket:data.bracket}};
+      document.dispatchEvent(new CustomEvent('archive:invalidate',{detail:{tid}}));
+      bracketStatus('已儲存 '+data.confirmed_games+' / 15 場；不更新 LP。');
+    }catch(e){bracketStatus('儲存失敗：'+String(e.message||e),true);}
+    finally{bracketBusy=false;if(current&&String(current.event.tid)===tid)drawBracket();}
+  }
+  function renderMaster(archive,tid,panel){
+    if(current?.event?.tid===tid&&panel.dataset.ready==='1'&&(bracketBusy||bracketDirty))return;
+    ++generation;current=archive;eventId='';masterMode=true;bracketGames=MASTER_GAMES;bracketKeys=bracketGames.map(g=>g.key);
+    const saved=archive.knockout?.podium?.master_bracket;
+    masterConfirmed=saved?.confirmed===true;
+    masterRevision=archive.knockout?.updated_at||null;
+    bracketWinners=Object.fromEntries(bracketKeys.map(k=>[k,String(saved?.winners?.[k]||'').toLowerCase()]));
+    bracketBase={...bracketWinners};bracketConflict=null;bracketDirty=false;bracketBusy=false;bracketStage='r16';
+    panel.dataset.ready='1';panel.hidden=false;drawBracket();
+    bracketStatus(masterConfirmed?'戰況已載入：目前確認 '+bracketCount()+' / 15 場。':'請先確認本場實際 TOP16 籤位。');
+  }
   async function render(archive,tid){
     if(!pairingAuthorized)return;
     const panel=$('historyKnockoutPanel');
@@ -227,6 +277,8 @@
     const top=getTop(archive);
     const title=String(archive?.event?.title||'');
     const group=ultraTop8Group(title);
+    if(!isLive()&&masterTitle(title)&&top&&archive?.event?.final_seen_at){renderMaster(archive,tid,panel);return;}
+    masterMode=false;masterConfirmed=false;masterRevision=null;bracketGames=TOP8_GAMES;bracketKeys=bracketGames.map(g=>g.key);
     if(!top||!group
         ||!archive?.event?.final_seen_at){if(isLive())showLiveEmpty('等待預賽最終排名');else{panel.hidden=true;current=null;eventId='';}return;}
     // Do not overwrite the owner's unsaved selections when changing only the
@@ -320,7 +372,7 @@
     if(archive&&tid)void render(archive,tid);
   });
   document.addEventListener('pairing:auth-ready',e=>{
-    if(!isLive()&&e.detail?.allowed&&!isAdmin()){bracketDirty=false;if(current){bracketWinners={...bracketBase};drawBracket();}}
+    if(!isLive()&&e.detail?.allowed&&!isAdmin()){bracketDirty=false;if(current){bracketWinners={...bracketBase};if(masterMode)masterConfirmed=current.knockout?.podium?.master_bracket?.confirmed===true;drawBracket();}}
     if(!e.detail?.allowed){if(isLive())showLiveEmpty('目前尚無複賽資料');else{generation++;current=null;eventId='';
       const el=$('historyKnockoutPanel');if(el)el.hidden=true;}}
   });
@@ -344,7 +396,9 @@
   document.addEventListener('workspace:archive-empty',()=>{if(!isLive()){generation++;current=null;eventId='';bracketWinners={};bracketBase={};bracketDirty=false;const p=$('historyKnockoutPanel');if(p){p.hidden=true;p.dataset.ready='0';}}});
   async function refreshLive(){
     if(!pairingAuthorized||!pairingSession?.access_token)return;
-    if(!isLive()&&!current?.event?.tid)return;
+    // Master's historical bracket is admin-edited only; no extra five-second
+    // network polling. Refreshing the archive loads the latest revision.
+    if(!isLive()&&(!current?.event?.tid||masterMode))return;
     const tid=isLive()?selectedLiveTid():String(current.event.tid);
     if(isLive()&&!tid){showLiveEmpty('目前尚無複賽資料');return;}
     if(isLive()&&current&&String(current.event.tid)!==tid)showLiveEmpty('等待預賽最終排名');
@@ -394,6 +448,9 @@
     $('historyKnockoutBracket')?.addEventListener('click',event=>{
       const button=event.target.closest('button');
       if(!button)return;
+      if(button.dataset.masterConfirm&&masterMode&&isAdmin()&&pairingAuthorized&&!bracketBusy){
+        masterConfirmed=true;bracketDirty=true;drawBracket();return;
+      }
       if(button.dataset.bracketStage){
         bracketStage=button.dataset.bracketStage;drawBracket();return;
       }
