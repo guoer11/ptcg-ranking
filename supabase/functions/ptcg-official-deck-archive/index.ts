@@ -3,6 +3,7 @@ import {createRemoteJWKSet,jwtVerify} from "npm:jose@5.9.6";
 import {createClient} from "npm:@supabase/supabase-js@2.117.2";
 import {ORIGIN,validEvent,validCode,parseEvent,parseRecipe} from "./source.ts";
 import {maintenanceHold,verifiedEventRows,discoveryPatch,selectDiscoveryBatch} from "./source-health.ts";
+import {DECK_LEAGUES,eligibleLeague,automaticWindowStart,nextDeckCheck} from "./recheck-policy.ts";
 const db=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,{auth:{persistSession:false,autoRefreshToken:false}});
 const bucket=db.storage.from("official-deck-images");
 const now=()=>new Date().toISOString();
@@ -12,12 +13,11 @@ const json=(v:unknown,status=200)=>new Response(JSON.stringify(v),{status,header
 function check(r:any){if(r.error)throw Error(r.error.message||String(r.error));return r.data;}
 async function get(url:string){const r=await fetch(url,{redirect:"error",headers:{"User-Agent":"Mozilla/5.0 PTCG official public deck archive","Accept-Language":"zh-TW"},signal:AbortSignal.timeout(16000)});if(!r.ok)throw Error("source HTTP "+r.status);return r;}
 async function git(file:string,revision="main"){return await (await get("https://raw.githubusercontent.com/guoer11/ptcg-ranking/"+revision+"/data/"+file)).json();}
-const cutoff=()=>new Date(Date.now()+8*3600000-7*86400000).toISOString().slice(0,10);
 const githubKeys=createRemoteJWKSet(new URL("https://token.actions.githubusercontent.com/.well-known/jwks"));
 async function githubAuthorized(req:Request){try{const token=req.headers.get("x-github-oidc")||"";if(!token||token.length>12000)return false;const {payload:p}=await jwtVerify(token,githubKeys,{issuer:"https://token.actions.githubusercontent.com",audience:"ptcg-official-deck-sync",algorithms:["RS256"]});return p.repository_id==="1360869476"&&p.repository==="guoer11/ptcg-ranking"&&p.ref==="refs/heads/main"&&p.workflow_ref==="guoer11/ptcg-ranking/.github/workflows/update-tournaments.yml@refs/heads/main"&&["push","schedule","workflow_dispatch"].includes(String(p.event_name));}catch{return false;}}
 async function sync(revision="main"){
  const [t,m]=await Promise.all([git("tournaments.json",revision),git("preliminary_sources.json",revision)]);
- const events=(t.events||[]).filter((e:any)=>validEvent(String(e.event_id))&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")&&e.date<=today()&&["Great","Ultra","Premier","Master"].includes(e.league));
+ const events=(t.events||[]).filter((e:any)=>validEvent(String(e.event_id))&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")&&e.date<=today()&&eligibleLeague(e.league));
  const known=new Set(events.map((e:any)=>String(e.event_id)));
  // Existing official event identity is preserved; no unverified date/title matching.
  for(let i=0;i<events.length;i+=100)check(await db.from("official_deck_events").upsert(events.slice(i,i+100).map((e:any)=>({event_id:String(e.event_id),event_date:e.date,title:String(e.title||"").slice(0,200),league:e.league,division:String(e.group||"")})),{onConflict:"event_id",ignoreDuplicates:true}));
@@ -54,17 +54,29 @@ async function sync(revision="main"){
  return {events:events.length,mappings:map.length,autoMapped,firstResults};
 }
 async function discover(event:any){
+ if(!eligibleLeague(event.league)||!event.first_results_at)return {event:event.event_id,skipped:true};
  const claim=check(await db.from("official_deck_events").update({next_check_at:later(20)}).eq("event_id",event.event_id).eq("next_check_at",event.next_check_at).select("event_id,next_check_at"));
  if(!claim.length)return {event:event.event_id,skipped:true};
  try{
   const html=await (await get(ORIGIN+"/tw/event-search/"+event.event_id+"/")).text();
   const rows=verifiedEventRows(html,parseEvent);
-  const codes=[...new Set(rows.map(r=>r.code))];
+  // Read only the player keys found on this page, in bounded batches.
+  // Preserve prior entries (including a changed code for a known player).
+  const existing=new Map<string,string>();
+  for(let i=0;i<rows.length;i+=100){
+   const stored=check(await db.from("official_deck_entries").select("player_id,code").eq("event_id",event.event_id).in("player_id",rows.slice(i,i+100).map(r=>r.player_id)));
+   for(const row of stored)existing.set(row.player_id,row.code);
+  }
+  const additions=rows.filter(r=>!existing.has(r.player_id));
+  const conflicts=rows.filter(r=>existing.has(r.player_id)&&existing.get(r.player_id)!==r.code).length;
+  const codes=[...new Set(additions.map(r=>r.code))];
   if(codes.length)check(await db.from("official_deck_recipes").upsert(codes.map(code=>({code})),{onConflict:"code",ignoreDuplicates:true}));
-  if(rows.length)check(await db.from("official_deck_entries").upsert(rows.map(r=>({...r,event_id:event.event_id})),{onConflict:"event_id,player_id",ignoreDuplicates:true}));
-  // A first-result signal received during this fetch must not be cleared by an earlier claim.
-  check(await db.from("official_deck_events").update(discoveryPatch(rows.length,now(),later(rows.length?60:360))).eq("event_id",event.event_id).eq("next_check_at",claim[0].next_check_at));
-  return {event:event.event_id,links:rows.length};
+  if(additions.length)check(await db.from("official_deck_entries").upsert(additions.map(r=>({...r,event_id:event.event_id})),{onConflict:"event_id,player_id",ignoreDuplicates:true}));
+  // Even after the first deck is found, a verified result page may publish
+  // more later. Zero links never clear pending or last successful deck check.
+  const stamp=Date.now();
+  check(await db.from("official_deck_events").update(discoveryPatch(rows.length,new Date(stamp).toISOString(),nextDeckCheck(event.first_results_at,stamp))).eq("event_id",event.event_id).eq("next_check_at",claim[0].next_check_at));
+  return {event:event.event_id,links:rows.length,added:additions.length,conflicts};
  }catch(e){console.warn("official deck discovery",event.event_id,String(e));return {event:event.event_id,error:String(e)};}
 }
 async function capture(row:any){
@@ -83,7 +95,7 @@ function officialImage(code:string){return ORIGIN+"/tw/deck-img/"+code+".png";}
 async function cleanupSourceHealthy(){
  // A previous successful check alone may have found zero recipes. Probe only
  // events with actual stored source links, newest verified checks first.
- const candidates=check(await db.from("official_deck_events").select("event_id,official_deck_entries!inner(event_id)").not("checked_at","is",null).order("checked_at",{ascending:false}).order("event_id").limit(3));
+ const candidates=check(await db.from("official_deck_events").select("event_id,official_deck_entries!inner(event_id)").in("league",[...DECK_LEAGUES]).not("checked_at","is",null).order("checked_at",{ascending:false}).order("event_id").limit(3));
  for(const event of candidates){
   if(!validEvent(String(event.event_id)))continue;
   try{
@@ -130,7 +142,14 @@ async function cleanup(){
  return results;
 }
 async function discoverDue(eventId="",firstOnly=false){
- const due=()=>db.from("official_deck_events").select("event_id,event_date,next_check_at,result_check_pending").lte("next_check_at",now()).not("first_results_at","is",null).or("result_check_pending.eq.true,event_date.gte."+cutoff()).lte("event_date",today());
+ const due=()=>{
+  const clock=Date.now(),stamp=new Date(clock).toISOString();
+  let q=db.from("official_deck_events").select("event_id,event_date,league,first_results_at,next_check_at,result_check_pending").in("league",[...DECK_LEAGUES]).lte("next_check_at",stamp).not("first_results_at","is",null).lte("first_results_at",stamp).lte("event_date",today());
+  // Only a secret-authorized targeted poll may bypass the 180-day window;
+  // it still honors next_check_at, league eligibility, and source health.
+  if(!eventId||firstOnly)q=q.gte("first_results_at",automaticWindowStart(clock));
+  return q;
+ };
  const load=(pending:boolean)=>due().eq("result_check_pending",pending).order("next_check_at").order("event_date",{ascending:false}).order("event_id").limit(2);
  let events:any[];
  if(eventId){
@@ -152,7 +171,7 @@ async function discoverDue(eventId="",firstOnly=false){
 async function poll(eventId:string,recipeCode:string,firstOnly=false){
  const discovery=await discoverDue(eventId,firstOnly);
  const batchSize=firstOnly?3:8;
- const newEvents=discovery.filter((x:any)=>x.links>0).map((x:any)=>x.event);
+ const newEvents=discovery.filter((x:any)=>x.added>0).map((x:any)=>x.event);
  if(firstOnly&&!newEvents.length)return {discovery,captures:[]};
  const due=()=>db.from("official_deck_recipes").select("code,attempts,next_attempt_at,cards").is("captured_at",null).lte("next_attempt_at",now());
  let recipes:any[]=[];
