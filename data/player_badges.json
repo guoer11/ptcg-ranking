@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "generated_at": "2026-12-24T00:06:52+08:00",
+  "generated_at": "2026-12-24T12:04:09+08:00",
   "great_window_days": 60,
   "great_cutoff": "2026-10-26",
   "players": {
@@ -1071,6 +1071,14 @@
         "latest_date": "2026-11-21"
       }
     },
+    "tw84382822": {
+      "great": {
+        "best_rank": 2,
+        "champion_count": 0,
+        "runner_up_count": 1,
+        "latest_date": "2026-11-22"
+      }
+    },
     "tw84778743": {
       "wcs_2026": true,
       "great": {
@@ -1158,7 +1166,7 @@
     "tw89606971": {
       "great": {
         "best_rank": 1,
-        "champion_count": 1,
+        "champion_count": 2,
         "runner_up_count": 0,
         "latest_date": "2026-12-06"
       }
