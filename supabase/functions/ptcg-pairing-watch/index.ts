@@ -4,8 +4,6 @@ import { sendNotification } from "npm:web-push-neo@0.1.2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const LINE_CHANNEL_ACCESS_TOKEN = (Deno.env.get("LINE_CHANNEL_ACCESS_TOKEN") || "").trim();
-const LINE_USER_ID = (Deno.env.get("LINE_USER_ID") || "").trim();
 const service = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 const SITE_URL = "https://guoer11.github.io/ptcg-ranking/pairing.html";
 const PAIRING_URL = `${SUPABASE_URL}/functions/v1/ptcg-pairing`;
@@ -265,32 +263,16 @@ async function sendWebPush(userId: string, title: string, body: string, familyUr
   return { sent, failed };
 }
 
-async function sendLine(title: string, body: string) {
-  if (!LINE_CHANNEL_ACCESS_TOKEN || !LINE_USER_ID) return { sent: false, reason: "not_configured" };
-  const text = [`🔔 ${title}`, body].filter(Boolean).join("\n");
-  const retryKey=crypto.randomUUID();
-  return await retryDelivery("line",async()=>{
-    const response = await fetch("https://api.line.me/v2/bot/message/push", {
-      method: "POST",
-      headers: { "Authorization": `Bearer ${LINE_CHANNEL_ACCESS_TOKEN}`, "Content-Type": "application/json", "X-Line-Retry-Key":retryKey },
-      body: JSON.stringify({ to: LINE_USER_ID, messages: [{ type: "text", text }] }),
-      signal:AbortSignal.timeout(8000),
-    });
-    if(response.ok || (response.status===409 && response.headers.has("x-line-accepted-request-id")))return {sent:true};
-    throw Object.assign(new Error("LINE API HTTP "+response.status),{status:response.status});
-  },err=>deliveryStatus(err)===0 || deliveryStatus(err)>=500);
-}
-
-async function sendBoth(userId: string, title: string, lineBody: string, pushBody = lineBody, familyUrl = "", familyRoute?:FamilyRoute) {
+async function sendPairingPush(userId: string, title: string, pushBody: string, familyUrl = "", familyRoute?:FamilyRoute) {
   const started=Date.now();
-  const [member,admin]=await Promise.all([service.rpc("is_pairing_member",{target_user:userId}),service.rpc("is_pairing_authorized",{target_user:userId})]);
+  const member=await service.rpc("is_pairing_member",{target_user:userId});
   if(member.error||member.data!==true)return {line:{sent:false,reason:"not_authorized"},push:{sent:0}};
-  const [line, push] = await Promise.allSettled([admin.data===true&&!admin.error?sendLine(title,lineBody):Promise.resolve({sent:false,reason:"guest_web_only"}), sendWebPush(userId, title, pushBody, familyUrl, familyRoute)]);
+  const [push] = await Promise.allSettled([sendWebPush(userId, title, pushBody, familyUrl, familyRoute)]);
   const result={
-    line: line.status === "fulfilled" ? line.value : { sent: false, error: String(line.reason) },
+    line: { sent: false, reason: "pairing_line_disabled" },
     push: push.status === "fulfilled" ? push.value : { sent: 0, error: String(push.reason) },
   };
-  trace("notice-delivery-summary",{elapsed_ms:Date.now()-started,line_accepted:result.line.sent,push_accepted:result.push.sent,push_failed:"failed" in result.push?result.push.failed:push.status==="rejected"?1:0});
+  trace("notice-delivery-summary",{elapsed_ms:Date.now()-started,line_accepted:false,push_accepted:result.push.sent,push_failed:"failed" in result.push?result.push.failed:push.status==="rejected"?1:0});
   return result;
 }
 
@@ -333,7 +315,7 @@ async function notifyMatch(userId: string, pairing: any, test = false, prepared?
     opponent_possible_decks: deckKnowledge.possible,
     official_url: officialUrl,
     family_url: familyUrl,
-    ...(await sendBoth(userId, title, lineBody, pushBody, familyUrl, ids=>ids.includes(String(match.player).toLowerCase())?{title,body:pushBody,url:familyUrl,tag:"ptcg-family-pairing"}:null))
+    ...(await sendPairingPush(userId, title, pushBody, familyUrl, ids=>ids.includes(String(match.player).toLowerCase())?{title,body:pushBody,url:familyUrl,tag:"ptcg-family-pairing"}:null))
   };
 }
 
@@ -353,7 +335,7 @@ async function notifyFinalRank(userId: string, ranking: any, test = false, prepa
     official: officialUrl,
   });
   const familyUrl = `/ptcg-ranking/family-notify.html?${familyParams.toString()}`;
-  return { title, body: lineBody, push_body: pushBody, player_name: playerName, official_url: officialUrl, family_url: familyUrl, ...(await sendBoth(userId, title, lineBody, pushBody, familyUrl, ids=>ids.includes(String(standing.player).toLowerCase())?{title,body:pushBody,url:familyUrl,tag:"ptcg-family-pairing"}:null)) };
+  return { title, body: lineBody, push_body: pushBody, player_name: playerName, official_url: officialUrl, family_url: familyUrl, ...(await sendPairingPush(userId, title, pushBody, familyUrl, ids=>ids.includes(String(standing.player).toLowerCase())?{title,body:pushBody,url:familyUrl,tag:"ptcg-family-pairing"}:null)) };
 }
 
 async function startWatch(userId: string, sourceUrl: string, playerId: string) {
@@ -489,7 +471,7 @@ function buildMultiNotice(batch:any,cards:any[],type:"round"|"final",test=false)
 }
 async function notifyMulti(userId:string,batch:any,cards:any[],type:"round"|"final",test=false) {
   const msg=buildMultiNotice(batch,cards,type,test);
-  return await sendBoth(userId,msg.title,msg.lineBody,msg.pushBody,msg.familyUrl,ids=>{
+  return await sendPairingPush(userId,msg.title,msg.pushBody,msg.familyUrl,ids=>{
     const selected=cards.filter(c=>ids.includes(c.player_id));
     if(!selected.length||selected.every(c=>type==="final"?!c.final:c.waiting||c.final))return null;
     const part=buildMultiNotice(batch,selected,type,test);

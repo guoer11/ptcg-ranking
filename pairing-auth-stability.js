@@ -90,7 +90,7 @@
           lastAuthorizedUserId = userId;
           lastAuthorizedAt = Date.now();
           renderPairingAccess(true);
-          setAuthCopy(data==='admin'?'已確認管理者登入，可使用姓名對照、LINE 與網站推播。':'已確認家長授權，可使用即時配對、共用牌組及網站推播。');
+          setAuthCopy(data==='admin'?'已確認管理者登入，可使用姓名對照與網站推播。':'已確認家長授權，可使用即時配對、共用牌組及網站推播。');
           document.dispatchEvent(new CustomEvent('pairing:role-changed',{detail:{role:data}}));
           await refreshWatchStatus();
           document.dispatchEvent(new CustomEvent('pairing:auth-ready', { detail: { allowed: true } }));

@@ -596,14 +596,13 @@ async function handleLookup() {
 async function handleTestNotification() {
   if(hasExtraTrackingPlayers())return handleMultiNotificationTest(false);
   setPairingBusy(true);
-  setPairingMessage('正在用這一輪的真實配對發送 LINE / 網站推播測試…');
+  setPairingMessage('正在用這一輪的真實配對發送 網站推播測試…');
   try {
     const { parsed, playerId } = await lookupCurrentPairing();
     const data = await authorizedWatchRequest('test', { url: parsed.url, player_id: playerId });
-    const lineSent = Boolean(data?.notification?.line?.sent);
     const pushSent = Number(data?.notification?.push?.sent || 0);
-    const parts = [lineSent ? 'LINE 已送出' : 'LINE 未送出', pushSent > 0 ? `網站推播已送出 ${pushSent} 支裝置` : '目前沒有可用的網站推播訂閱'];
-    setPairingMessage(`測試完成：${parts.join('；')}。`, lineSent || pushSent > 0 ? 'success' : 'error');
+    const parts = [pushSent > 0 ? `網站推播已送出 ${pushSent} 支裝置` : '目前沒有可用的網站推播訂閱'];
+    setPairingMessage(`測試完成：${parts.join('；')}。`, pushSent > 0 ? 'success' : 'error');
   } catch (error) {
     setPairingMessage(`測試通知失敗：${error?.message || String(error)}`, 'error');
   } finally {
@@ -614,16 +613,15 @@ async function handleTestNotification() {
 async function handleFinalTestNotification() {
   if(hasExtraTrackingPlayers())return handleMultiNotificationTest(true);
   setPairingBusy(true);
-  setPairingMessage('正在讀取歷史最終排名並發送 LINE / 網站推播測試…');
+  setPairingMessage('正在讀取歷史最終排名並發送 網站推播測試…');
   try {
     const { parsed, playerId } = await currentWatchInputs();
     const data = await authorizedWatchRequest('test-final', { url: parsed.url, player_id: playerId });
     await renderFinalRank(data.ranking, data.notification);
-    const lineSent = Boolean(data?.notification?.line?.sent);
     const pushSent = Number(data?.notification?.push?.sent || 0);
     const rank = data?.ranking?.standing_match?.rank;
-    const parts = [lineSent ? 'LINE 已送出' : 'LINE 未送出', pushSent > 0 ? `網站推播已送出 ${pushSent} 支裝置` : '目前沒有可用的網站推播訂閱'];
-    setPairingMessage(`最終排名測試完成：第 ${rank} 名；${parts.join('；')}。`, lineSent || pushSent > 0 ? 'success' : 'error');
+    const parts = [pushSent > 0 ? `網站推播已送出 ${pushSent} 支裝置` : '目前沒有可用的網站推播訂閱'];
+    setPairingMessage(`最終排名測試完成：第 ${rank} 名；${parts.join('；')}。`, pushSent > 0 ? 'success' : 'error');
   } catch (error) {
     setPairingMessage(`最終排名測試失敗：${error?.message || String(error)}`, 'error');
   } finally {
@@ -756,7 +754,7 @@ async function refreshPairingAuthorization() {
     return;
   }
 
-  if (authCopy()) authCopy().textContent = '已確認授權登入，可使用姓名對照、LINE 與網站推播。';
+  if (authCopy()) authCopy().textContent = '已確認授權登入，可使用姓名對照與網站推播。';
   await refreshWatchStatus();
   document.dispatchEvent(new CustomEvent('pairing:auth-ready', { detail: { allowed: true } }));
 }
@@ -878,7 +876,7 @@ async function handleMultiWatch(){
     clearSavedPairingWatchForm();pairingFormEdited=false;syncPairingWatchForm(started.watch,parsed);renderWatchStatus(started.watch);
     document.dispatchEvent(new CustomEvent('pairing:tracking-started',{detail:{watch:started.watch,parsed,playerId:ids[0],playerIds:ids,pairing:first}}));
     if(rank.batch?.is_interim)renderMultiCards(rank.batch,rank.cards,'interim');
-    setPairingMessage('已開始追蹤 '+ids.length+' 位玩家；每輪合併 LINE、網站推播與家庭通知。','success');
+    setPairingMessage('已開始追蹤 '+ids.length+' 位玩家；每輪合併網站推播與家庭通知。','success');
   }catch(error){setPairingMessage(error?.message||String(error),'error');}finally{setPairingBusy(false);}
 }
 async function handleMultiNotificationTest(final=false){
@@ -887,8 +885,8 @@ async function handleMultiNotificationTest(final=false){
     const ids=trackingIds(),parsed=normalizeRoundUrl(sourceInput()?.value,Number(roundInput()?.value||1));
     const data=await authorizedWatchRequest(final?'test-final-multi':'test-multi',{url:parsed.url,player_ids:ids});
     renderMultiCards(data.batch,data.cards,final?'final':'round');
-    const line=Boolean(data.notification?.line?.sent),push=Number(data.notification?.push?.sent||0);
-    setPairingMessage('合併測試完成：'+(line?'LINE 已送出':'LINE 未送出')+'；網站推播 '+push+' 支裝置。',line||push?'success':'error');
+    const push=Number(data.notification?.push?.sent||0);
+    setPairingMessage('合併測試完成：網站推播 '+push+' 支裝置。',push>0?'success':'error');
   }catch(error){setPairingMessage(error?.message||String(error),'error');}finally{setPairingBusy(false);}
 }
 
