@@ -2,6 +2,18 @@
   "max_entries": 5,
   "entries": [
     {
+      "id": "tournaments-2026-12-24T17:04:47+08:00",
+      "type": "tournaments",
+      "title": "賽事資訊更新",
+      "updated_at": "2026-12-24T17:04:47+08:00",
+      "summary": "新增成績 1 場",
+      "details": [
+        "新增官方成績｜#72101｜2026-12-20｜桌遊帝國咖啡廳｜高雄市｜16 筆"
+      ],
+      "notified": true,
+      "trigger_source": "主排程（Supabase）"
+    },
+    {
       "id": "tournaments-2026-12-24T12:02:44+08:00",
       "type": "tournaments",
       "title": "賽事資訊更新",
@@ -79,16 +91,6 @@
       ],
       "notified": true,
       "trigger_source": "主排程（Supabase）"
-    },
-    {
-      "id": "tournaments-2026-12-21T04:06:13+08:00",
-      "type": "tournaments",
-      "title": "賽事資訊更新",
-      "updated_at": "2026-12-21T04:06:13+08:00",
-      "summary": "例行檢查完成；賽事可見內容無變動",
-      "details": [],
-      "notified": false,
-      "trigger_source": "GitHub 備援排程"
     }
   ]
 }
