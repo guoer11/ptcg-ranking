@@ -11,15 +11,16 @@ const families=[
 ];
 const sends=[],lines=[];
 const service={from(table){const q={select(){return q},eq(){return q},then(resolve){return Promise.resolve({data:table==='push_subscriptions'?rows:families,error:null}).then(resolve)}};return q;},rpc(name){if(['is_pairing_member','is_pairing_authorized'].includes(name))return Promise.resolve({data:true,error:null});return Promise.resolve({data:{public_key:'fixture',private_key:'fixture',subject:'fixture'}})}};
-function edge(path){let handler;const ctx=vm.createContext({URL,URLSearchParams,TextEncoder,TextDecoder,Request,Response,AbortSignal,atob,btoa,console,fetch:async()=>{throw Error('no network')},Deno:{env:{get:()=>''},serve:fn=>{handler=fn}},createClient:()=>service,sendNotification:async(sub,payload)=>sends.push({endpoint:sub.endpoint,payload:JSON.parse(payload)}),ids,A,B,lines});
+function edge(path){let handler;const ctx=vm.createContext({URL,URLSearchParams,TextEncoder,TextDecoder,Request,Response,AbortSignal,atob,btoa,console,fetch:async()=>{lines.push('unexpected fetch');throw Error('no network')},Deno:{env:{get:()=>''},serve:fn=>{handler=fn}},createClient:()=>service,sendNotification:async(sub,payload)=>sends.push({endpoint:sub.endpoint,payload:JSON.parse(payload)}),ids,A,B,lines});
  vm.runInContext(stripTypeScriptTypes(read(path).replace(/^import .*;\s*$/gm,''),{mode:'transform'}),ctx,{filename:path});
  return {ctx,handler,run:s=>vm.runInContext(s,ctx)};
 }
 async function main(){
  const watch=edge('supabase/functions/ptcg-pairing-watch/index.ts');
- watch.run("sendLine=async(title,body)=>{lines.push({title,body});return {sent:true}}; globalThis.batch={tid:'123',round:3};globalThis.cards=[{player_id:A,player:'甲 ('+A+')',table:'12',opponent:'對手甲 (tw11111111)',deck:'甲牌組',ttl_score:'6'},{player_id:B,player:'乙 ('+B+')',table:'25',opponent:'對手乙 (tw22222222)',deck:'乙牌組',ttl_score:'3'}];");
- await watch.run("notifyMulti('owner',batch,cards,'round')");
- assert.equal(lines.length,1);assert.match(lines[0].body,new RegExp(A+'[\\s\\S]*'+B));
+ watch.run("globalThis.batch={tid:'123',round:3};globalThis.cards=[{player_id:A,player:'甲 ('+A+')',table:'12',opponent:'對手甲 (tw11111111)',deck:'甲牌組',ttl_score:'6'},{player_id:B,player:'乙 ('+B+')',table:'25',opponent:'對手乙 (tw22222222)',deck:'乙牌組',ttl_score:'3'}];");
+ const roundNotice=await watch.run("notifyMulti('owner',batch,cards,'round')");
+ assert.equal(roundNotice.line.sent,false);assert.equal(roundNotice.line.reason,'pairing_line_disabled');
+ assert.equal(lines.length,0);
  assert.deepEqual(sends.map(s=>s.endpoint),['owner','old','familyA','familyB']);
  const target=id=>sends.find(s=>s.endpoint===id).payload;
  assert.equal(target('owner').tag,'ptcg-pairing');

@@ -7,11 +7,12 @@ const ctx=vm.createContext({URL,URLSearchParams,TextEncoder,TextDecoder,Request,
  Deno:{env:{get:()=>''},serve(){}},createClient:()=>({rpc:async(name)=>({data:name==='is_pairing_member'?access!=='none':name==='is_pairing_authorized'?access==='admin':null,error:null})}),sendNotification:async()=>{},setTimeout});
 vm.runInContext(stripTypeScriptTypes(source.replace(/^import .*;\s*$/gm,''),{mode:'transform'}),ctx);
 ctx.recordLine=()=>{line++};ctx.recordPush=()=>{push++};
-vm.runInContext("sendLine=async()=>{recordLine();return {sent:true}};sendWebPush=async()=>{recordPush();return {sent:1}}",ctx);
+vm.runInContext("sendWebPush=async()=>{recordPush();return {sent:1}}",ctx);
 (async()=>{
   for(const mode of ['admin','guest','none']){
-    access=mode;const before=[line,push];const result=await vm.runInContext("sendBoth('fixture','title','body')",ctx);
-    assert.equal(line-before[0],mode==='admin'?1:0,'guest cannot send owner LINE');
+    access=mode;const before=[line,push];const result=await vm.runInContext("sendPairingPush('fixture','title','body')",ctx);
+    assert.equal(line-before[0],0,'pairing cannot send LINE for any role');
+    assert.equal(result.line.sent,false);
     assert.equal(push-before[1],mode==='none'?0:1,'revoked account cannot send push');
   }
   assert.match(source,/x-ptcg-cron-secret/);
@@ -47,5 +48,5 @@ vm.runInContext("sendLine=async()=>{recordLine();return {sent:true}};sendWebPush
       assert.equal(views[i+1].hidden,role!=='admin');
     }
   }
-  console.log('PASS: guest LINE isolation, revoked delivery blocked, shared reads, Realtime and admin-only archive mutations');
+  console.log('PASS: pairing LINE disabled, revoked delivery blocked, shared reads, Realtime and admin-only archive mutations');
 })().catch(e=>{console.error(e);process.exitCode=1});
