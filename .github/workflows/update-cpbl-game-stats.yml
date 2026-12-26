@@ -2,13 +2,7 @@ name: Update CPBL game stats
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "scripts/update_cpbl_batting.py"
-      - "scripts/update_cpbl_pitching.py"
-      - ".github/workflows/update-cpbl-game-stats.yml"
-  schedule:
-    - cron: "20 10 * * *"
+  # Automatic schedule and push triggers paused; manual dispatch remains available.
 
 permissions:
   contents: write
