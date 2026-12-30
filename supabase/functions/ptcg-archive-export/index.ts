@@ -234,6 +234,33 @@ function inferRoundResults(rounds: any[], final: any) {
     return {
       ...round,
       matches: (round.matches || []).map((match: any) => {
+        if (match?.kind === "unpaired") {
+          const byeSide = match?.a?.id ? "a" : match?.b?.id ? "b" : null;
+          if (!byeSide) return match;
+          const side = match[byeSide];
+          const playerId = String(side.id).toLowerCase();
+          const pointsBefore = finitePoints(side?.record?.points) ?? (roundNo === 1 ? 0 : null);
+          const pointsAfter = afterScore(playerId, roundNo);
+          const pointsDelta = pointsBefore !== null && pointsAfter ? pointsAfter.points - pointsBefore : null;
+          const dropped = droppedAfterRound(playerId, roundNo);
+          const outcome = pointsDelta === 3 ? "bye_win" : dropped ? "bye_drop" : "unknown";
+          return {
+            ...match,
+            inferred_result: {
+              status: outcome === "unknown" ? "unknown" : "inferred",
+              outcome,
+              winner_player_id: outcome === "bye_win" ? playerId : null,
+              dropped_player_ids: dropped ? [playerId] : [],
+              drop_after_round: dropped ? roundNo : null,
+              source: dropped ? "ttl_score_delta_and_event_absence" : "ttl_score_delta",
+              method: dropped ? "event_absence" : pointsAfter?.method || "unavailable_ttl_score_snapshot",
+              scoring_rule: "3-1-0",
+              points_before: { [byeSide]: pointsBefore, [byeSide === "a" ? "b" : "a"]: null },
+              points_after: { [byeSide]: pointsAfter?.points ?? null, [byeSide === "a" ? "b" : "a"]: null },
+              points_delta: { [byeSide]: pointsDelta, [byeSide === "a" ? "b" : "a"]: null },
+            },
+          };
+        }
         if (match?.kind !== "match" || !match?.a?.id || !match?.b?.id) return match;
         const aId = String(match.a.id).toLowerCase();
         const bId = String(match.b.id).toLowerCase();
