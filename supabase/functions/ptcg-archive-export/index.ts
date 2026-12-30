@@ -97,15 +97,16 @@ async function listArchives() {
   const tids = rows.map((row: any) => String(row.tid));
   if (!tids.length) return [];
 
-  const [finalResult, roundResult, mapResult, communityResult, scoutResult, resolutionResult] = await Promise.all([
+  const [finalResult, roundResult, mapResult, communityResult, pictureResult, scoutResult, resolutionResult] = await Promise.all([
     db.from("ptcg_match_archive_finals").select("tid,player_count,source_status,captured_at").in("tid", tids),
     db.from("ptcg_match_archive_rounds").select("tid,round_no,player_count,table_count").in("tid", tids),
     db.from("official_deck_event_map").select("tid,event_id").in("tid", tids),
-    db.from("ranking_community_decks").select("tid,player_id,picture").in("tid", tids),
+    db.from("ranking_community_decks").select("tid,player_id,deck_name").in("tid", tids),
+    db.from("ranking_community_decks").select("tid").not("picture", "is", null).neq("picture", "").in("tid", tids),
     db.from("pairing_shared_scouts").select("tid,player_id").eq("conflict", false).in("tid", tids),
     db.from("pairing_scout_resolutions").select("tid,player_id").in("tid", tids),
   ]);
-  for (const result of [finalResult, roundResult, mapResult, communityResult, scoutResult, resolutionResult]) {
+  for (const result of [finalResult, roundResult, mapResult, communityResult, pictureResult, scoutResult, resolutionResult]) {
     if (result.error) throw result.error;
   }
 
@@ -124,8 +125,8 @@ async function listArchives() {
     if (!manualIds.has(tid)) manualIds.set(tid, new Set());
     if (row.player_id) manualIds.get(tid)!.add(String(row.player_id).toLowerCase());
   }
-  for (const row of communityResult.data || []) {
-    if (row.picture) manualPictures.set(String(row.tid), (manualPictures.get(String(row.tid)) || 0) + 1);
+  for (const row of pictureResult.data || []) {
+    manualPictures.set(String(row.tid), (manualPictures.get(String(row.tid)) || 0) + 1);
   }
   const eventIds = [...new Set([...eventIdByTid.values()])];
   let officialRows: any[] = [];
@@ -320,8 +321,8 @@ async function getArchive(tid: string) {
   };
   for (const player of final?.standings || []) {
     addPlayer(player?.id, {
-      rank: Number.isFinite(Number(player?.rank)) ? Number(player.rank) : null,
-      points: Number.isFinite(Number(player?.points)) ? Number(player.points) : null,
+      rank: player?.rank != null && Number.isFinite(Number(player.rank)) ? Number(player.rank) : null,
+      points: player?.points != null && Number.isFinite(Number(player.points)) ? Number(player.points) : null,
       record: player?.record || null,
       official_name: player?.name ? String(player.name) : null,
     });
@@ -437,6 +438,25 @@ async function getArchive(tid: string) {
   return payload;
 }
 
+async function getOfficialImages(tid: string) {
+  if (!validTid(tid)) throw new ApiError(400, "TID 格式不正確");
+  const mapResult = await db.from("official_deck_event_map").select("event_id").eq("tid", tid).maybeSingle();
+  if (mapResult.error) throw mapResult.error;
+  const eventId = mapResult.data?.event_id ? String(mapResult.data.event_id) : null;
+  if (!eventId) return { source_event_id: null, images: [] };
+  const result = await db.from("official_deck_index")
+    .select("player_id,preview_path,image_path")
+    .eq("event_id", eventId).limit(1000);
+  if (result.error) throw result.error;
+  const images = await Promise.all((result.data || []).map(async (row: any) => ({
+    player_id: String(row.player_id || "").toLowerCase(),
+    preview_path: row.preview_path ? String(row.preview_path) : null,
+    image_path: row.image_path ? String(row.image_path) : null,
+    preview_url: await signedPreview(row.preview_path || row.image_path || null),
+  })));
+  return { source_event_id: eventId, images };
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return json({ ok: false, error: "method not allowed" }, 405);
@@ -453,6 +473,10 @@ Deno.serve(async (req: Request) => {
     if (action === "get") {
       const tid = String(body?.tid || "");
       return json({ ok: true, archive: await getArchive(tid) });
+    }
+    if (action === "images") {
+      const tid = String(body?.tid || "");
+      return json({ ok: true, ...(await getOfficialImages(tid)) });
     }
     return json({ ok: false, error: "未知操作" }, 400);
   } catch (error) {
