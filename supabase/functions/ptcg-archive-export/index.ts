@@ -75,7 +75,7 @@ async function requireTargetMember(req: Request) {
   }
   const access = await accessResponse.json();
   if (!access?.role) throw new ApiError(403, "此功能僅限牌組分析站授權會員使用");
-  return String(user?.id || "");
+  return { userId: String(user?.id || ""), role: String(access.role) };
 }
 
 async function signedPreview(path: unknown): Promise<string | null> {
@@ -628,14 +628,18 @@ Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
   if (origin && origin !== ORIGIN) return json({ ok: false, error: "Forbidden" }, 403);
   try {
-    await requireTargetMember(req);
+    const access = await requireTargetMember(req);
     const raw = await req.text();
     if (raw.length > 10000) return json({ ok: false, error: "request too large" }, 413);
     let body: any;
     try { body = JSON.parse(raw); } catch { return json({ ok: false, error: "格式錯誤" }, 400); }
     const action = String(body?.action || "");
-    if (action === "list") return json({ ok: true, events: await listArchives() });
+    if (action === "list") {
+      if (access.role !== "admin") throw new ApiError(403, "封存清單僅限管理者使用");
+      return json({ ok: true, events: await listArchives() });
+    }
     if (action === "get") {
+      if (access.role !== "admin") throw new ApiError(403, "封存匯入僅限管理者使用");
       const tid = String(body?.tid || "");
       return json({ ok: true, archive: await getArchive(tid) });
     }
