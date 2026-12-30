@@ -240,6 +240,7 @@ function inferRoundResults(rounds: any[], final: any) {
         if (aDelta === 3 && bDelta === 0) outcome = "a_win";
         else if (aDelta === 0 && bDelta === 3) outcome = "b_win";
         else if (aDelta === 1 && bDelta === 1) outcome = "draw";
+        else if (aDelta === 0 && bDelta === 0) outcome = "double_loss";
         const methods = [aAfter?.method, bAfter?.method].filter(Boolean);
         const method = methods.length === 2 && methods[0] === methods[1]
           ? methods[0]
