@@ -11,6 +11,7 @@ helper=helper
  .replace('function finitePoints(value: unknown): number | null','function finitePoints(value)')
  .replace('function inferRoundResults(rounds: any[], final: any)','function inferRoundResults(rounds, final)')
  .replaceAll('(round: any)','(round)')
+ .replace(/: (?:string|number)/g,'')
  .replace(/new Map<.*>\(\)/g,'new Map()')
  .replace(/new Set<.*>\(\)/g,'new Set()');
 const context=vm.createContext({});
