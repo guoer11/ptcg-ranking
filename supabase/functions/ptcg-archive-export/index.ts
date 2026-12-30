@@ -226,7 +226,7 @@ function inferRoundResults(rounds: any[], final: any) {
   const afterScore = (id: string, roundNo: number) => {
     const next = scoreByRound.get(roundNo + 1)?.get(id);
     if (next !== undefined) return { points: next, method: "next_round_ttl_score" };
-    if (lastRoundByPlayer.get(id) === roundNo || roundNo === lastRoundNo) {
+    if (lastRoundByPlayer.get(id) === roundNo) {
       const points = finalPoints.get(id);
       if (points !== undefined) return { points, method: "final_standings_ttl_score" };
     }
