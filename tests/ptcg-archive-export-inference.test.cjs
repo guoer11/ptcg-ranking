@@ -44,6 +44,7 @@ console.log('PASS: dropout detection from absence in later rounds and final stan
 assert.match(source,/ptcg_match_archive_knockouts/,'read the saved knockout bracket results');
 assert.match(source,/knockout:\s*knockout\s*\?/,'include knockout results in exported archive payload');
 assert.match(source,/podium:\s*knockout\.podium/,'preserve actual bracket podium and final placements');
+assert.match(source,/for \(const result of knockout\?\.podium\?\.results \|\| \[\]\) addPlayer/,'include bracket finalists in player/deck snapshots');
 assert.match(source,/access\?\.role/,'allow authorized research members to read archive data');
 assert.doesNotMatch(source,/access\?\.role !== "admin"/,'read-only archive export must not be admin-only');
 assert.match(source,/UBL\|Ultra/i,'recognize UBL as Ultra Ball League');
