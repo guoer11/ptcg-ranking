@@ -50,9 +50,9 @@ function eventMeta(title: string) {
   return { event_date: eventDate, division, league };
 }
 
-async function requireTargetAdmin(req: Request) {
+async function requireTargetMember(req: Request) {
   const bearer = String(req.headers.get("authorization") || "");
-  if (!bearer.startsWith("Bearer ")) throw new ApiError(401, "請先登入牌組分析站管理者帳號");
+  if (!bearer.startsWith("Bearer ")) throw new ApiError(401, "請先登入牌組分析站授權帳號");
   const headers = { apikey: TARGET_PUBLISHABLE_KEY, Authorization: bearer };
   const userResponse = await fetch(TARGET_URL + "/auth/v1/user", {
     headers,
@@ -71,10 +71,10 @@ async function requireTargetAdmin(req: Request) {
   });
   if (!accessResponse.ok) {
     await accessResponse.body?.cancel();
-    throw new ApiError(403, "無法確認牌組分析站管理者權限");
+    throw new ApiError(403, "無法確認牌組分析站授權");
   }
   const access = await accessResponse.json();
-  if (access?.role !== "admin") throw new ApiError(403, "此功能僅限牌組分析站管理者使用");
+  if (!access?.role) throw new ApiError(403, "此功能僅限牌組分析站授權會員使用");
   return String(user?.id || "");
 }
 
@@ -313,7 +313,7 @@ function inferRoundResults(rounds: any[], final: any) {
 
 async function getArchive(tid: string) {
   if (!validTid(tid)) throw new ApiError(400, "TID 格式不正確");
-  const [eventResult, roundsResult, finalResult, interimResult, mapResult, communityResult, scoutResult, resolutionResult, pairsResult] = await Promise.all([
+  const [eventResult, roundsResult, finalResult, interimResult, knockoutResult, mapResult, communityResult, scoutResult, resolutionResult, pairsResult] = await Promise.all([
     db.from("ptcg_match_archives")
       .select("tid,title,source_url,parent_tid,status,expected_rounds,last_round,first_seen_at,final_seen_at,last_success_at")
       .eq("tid", tid).maybeSingle(),
@@ -326,6 +326,8 @@ async function getArchive(tid: string) {
     db.from("ptcg_match_archive_interims")
       .select("captured_at,round_no,player_count,source_url,standings")
       .eq("tid", tid).order("round_no", { ascending: false }).limit(1).maybeSingle(),
+    db.from("ptcg_match_archive_knockouts")
+      .select("event_id,podium,updated_at").eq("tid", tid).maybeSingle(),
     db.from("official_deck_event_map").select("event_id").eq("tid", tid).maybeSingle(),
     db.from("ranking_community_decks")
       .select("player_id,deck_name,code,picture,source,link,shared")
@@ -340,7 +342,7 @@ async function getArchive(tid: string) {
       .select("round_no,table_no,player_a_id,player_b_id,deck_a,deck_b,updated_at")
       .eq("tid", tid).eq("conflict", false).limit(5000),
   ]);
-  for (const result of [eventResult, roundsResult, finalResult, interimResult, mapResult, communityResult, scoutResult, resolutionResult, pairsResult]) {
+  for (const result of [eventResult, roundsResult, finalResult, interimResult, knockoutResult, mapResult, communityResult, scoutResult, resolutionResult, pairsResult]) {
     if (result.error) throw result.error;
   }
   const event = eventResult.data;
@@ -350,6 +352,7 @@ async function getArchive(tid: string) {
   const rounds = roundsResult.data || [];
   const final = finalResult.data || null;
   const interim = interimResult.data || null;
+  const knockout = knockoutResult.data || null;
   const sourceEventId = mapResult.data?.event_id ? String(mapResult.data.event_id) : null;
   let officialRows: any[] = [];
   if (sourceEventId) {
@@ -585,6 +588,11 @@ async function getArchive(tid: string) {
     rounds: inferredRounds,
     final,
     interim,
+    knockout: knockout ? {
+      event_id: String(knockout.event_id || ""),
+      podium: knockout.podium || null,
+      updated_at: knockout.updated_at || null,
+    } : null,
   };
   return payload;
 }
@@ -614,7 +622,7 @@ Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
   if (origin && origin !== ORIGIN) return json({ ok: false, error: "Forbidden" }, 403);
   try {
-    await requireTargetAdmin(req);
+    await requireTargetMember(req);
     const raw = await req.text();
     if (raw.length > 10000) return json({ ok: false, error: "request too large" }, 413);
     let body: any;
