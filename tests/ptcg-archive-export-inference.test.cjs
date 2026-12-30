@@ -38,7 +38,7 @@ assert.deepEqual(Array.from(droppedMatch.dropped_player_ids),['tw71688252']);
 assert.equal(droppedMatch.method,'ttl_score_plus_opponent_drop');
 assert.equal(result[0].matches[1].inferred_result.outcome,'double_loss');
 assert.equal(result[1].matches[1].inferred_result.outcome,'double_loss');
-assert.equal(result[1].matches[0].inferred_result.outcome,'unknown');
+assert.equal(result[1].matches[0].inferred_result.outcome,'double_loss');
 console.log('PASS: dropout detection from absence in later rounds and final standings; opponent +3 infers win; 0/0 remains double loss.');
 
 
