@@ -484,6 +484,7 @@ async function getArchive(tid: string) {
     }
   }
   for (const player of interim?.standings || []) addPlayer(player?.id, {});
+  for (const result of knockout?.podium?.results || []) addPlayer(result?.player_id, {});
   const players = [...playerMap.entries()].map(([id, player]) => {
     const manualDeck = manualById.get(id) || null;
     const officialDeck = officialById.get(id) || null;
