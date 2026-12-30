@@ -50,3 +50,19 @@ assert.match(source,/access\?\.role/,'allow authorized research members to read 
 assert.doesNotMatch(source,/access\?\.role !== "admin"/,'read-only archive export must not be admin-only');
 assert.match(source,/UBL\|Ultra/i,'recognize UBL as Ultra Ball League');
 console.log('PASS: archive export includes actual saved knockout bracket results and supports authorized read-only research access');
+
+ // A missing next-round score must not crash the entire export or use a later final
+ // score for an intermediate round. Cover both Junior/Senior seven-round and Master
+ // nine-round events.
+for(const count of [7,9]){
+ const a='tw10000001',b='tw10000002';
+ const rounds=Array.from({length:count},(_,i)=>({round_no:i+1,matches:[{kind:'match',a:{id:a,record:{points:i===1?null:i*3}},b:{id:b,record:{points:0}}}]}));
+ const final={source_status:'official_final',player_count:2,standings:[{id:a,points:count*3},{id:b,points:0}]};
+ const results=context.inferRoundResults(rounds,final);
+ assert.equal(results.length,count);
+ assert.equal(results[0].matches[0].inferred_result.outcome,'unknown');
+ assert.equal(results[0].matches[0].inferred_result.points_after.a,null);
+ assert.equal(results[count-1].matches[0].inferred_result.outcome,'a_win');
+ assert.equal(results[count-1].matches[0].inferred_result.method,'final_standings_ttl_score');
+}
+console.log('PASS: seven- and nine-round exports tolerate missing intermediate scores without guessing a result.');
