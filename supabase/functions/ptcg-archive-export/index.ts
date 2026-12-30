@@ -196,7 +196,7 @@ function inferRoundResults(rounds: any[], final: any) {
     for (const match of round.matches || []) {
       for (const side of [match?.a, match?.b]) {
         const id = String(side?.id || "").toLowerCase();
-        if (!/^tw\\d+$/.test(id)) continue;
+        if (!/^tw\d+$/.test(id)) continue;
         lastRoundByPlayer.set(id, Math.max(lastRoundByPlayer.get(id) || 0, roundNo));
         const points = finitePoints(side?.record?.points);
         if (points !== null) scores.set(id, points);
@@ -209,7 +209,7 @@ function inferRoundResults(rounds: any[], final: any) {
   for (const player of final?.standings || []) {
     const id = String(player?.id || "").toLowerCase();
     const points = finitePoints(player?.points);
-    if (/^tw\\d+$/.test(id) && points !== null) finalPoints.set(id, points);
+    if (/^tw\d+$/.test(id) && points !== null) finalPoints.set(id, points);
   }
   const lastRoundNo = Math.max(0, ...(rounds || []).map((round: any) => Number(round.round_no) || 0));
   const afterScore = (id: string, roundNo: number) => {
