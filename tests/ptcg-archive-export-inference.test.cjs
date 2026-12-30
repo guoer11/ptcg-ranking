@@ -27,7 +27,7 @@ const rounds=[
   {kind:'match',table:'2',a:{id:'tw10000003',record:{points:0}},b:{id:'tw10000004',record:{points:0}}}
  ]}
 ];
-const final={standings:[
+const final={source_status:'official_final',player_count:4,standings:[
  {id:'tw68276836',points:6},{id:'tw10000003',points:0},{id:'tw10000004',points:0},{id:'tw10000005',points:0}
 ]};
 const result=context.inferRoundResults(rounds,final);
