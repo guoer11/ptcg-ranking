@@ -381,6 +381,11 @@ async function getArchive(tid: string) {
     if (/^tw\d+$/.test(id)) ids.add(id);
   }
 
+  for (const result of knockout?.podium?.results || []) {
+    const id = String(result?.player_id || "").toLowerCase();
+    if (/^tw\\d+$/.test(id)) ids.add(id);
+  }
+
   const participantIds = [...ids];
   const identityRows: any[] = [];
   for (let i = 0; i < participantIds.length; i += 150) {
