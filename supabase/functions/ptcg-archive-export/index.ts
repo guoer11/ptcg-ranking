@@ -206,12 +206,19 @@ function inferRoundResults(rounds: any[], final: any) {
   }
 
   const finalPoints = new Map<string, number>();
+  const finalPlayerIds = new Set<string>();
   for (const player of final?.standings || []) {
     const id = String(player?.id || "").toLowerCase();
     const points = finitePoints(player?.points);
-    if (/^tw\d+$/.test(id) && points !== null) finalPoints.set(id, points);
+    if (!/^tw\d+$/.test(id)) continue;
+    finalPlayerIds.add(id);
+    if (points !== null) finalPoints.set(id, points);
   }
   const lastRoundNo = Math.max(0, ...(rounds || []).map((round: any) => Number(round.round_no) || 0));
+  const droppedAfterRound = (id: string, roundNo: number) =>
+    lastRoundByPlayer.get(id) === roundNo &&
+    roundNo < lastRoundNo &&
+    !finalPlayerIds.has(id);
   const afterScore = (id: string, roundNo: number) => {
     const next = scoreByRound.get(roundNo + 1)?.get(id);
     if (next !== undefined) return { points: next, method: "next_round_ttl_score" };
@@ -234,6 +241,8 @@ function inferRoundResults(rounds: any[], final: any) {
         const bBefore = finitePoints(match.b?.record?.points) ?? (roundNo === 1 ? 0 : null);
         const aAfter = afterScore(aId, roundNo);
         const bAfter = afterScore(bId, roundNo);
+        const aDropped = droppedAfterRound(aId, roundNo);
+        const bDropped = droppedAfterRound(bId, roundNo);
         const aDelta = aBefore !== null && aAfter ? aAfter.points - aBefore : null;
         const bDelta = bBefore !== null && bAfter ? bAfter.points - bBefore : null;
         let outcome = "unknown";
@@ -241,17 +250,24 @@ function inferRoundResults(rounds: any[], final: any) {
         else if (aDelta === 0 && bDelta === 3) outcome = "b_win";
         else if (aDelta === 1 && bDelta === 1) outcome = "draw";
         else if (aDelta === 0 && bDelta === 0) outcome = "double_loss";
+        else if (aDelta === 3 && bDropped) outcome = "a_win";
+        else if (bDelta === 3 && aDropped) outcome = "b_win";
         const methods = [aAfter?.method, bAfter?.method].filter(Boolean);
-        const method = methods.length === 2 && methods[0] === methods[1]
-          ? methods[0]
-          : methods.length ? "mixed_ttl_score_snapshots" : "unavailable_ttl_score_snapshot";
+        const method = aDelta === 3 && bDropped || bDelta === 3 && aDropped
+          ? "ttl_score_plus_opponent_drop"
+          : methods.length === 2 && methods[0] === methods[1]
+            ? methods[0]
+            : methods.length ? "mixed_ttl_score_snapshots" : "unavailable_ttl_score_snapshot";
+        const droppedPlayerIds = [aDropped ? aId : null, bDropped ? bId : null].filter(Boolean);
         return {
           ...match,
           inferred_result: {
             status: outcome === "unknown" ? "unknown" : "inferred",
             outcome,
             winner_player_id: outcome === "a_win" ? aId : outcome === "b_win" ? bId : null,
-            source: "ttl_score_delta",
+            dropped_player_ids: droppedPlayerIds,
+            drop_after_round: droppedPlayerIds.length ? roundNo : null,
+            source: droppedPlayerIds.length ? "ttl_score_delta_and_event_absence" : "ttl_score_delta",
             method,
             scoring_rule: "3-1-0",
             points_before: { a: aBefore, b: bBefore },
@@ -490,6 +506,16 @@ async function getArchive(tid: string) {
     }),
   }));
   const inferredRounds = inferRoundResults(enrichedRounds, final);
+  const droppedPlayerIds = new Set<string>();
+  for (const round of inferredRounds) {
+    for (const match of round.matches || []) {
+      for (const id of match?.inferred_result?.dropped_player_ids || []) droppedPlayerIds.add(String(id).toLowerCase());
+    }
+  }
+  const playersWithStatus = players.map((player: any) => ({
+    ...player,
+    status: droppedPlayerIds.has(String(player.player_id || "").toLowerCase()) ? "dropped" : "active",
+  }));
 
   const meta = eventMeta(String(event.title || ""));
   const manualDeckList = players.filter((player: any) => player.manual_deck).map((player: any) => ({
@@ -521,7 +547,8 @@ async function getArchive(tid: string) {
     manual_preview_count: manualDeckList.filter((deck: any) => !!deck.picture || validDeckCode(deck.code)).length,
     official_deck_count: officialDeckList.length,
     official_image_count: officialDeckList.filter((deck: any) => !!deck.preview_path || !!deck.image_path).length,
-    players,
+    players: playersWithStatus,
+    dropped_player_count: droppedPlayerIds.size,
     manual_decks: manualDeckList,
     official_decks: officialDeckList,
     rounds: inferredRounds,

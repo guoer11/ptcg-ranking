@@ -1,0 +1,40 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const source=fs.readFileSync('supabase/functions/ptcg-archive-export/index.ts','utf8');
+const start=source.indexOf('function finitePoints(');
+const end=source.indexOf('\nasync function getArchive',start);
+assert(start>=0&&end>start,'inference helpers must exist before getArchive');
+let helper=source.slice(start,end);
+helper=helper
+ .replace('function finitePoints(value: unknown): number | null','function finitePoints(value)')
+ .replace('function inferRoundResults(rounds: any[], final: any)','function inferRoundResults(rounds, final)')
+ .replaceAll('(round: any)','(round)')
+ .replace(/new Map<.*>\(\)/g,'new Map()')
+ .replace(/new Set<.*>\(\)/g,'new Set()');
+const context=vm.createContext({});
+vm.runInContext(helper+';globalThis.inferRoundResults=inferRoundResults;',context);
+const rounds=[
+ {round_no:1,matches:[
+  {kind:'match',table:'642',a:{id:'tw68276836',record:{points:3}},b:{id:'tw71688252',record:{points:3}}},
+  {kind:'match',table:'643',a:{id:'tw10000003',record:{points:0}},b:{id:'tw10000004',record:{points:0}}}
+ ]},
+ {round_no:2,matches:[
+  {kind:'match',table:'1',a:{id:'tw68276836',record:{points:6}},b:{id:'tw10000005',record:{points:0}}},
+  {kind:'match',table:'2',a:{id:'tw10000003',record:{points:0}},b:{id:'tw10000004',record:{points:0}}}
+ ]}
+];
+const final={standings:[
+ {id:'tw68276836',points:6},{id:'tw10000003',points:0},{id:'tw10000004',points:0},{id:'tw10000005',points:0}
+]};
+const result=context.inferRoundResults(rounds,final);
+const droppedMatch=result[0].matches[0].inferred_result;
+assert.equal(droppedMatch.outcome,'a_win');
+assert.equal(droppedMatch.winner_player_id,'tw68276836');
+assert.deepEqual(Array.from(droppedMatch.dropped_player_ids),['tw71688252']);
+assert.equal(droppedMatch.method,'ttl_score_plus_opponent_drop');
+assert.equal(result[0].matches[1].inferred_result.outcome,'double_loss');
+assert.equal(result[1].matches[1].inferred_result.outcome,'double_loss');
+assert.equal(result[1].matches[0].inferred_result.outcome,'unknown');
+console.log('PASS: dropout detection from absence in later rounds and final standings; opponent +3 infers win; 0/0 remains double loss.');

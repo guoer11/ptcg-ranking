@@ -19,6 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node tests/security-hardening.test.cjs
+      - run: node tests/ptcg-archive-export-inference.test.cjs
       - run: python3 -m unittest discover -s tests -p 'test_security_scan_summary.py'
       - run: node tests/family-owner-loading.test.cjs
       - run: node tests/guest-defaults.test.cjs
