@@ -214,10 +214,14 @@ function inferRoundResults(rounds: any[], final: any) {
     finalPlayerIds.add(id);
     if (points !== null) finalPoints.set(id, points);
   }
-  const lastRoundNo = Math.max(0, ...(rounds || []).map((round: any) => Number(round.round_no) || 0));
+  const finalIsComplete =
+    final?.source_status === "official_final" &&
+    Array.isArray(final?.standings) &&
+    final.standings.length > 0 &&
+    Number(final?.player_count) === final.standings.length;
   const droppedAfterRound = (id: string, roundNo: number) =>
     lastRoundByPlayer.get(id) === roundNo &&
-    roundNo < lastRoundNo &&
+    finalIsComplete &&
     !finalPlayerIds.has(id);
   const afterScore = (id: string, roundNo: number) => {
     const next = scoreByRound.get(roundNo + 1)?.get(id);
