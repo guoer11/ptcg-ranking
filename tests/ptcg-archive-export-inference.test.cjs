@@ -39,3 +39,12 @@ assert.equal(result[0].matches[1].inferred_result.outcome,'double_loss');
 assert.equal(result[1].matches[1].inferred_result.outcome,'double_loss');
 assert.equal(result[1].matches[0].inferred_result.outcome,'unknown');
 console.log('PASS: dropout detection from absence in later rounds and final standings; opponent +3 infers win; 0/0 remains double loss.');
+
+
+assert.match(source,/ptcg_match_archive_knockouts/,'read the saved knockout bracket results');
+assert.match(source,/knockout:\s*knockout\s*\?/,'include knockout results in exported archive payload');
+assert.match(source,/podium:\s*knockout\.podium/,'preserve actual bracket podium and final placements');
+assert.match(source,/access\?\.role/,'allow authorized research members to read archive data');
+assert.doesNotMatch(source,/access\?\.role !== "admin"/,'read-only archive export must not be admin-only');
+assert.match(source,/UBL\|Ultra/i,'recognize UBL as Ultra Ball League');
+console.log('PASS: archive export includes actual saved knockout bracket results and supports authorized read-only research access');
