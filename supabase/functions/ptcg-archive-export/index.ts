@@ -30,6 +30,10 @@ function validTid(value: unknown): value is string {
   return typeof value === "string" && /^[0-9]{3,12}$/.test(value);
 }
 
+function validDeckCode(value: unknown): boolean {
+  return typeof value === "string" && /^[A-Za-z0-9]{6}-[A-Za-z0-9]{6}-[A-Za-z0-9]{6}$/.test(value);
+}
+
 function eventMeta(title: string) {
   const dateMatch = String(title || "").match(/(20\d{2})\/(\d{1,2})\/(\d{1,2})/);
   const eventDate = dateMatch
@@ -97,16 +101,15 @@ async function listArchives() {
   const tids = rows.map((row: any) => String(row.tid));
   if (!tids.length) return [];
 
-  const [finalResult, roundResult, mapResult, communityResult, pictureResult, scoutResult, resolutionResult] = await Promise.all([
+  const [finalResult, roundResult, mapResult, communityResult, scoutResult, resolutionResult] = await Promise.all([
     db.from("ptcg_match_archive_finals").select("tid,player_count,source_status,captured_at").in("tid", tids),
     db.from("ptcg_match_archive_rounds").select("tid,round_no,player_count,table_count").in("tid", tids),
     db.from("official_deck_event_map").select("tid,event_id").in("tid", tids),
-    db.from("ranking_community_decks").select("tid,player_id,deck_name").in("tid", tids),
-    db.from("ranking_community_decks").select("tid").not("picture", "is", null).neq("picture", "").in("tid", tids),
+    db.from("ranking_community_decks").select("tid,player_id,deck_name,code,picture").in("tid", tids),
     db.from("pairing_shared_scouts").select("tid,player_id").eq("conflict", false).in("tid", tids),
     db.from("pairing_scout_resolutions").select("tid,player_id").in("tid", tids),
   ]);
-  for (const result of [finalResult, roundResult, mapResult, communityResult, pictureResult, scoutResult, resolutionResult]) {
+  for (const result of [finalResult, roundResult, mapResult, communityResult, scoutResult, resolutionResult]) {
     if (result.error) throw result.error;
   }
 
@@ -120,13 +123,16 @@ async function listArchives() {
   const eventIdByTid = new Map((mapResult.data || []).map((row: any) => [String(row.tid), String(row.event_id)]));
   const manualIds = new Map<string, Set<string>>();
   const manualPictures = new Map<string, number>();
+  const manualPreviews = new Map<string, number>();
   for (const row of [...(communityResult.data || []), ...(scoutResult.data || []), ...(resolutionResult.data || [])]) {
     const tid = String(row.tid);
     if (!manualIds.has(tid)) manualIds.set(tid, new Set());
     if (row.player_id) manualIds.get(tid)!.add(String(row.player_id).toLowerCase());
   }
-  for (const row of pictureResult.data || []) {
-    manualPictures.set(String(row.tid), (manualPictures.get(String(row.tid)) || 0) + 1);
+  for (const row of communityResult.data || []) {
+    const tid = String(row.tid);
+    if (row.picture) manualPictures.set(tid, (manualPictures.get(tid) || 0) + 1);
+    if (row.picture || validDeckCode(row.code)) manualPreviews.set(tid, (manualPreviews.get(tid) || 0) + 1);
   }
   const eventIds = [...new Set([...eventIdByTid.values()])];
   let officialRows: any[] = [];
@@ -165,10 +171,94 @@ async function listArchives() {
       source_event_id: eventIdByTid.get(tid) || null,
       manual_deck_count: manualIds.get(tid)?.size || 0,
       manual_picture_count: manualPictures.get(tid) || 0,
+      manual_preview_count: manualPreviews.get(tid) || 0,
       official_deck_count: officialCounts.get(tid) || 0,
       official_image_count: officialImages.get(tid) || 0,
       first_seen_at: row.first_seen_at || null,
       final_seen_at: row.final_seen_at || null,
+    };
+  });
+}
+
+
+function finitePoints(value: unknown): number | null {
+  if (value === null || value === undefined || value === "") return null;
+  const points = Number(value);
+  return Number.isFinite(points) ? points : null;
+}
+
+function inferRoundResults(rounds: any[], final: any) {
+  const scoreByRound = new Map<number, Map<string, number>>();
+  const lastRoundByPlayer = new Map<string, number>();
+  for (const round of rounds || []) {
+    const roundNo = Number(round.round_no);
+    const scores = new Map<string, number>();
+    for (const match of round.matches || []) {
+      for (const side of [match?.a, match?.b]) {
+        const id = String(side?.id || "").toLowerCase();
+        if (!/^tw\\d+$/.test(id)) continue;
+        lastRoundByPlayer.set(id, Math.max(lastRoundByPlayer.get(id) || 0, roundNo));
+        const points = finitePoints(side?.record?.points);
+        if (points !== null) scores.set(id, points);
+      }
+    }
+    scoreByRound.set(roundNo, scores);
+  }
+
+  const finalPoints = new Map<string, number>();
+  for (const player of final?.standings || []) {
+    const id = String(player?.id || "").toLowerCase();
+    const points = finitePoints(player?.points);
+    if (/^tw\\d+$/.test(id) && points !== null) finalPoints.set(id, points);
+  }
+  const lastRoundNo = Math.max(0, ...(rounds || []).map((round: any) => Number(round.round_no) || 0));
+  const afterScore = (id: string, roundNo: number) => {
+    const next = scoreByRound.get(roundNo + 1)?.get(id);
+    if (next !== undefined) return { points: next, method: "next_round_ttl_score" };
+    if (lastRoundByPlayer.get(id) === roundNo || roundNo === lastRoundNo) {
+      const points = finalPoints.get(id);
+      if (points !== undefined) return { points, method: "final_standings_ttl_score" };
+    }
+    return null;
+  };
+
+  return (rounds || []).map((round: any) => {
+    const roundNo = Number(round.round_no);
+    return {
+      ...round,
+      matches: (round.matches || []).map((match: any) => {
+        if (match?.kind !== "match" || !match?.a?.id || !match?.b?.id) return match;
+        const aId = String(match.a.id).toLowerCase();
+        const bId = String(match.b.id).toLowerCase();
+        const aBefore = finitePoints(match.a?.record?.points) ?? (roundNo === 1 ? 0 : null);
+        const bBefore = finitePoints(match.b?.record?.points) ?? (roundNo === 1 ? 0 : null);
+        const aAfter = afterScore(aId, roundNo);
+        const bAfter = afterScore(bId, roundNo);
+        const aDelta = aBefore !== null && aAfter ? aAfter.points - aBefore : null;
+        const bDelta = bBefore !== null && bAfter ? bAfter.points - bBefore : null;
+        let outcome = "unknown";
+        if (aDelta === 3 && bDelta === 0) outcome = "a_win";
+        else if (aDelta === 0 && bDelta === 3) outcome = "b_win";
+        else if (aDelta === 1 && bDelta === 1) outcome = "draw";
+        const methods = [aAfter?.method, bAfter?.method].filter(Boolean);
+        const method = methods.length === 2 && methods[0] === methods[1]
+          ? methods[0]
+          : methods.length ? "mixed_ttl_score_snapshots" : "unavailable_ttl_score_snapshot";
+        return {
+          ...match,
+          inferred_result: {
+            status: outcome === "unknown" ? "unknown" : "inferred",
+            outcome,
+            winner_player_id: outcome === "a_win" ? aId : outcome === "b_win" ? bId : null,
+            source: "ttl_score_delta",
+            method,
+            scoring_rule: "3-1-0",
+            points_before: { a: aBefore, b: bBefore },
+            points_after: { a: aAfter?.points ?? null, b: bAfter?.points ?? null },
+            points_delta: { a: aDelta, b: bDelta },
+          },
+        };
+      }),
     };
   });
 }
@@ -398,6 +488,7 @@ async function getArchive(tid: string) {
       };
     }),
   }));
+  const inferredRounds = inferRoundResults(enrichedRounds, final);
 
   const meta = eventMeta(String(event.title || ""));
   const manualDeckList = players.filter((player: any) => player.manual_deck).map((player: any) => ({
@@ -426,12 +517,13 @@ async function getArchive(tid: string) {
     round_count: enrichedRounds.length,
     manual_deck_count: manualDeckList.length,
     manual_picture_count: manualDeckList.filter((deck: any) => !!deck.picture).length,
+    manual_preview_count: manualDeckList.filter((deck: any) => !!deck.picture || validDeckCode(deck.code)).length,
     official_deck_count: officialDeckList.length,
     official_image_count: officialDeckList.filter((deck: any) => !!deck.preview_path || !!deck.image_path).length,
     players,
     manual_decks: manualDeckList,
     official_decks: officialDeckList,
-    rounds: enrichedRounds,
+    rounds: inferredRounds,
     final,
     interim,
   };
