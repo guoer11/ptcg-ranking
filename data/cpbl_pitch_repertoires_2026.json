@@ -1,10 +1,10 @@
 {
   "year": 2026,
-  "updated_at": "2026-12-02T15:30:51.550205+00:00",
+  "updated_at": "2027-01-02T01:42:00.005602+00:00",
   "count": 113,
-  "verified_count": 59,
-  "partial_count": 53,
-  "unresolved_count": 1,
+  "verified_count": 39,
+  "partial_count": 72,
+  "unresolved_count": 2,
   "source_note": "Detailed pitch names are parsed from the public Taiwan Baseball Wiki '擅長球路' field. 2026 CPBL TrackMan public data is used only to verify broad fastball presence; CPBL does not publicly expose detailed slider/curve/changeup/etc labels in that API.",
   "repertoires": {
     "中信兄弟|羅戈": {
@@ -1424,7 +1424,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "魔爾曼K.M - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 170,
@@ -1437,16 +1437,13 @@
       "team": "味全龍",
       "player": "鋼龍",
       "pitches": [
-        "CU",
-        "CH",
-        "SI",
-        "SL"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E9%8B%BC%E9%BE%8D",
-      "wiki_title": "鋼龍A.G - 台灣棒球維基館",
-      "repertoire_text": "曲球、變速球、沉球、滑球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 274,
         "breakingball_pitches": 246,
@@ -1458,17 +1455,13 @@
       "team": "中信兄弟",
       "player": "鄭浩均",
       "pitches": [
-        "CU",
-        "SL",
-        "CH",
-        "FB",
-        "FS"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E9%84%AD%E6%B5%A9%E5%9D%87",
-      "wiki_title": "鄭浩均 - 台灣棒球維基館",
-      "repertoire_text": "曲球、滑球、變速球、指叉球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 170,
         "breakingball_pitches": 293,
@@ -1480,14 +1473,13 @@
       "team": "中信兄弟",
       "player": "李振昌",
       "pitches": [
-        "FF",
-        "SL"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E6%9D%8E%E6%8C%AF%E6%98%8C",
-      "wiki_title": "李振昌 - 台灣棒球維基館",
-      "repertoire_text": "四縫線快速球、滑球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 95,
         "breakingball_pitches": 25,
@@ -1499,16 +1491,13 @@
       "team": "富邦悍將",
       "player": "江國豪",
       "pitches": [
-        "CH",
-        "FB",
-        "SL",
-        "CU"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E6%B1%9F%E5%9C%8B%E8%B1%AA",
-      "wiki_title": "江國豪 - 台灣棒球維基館",
-      "repertoire_text": "圈指變速球、滑球、曲球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 68,
         "breakingball_pitches": 86,
@@ -1525,7 +1514,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "李吳永勤 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 140,
@@ -1538,17 +1527,13 @@
       "team": "統一7-ELEVEn獅",
       "player": "布雷克",
       "pitches": [
-        "FS",
-        "SL",
-        "CU",
-        "FB",
-        "CH"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E5%B8%83%E9%9B%B7%E5%85%8B",
-      "wiki_title": "布雷克B.D - 台灣棒球維基館",
-      "repertoire_text": "指叉球、滑球、曲球、變速球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 204,
         "breakingball_pitches": 149,
@@ -1560,16 +1545,13 @@
       "team": "富邦悍將",
       "player": "阿部雄大",
       "pitches": [
-        "FB",
-        "FS",
-        "SL",
-        "CU"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E9%98%BF%E9%83%A8%E9%9B%84%E5%A4%A7",
-      "wiki_title": "阿部雄大 - 台灣棒球維基館",
-      "repertoire_text": "快速指叉球、滑球、曲球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 54,
         "breakingball_pitches": 59,
@@ -1581,17 +1563,13 @@
       "team": "台鋼雄鷹",
       "player": "坎南",
       "pitches": [
-        "CT",
-        "CH",
-        "CU",
-        "SW",
-        "SI"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E5%9D%8E%E5%8D%97",
-      "wiki_title": "坎南D.B - 台灣棒球維基館",
-      "repertoire_text": "切球、變速球、曲球、橫掃球、二縫線快速球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 130,
         "breakingball_pitches": 274,
@@ -1608,7 +1586,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "蔣銲J.G - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 185,
@@ -1621,15 +1599,13 @@
       "team": "富邦悍將",
       "player": "賴鴻誠",
       "pitches": [
-        "SI",
-        "CT",
-        "CH"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E8%B3%B4%E9%B4%BB%E8%AA%A0",
-      "wiki_title": "賴鴻誠 - 台灣棒球維基館",
-      "repertoire_text": "二縫線快速球、切球、變速球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 74,
         "breakingball_pitches": 58,
@@ -1641,14 +1617,13 @@
       "team": "台鋼雄鷹",
       "player": "賴智垣",
       "pitches": [
-        "SI",
-        "SL"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E8%B3%B4%E6%99%BA%E5%9E%A3",
-      "wiki_title": "賴智垣 - 台灣棒球維基館",
-      "repertoire_text": "沉球、滑球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 20,
         "breakingball_pitches": 35,
@@ -1665,7 +1640,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "黃紹睿 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 19,
@@ -1683,7 +1658,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "盧冠宇 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 41,
@@ -1701,7 +1676,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "王奕翔 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 14,
@@ -1719,7 +1694,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "吳君奕 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 13,
@@ -1737,7 +1712,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "吳承諭 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 22,
@@ -1755,7 +1730,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "勝騎士 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 202,
@@ -1773,7 +1748,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "魏碩成 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 32,
@@ -1786,16 +1761,13 @@
       "team": "樂天桃猿",
       "player": "邱駿威",
       "pitches": [
-        "CT",
-        "SL",
-        "FS",
-        "CU"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E9%82%B1%E9%A7%BF%E5%A8%81",
-      "wiki_title": "邱駿威 - 台灣棒球維基館",
-      "repertoire_text": "切球、滑球、指叉球、曲球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 50,
         "breakingball_pitches": 54,
@@ -1812,7 +1784,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "陳品宏 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 90,
@@ -1825,15 +1797,13 @@
       "team": "中信兄弟",
       "player": "錢可倫",
       "pitches": [
-        "CU",
-        "SL",
-        "CT"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E9%8C%A2%E5%8F%AF%E5%80%AB",
-      "wiki_title": "錢可倫 - 台灣棒球維基館",
-      "repertoire_text": "曲球、滑球、切球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 64,
         "breakingball_pitches": 80,
@@ -1850,7 +1820,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "蔡齊哲 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 43,
@@ -1868,7 +1838,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "李軍 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 50,
@@ -1886,7 +1856,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "李欣穎 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 34,
@@ -1904,7 +1874,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "張宥謙 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 101,
@@ -1917,17 +1887,13 @@
       "team": "富邦悍將",
       "player": "鈴木駿輔",
       "pitches": [
-        "SL",
-        "CT",
-        "CU",
-        "CH",
-        "FS"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E9%88%B4%E6%9C%A8%E9%A7%BF%E8%BC%94",
-      "wiki_title": "鈴木駿輔 - 台灣棒球維基館",
-      "repertoire_text": "滑球、切球、曲球、變速球、指叉球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 145,
         "breakingball_pitches": 248,
@@ -1939,16 +1905,13 @@
       "team": "中信兄弟",
       "player": "謝榮豪",
       "pitches": [
-        "SI",
-        "SL",
-        "CU",
-        "CH"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E8%AC%9D%E6%A6%AE%E8%B1%AA",
-      "wiki_title": "謝榮豪 - 台灣棒球維基館",
-      "repertoire_text": "二縫線快速球、滑球、曲球、變速球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 9,
         "breakingball_pitches": 36,
@@ -1960,16 +1923,13 @@
       "team": "統一7-ELEVEn獅",
       "player": "銳力獅",
       "pitches": [
-        "SL",
-        "CT",
-        "SI",
-        "CH"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E9%8A%B3%E5%8A%9B%E7%8D%85",
-      "wiki_title": "銳力獅D.R - 台灣棒球維基館",
-      "repertoire_text": "滑球、切球、沉球、變速球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 56,
         "breakingball_pitches": 126,
@@ -1981,14 +1941,13 @@
       "team": "樂天桃猿",
       "player": "劉家翔",
       "pitches": [
-        "FB",
-        "CU"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E5%8A%89%E5%AE%B6%E7%BF%94",
-      "wiki_title": "劉家翔 - 台灣棒球維基館",
-      "repertoire_text": "曲球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 35,
         "breakingball_pitches": 16,
@@ -1999,14 +1958,12 @@
     "台鋼雄鷹|許峻暘": {
       "team": "台鋼雄鷹",
       "player": "許峻暘",
-      "pitches": [
-        "FS"
-      ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E8%A8%B1%E5%B3%BB%E6%9A%98",
-      "wiki_title": "許峻暘 - 台灣棒球維基館",
-      "repertoire_text": "叉指變速球",
+      "pitches": [],
+      "source_type": "unverified",
+      "source_label": null,
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 0,
         "breakingball_pitches": 0,
@@ -2023,7 +1980,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "林子崴 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 122,
@@ -2041,7 +1998,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "王偉軒 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 11,
@@ -2059,7 +2016,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "曾仁和 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 30,
@@ -2077,7 +2034,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "德保拉J.D - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 93,
@@ -2090,16 +2047,13 @@
       "team": "統一7-ELEVEn獅",
       "player": "江少慶",
       "pitches": [
-        "FB",
-        "SL",
-        "CU",
-        "FS"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E6%B1%9F%E5%B0%91%E6%85%B6",
-      "wiki_title": "江少慶 - 台灣棒球維基館",
-      "repertoire_text": "滑球、曲球、指叉變速球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 35,
         "breakingball_pitches": 19,
@@ -2111,16 +2065,13 @@
       "team": "統一7-ELEVEn獅",
       "player": "林詔恩",
       "pitches": [
-        "CU",
-        "SL",
-        "CH",
         "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E6%9E%97%E8%A9%94%E6%81%A9",
-      "wiki_title": "林詔恩 - 台灣棒球維基館",
-      "repertoire_text": "曲球、滑球、變速球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 29,
         "breakingball_pitches": 11,
@@ -2132,15 +2083,13 @@
       "team": "味全龍",
       "player": "趙璟榮",
       "pitches": [
-        "CU",
-        "CH",
         "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E8%B6%99%E7%92%9F%E6%A6%AE",
-      "wiki_title": "趙璟榮 - 台灣棒球維基館",
-      "repertoire_text": "曲球、變速球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 27,
         "breakingball_pitches": 35,
@@ -2157,7 +2106,7 @@
       "source_type": "partial",
       "source_label": "2026 CPBL TrackMan",
       "source_url": null,
-      "wiki_title": "陳仕朋 - 台灣棒球維基館",
+      "wiki_title": null,
       "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 38,
@@ -2170,16 +2119,13 @@
       "team": "中信兄弟",
       "player": "林暉盛",
       "pitches": [
-        "SL",
-        "CH",
-        "FB",
-        "FS"
+        "FB"
       ],
-      "source_type": "verified",
-      "source_label": "台灣棒球維基館",
-      "source_url": "https://twbsball.dils.tku.edu.tw/wiki/index.php?title=%E6%9E%97%E6%9A%89%E7%9B%9B",
-      "wiki_title": "林暉盛 - 台灣棒球維基館",
-      "repertoire_text": "滑球、變速球、指叉球",
+      "source_type": "partial",
+      "source_label": "2026 CPBL TrackMan",
+      "source_url": null,
+      "wiki_title": null,
+      "repertoire_text": null,
       "trackman_2026": {
         "fastball_pitches": 24,
         "breakingball_pitches": 46,
